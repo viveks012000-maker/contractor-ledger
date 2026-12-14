@@ -873,6 +873,30 @@ test.describe('Contractor Ledger End-to-End Suite', () => {
       expect(audit.badControls, `${route} unlabeled controls: ${audit.badControls.join(', ')}`).toEqual([]);
       expect(audit.positiveTabindex, `${route} positive tabindex count`).toBe(0);
       expect(audit.unnamedButtons, `${route} unnamed visible buttons`).toBe(0);
+
+      if (route.startsWith('/calculators/')) {
+        const layoutPos = await page.evaluate(() => {
+          const resultCol = document.querySelector('.calculator-workspace .result-panel')?.parentElement;
+          const inputsCol = document.querySelector('.calculator-workspace .order-2');
+          if (!resultCol || !inputsCol) return null;
+          const rRect = resultCol.getBoundingClientRect();
+          const iRect = inputsCol.getBoundingClientRect();
+          return {
+            width: window.innerWidth,
+            resultTop: rRect.top,
+            inputsTop: iRect.top,
+            resultLeft: rRect.left,
+            inputsLeft: iRect.left,
+          };
+        });
+        expect(layoutPos, `${route} should render result and input grid columns`).not.toBeNull();
+        if (layoutPos!.width < 1024) {
+          expect(layoutPos!.resultTop, `${route} result panel should appear above inputs on mobile/tablet`).toBeLessThan(layoutPos!.inputsTop);
+        } else {
+          expect(layoutPos!.resultLeft, `${route} result panel should sit beside inputs on desktop`).toBeGreaterThan(layoutPos!.inputsLeft);
+          expect(Math.abs(layoutPos!.resultTop - layoutPos!.inputsTop), `${route} result panel should align at the top on desktop`).toBeLessThanOrEqual(4);
+        }
+      }
     }
 
     // Verify every discovered internal link returns HTTP 200

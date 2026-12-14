@@ -73,7 +73,7 @@ export const ServiceCallTripChargeCalculator: React.FC = () => {
       />
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        <div className="lg:col-span-7 space-y-5">
+        <div className="order-2 lg:order-1 lg:col-span-7 space-y-5">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <NumberInput label="Round-Trip Distance" hint="Shop/previous stop and return" value={roundTripMiles} onChange={setRoundTripMiles} min={0} unitLabel="mi" id="sc-miles" />
             <CurrencyInput label="Vehicle Expense ($/mile)" hint="Set to $0 if already inside your overhead %" value={vehicleExpensePerMile} onChange={v => { setVehicleExpensePerMile(v); setSettingsSource('override'); }} id="sc-mile-cost" />
@@ -100,7 +100,7 @@ export const ServiceCallTripChargeCalculator: React.FC = () => {
           </div>
         </div>
 
-        <div className="lg:col-span-5">
+        <div className="order-1 lg:order-2 lg:col-span-5">
           <div className="result-panel p-6 space-y-5 lg:sticky lg:top-24">
             {!result.isValid ? (
               <p role="alert" className="rounded border border-error-border bg-error-bg/20 p-3 text-sm font-medium text-error-text">

@@ -78,7 +78,7 @@ export const HouseCleaningCalculator: React.FC = () => {
       />
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        <div className="lg:col-span-7 space-y-5">
+        <div className="order-2 lg:order-1 lg:col-span-7 space-y-5">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <NumberInput label="Property Area" value={propertyAreaSqFt} onChange={setPropertyAreaSqFt} min={0} unitLabel="sq ft" id="hc-area" />
             <NumberInput label="Bedrooms" value={bedrooms} onChange={setBedrooms} min={0} step={1} id="hc-beds" />
@@ -118,7 +118,7 @@ export const HouseCleaningCalculator: React.FC = () => {
           </div>
         </div>
 
-        <div className="lg:col-span-5">
+        <div className="order-1 lg:order-2 lg:col-span-5">
           <div className="result-panel p-6 space-y-5 lg:sticky lg:top-24">
             {!result.isValid ? (
               <p role="alert" className="rounded border border-error-border bg-error-bg/20 p-3 text-sm font-medium text-error-text">

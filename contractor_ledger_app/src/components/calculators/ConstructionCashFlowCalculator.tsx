@@ -79,7 +79,7 @@ export const ConstructionCashFlowCalculator: React.FC = () => {
       />
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        <div className="lg:col-span-8 space-y-5">
+        <div className="order-2 lg:order-1 lg:col-span-8 space-y-5">
           <div className="p-4 rounded-lg bg-canvas border border-border-default grid grid-cols-1 sm:grid-cols-3 gap-4">
             <CurrencyInput label="Starting Cash Reserve ($)" value={startingCashBalance} onChange={setStartingCashBalance} min={-10000000} id="cf-start" />
             <PercentageInput label="Progress Retainage (%)" value={retainagePct} onChange={setRetainagePct} max={100} id="cf-ret" />
@@ -184,7 +184,7 @@ export const ConstructionCashFlowCalculator: React.FC = () => {
           </div>
         </div>
 
-        <div className="lg:col-span-4">
+        <div className="order-1 lg:order-2 lg:col-span-4">
           <div className={`result-panel p-6 space-y-5 lg:sticky lg:top-24 ${result.maxProjectedFundingShortage > 0 ? 'result-panel--loss' : ''}`}>
             {!result.isValid ? (
               <p role="alert" className="rounded border border-error-border bg-error-bg/20 p-3 text-sm font-medium text-error-text">

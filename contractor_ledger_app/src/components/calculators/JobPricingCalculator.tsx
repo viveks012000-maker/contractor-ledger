@@ -128,7 +128,7 @@ export const JobPricingCalculator: React.FC<JobPricingCalculatorProps> = ({
       )}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Form Inputs (Left) */}
-        <div className={isPreview ? 'lg:col-span-12 space-y-4' : 'lg:col-span-7 space-y-5'}>
+        <div className={isPreview ? 'lg:col-span-12 space-y-4' : 'order-2 lg:order-1 lg:col-span-7 space-y-5'}>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <CurrencyInput
               label="Direct Labor Cost"
@@ -220,7 +220,7 @@ export const JobPricingCalculator: React.FC<JobPricingCalculatorProps> = ({
         </div>
 
         {/* Live Calculation Output Card (Right) */}
-        <div className={isPreview ? 'lg:col-span-12' : 'lg:col-span-5'}>
+        <div className={isPreview ? 'lg:col-span-12' : 'order-1 lg:order-2 lg:col-span-5'}>
           <div className={`result-panel ${isPreview ? 'p-4 sm:p-5 space-y-4' : 'p-6 space-y-5'}`}>
             {!result.isValid && (
               <p role="alert" className="rounded border border-error-border bg-error-bg/20 p-3 text-sm font-medium text-error-text">

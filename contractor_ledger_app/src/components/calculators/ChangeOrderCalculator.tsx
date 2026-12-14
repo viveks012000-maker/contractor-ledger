@@ -73,7 +73,7 @@ export const ChangeOrderCalculator: React.FC = () => {
       />
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        <div className="lg:col-span-7 space-y-5">
+        <div className="order-2 lg:order-1 lg:col-span-7 space-y-5">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <CurrencyInput label="Original Contract Value ($)" value={originalContractValue} onChange={setOriginalContractValue} id="co-orig" />
             <CurrencyInput label="Previously Approved Change Orders ($)" hint="Enter negative value for prior net credits" min={-100000000} value={previousChangeOrders} onChange={setPreviousChangeOrders} id="co-prev" />
@@ -119,7 +119,7 @@ export const ChangeOrderCalculator: React.FC = () => {
           </div>
         </div>
 
-        <div className="lg:col-span-5">
+        <div className="order-1 lg:order-2 lg:col-span-5">
           <div className={`result-panel p-6 space-y-5 lg:sticky lg:top-24 ${result.isDeductiveCredit ? 'result-panel--loss' : ''}`}>
             {!result.isValid ? (
               <p role="alert" className="rounded border border-error-border bg-error-bg/20 p-3 text-sm font-medium text-error-text">

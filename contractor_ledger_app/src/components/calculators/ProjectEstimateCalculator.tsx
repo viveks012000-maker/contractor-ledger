@@ -169,7 +169,7 @@ export const ProjectEstimateCalculator: React.FC = () => {
       )}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Left: Itemized Line Items & Categories */}
-        <div className="lg:col-span-8 space-y-6">
+        <div className="order-2 lg:order-1 lg:col-span-8 space-y-6">
           {/* Add Line Item Form */}
           <form
             onSubmit={handleAddItem}
@@ -461,7 +461,7 @@ export const ProjectEstimateCalculator: React.FC = () => {
         </div>
 
         {/* Right: Final Estimate Rail */}
-        <div className="lg:col-span-4">
+        <div className="order-1 lg:order-2 lg:col-span-4">
           <div className="result-panel p-6 space-y-5 lg:sticky lg:top-24">
             {!result.isValid && (
               <p role="alert" className="rounded border border-error-border bg-error-bg/20 p-3 text-sm font-medium text-error-text">

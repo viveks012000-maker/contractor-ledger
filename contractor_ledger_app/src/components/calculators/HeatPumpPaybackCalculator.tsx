@@ -115,7 +115,7 @@ export const HeatPumpPaybackCalculator: React.FC = () => {
       />
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        <div className="lg:col-span-7 space-y-5">
+        <div className="order-2 lg:order-1 lg:col-span-7 space-y-5">
           <div className="p-4 rounded-lg bg-canvas border border-border-default grid grid-cols-1 sm:grid-cols-3 gap-4">
             <CurrencyInput label="Electricity Rate ($/kWh)" value={electricityRatePerKwh} onChange={setElectricityRatePerKwh} id="hp-elec-rate" />
             <CurrencyInput label="Natural Gas Rate ($/therm)" value={gasRatePerTherm} onChange={setGasRatePerTherm} id="hp-gas-rate" />
@@ -179,7 +179,7 @@ export const HeatPumpPaybackCalculator: React.FC = () => {
           <CurrencyInput label="Annual Maintenance Cost Difference ($/yr)" hint="Positive if electric servicing costs more/yr; negative if less" min={-5000} value={annualMaintenanceDifference} onChange={setAnnualMaintenanceDifference} id="hp-maint" />
         </div>
 
-        <div className="lg:col-span-5">
+        <div className="order-1 lg:order-2 lg:col-span-5">
           <div className={`result-panel p-6 space-y-5 lg:sticky lg:top-24 ${result.isValid && !result.hasPositivePayback ? 'result-panel--loss' : ''}`}>
             {!result.isValid ? (
               <p role="alert" className="rounded border border-error-border bg-error-bg/20 p-3 text-sm font-medium text-error-text">
