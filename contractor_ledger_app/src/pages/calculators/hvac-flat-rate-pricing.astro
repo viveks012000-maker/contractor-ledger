@@ -1,0 +1,46 @@
+---
+import CalculatorPageShell from '../../components/layout/CalculatorPageShell.astro';
+import { HvacFlatRateCalculator } from '../../components/calculators/HvacFlatRateCalculator';
+---
+
+<CalculatorPageShell
+  calculatorId="hvac-flat-rate-pricing"
+  title="HVAC Flat Rate Pricing Calculator"
+  description="Calculate HVAC flat-rate service pricing from burdened technician hours, parts, diagnostics, travel, consumables, warranty reserve, overhead, and target margin."
+  h1="HVAC Flat Rate Pricing Calculator"
+  lead="Build transparent, margin-accurate flat-rate HVAC repair prices from burdened technician hours, parts, diagnostics, truck roll, consumables, warranty reserves, and shop overhead."
+  instructions="Enter technician time, base wage, burden, wholesale parts, travel/diagnostic fees, warranty callback reserve, overhead, and target gross margin."
+  formulaHeading="Flat-Rate Repair Cost & Margin Formula"
+  formulaIntro="Every direct cost—including callback warranty reserve—is totaled before allocating overhead and solving for target gross margin:"
+  formulas={[
+    { text: 'Loaded Tech Labor = Hours × Base Wage × (1 + Burden % ÷ 100)' },
+    { text: 'Warranty Reserve = (Loaded Labor + Parts) × (Warranty Reserve % ÷ 100)' },
+    { text: 'Direct Cost = Loaded Labor + Parts + Diagnostic + Travel + Consumables + Warranty Reserve' },
+    { text: 'Break-Even Price = Direct Cost + Allocated Overhead' },
+    { text: 'Flat-Rate Customer Price = Break-Even Price ÷ (1 − Target Margin % ÷ 100)', highlight: true },
+  ]}
+  formulaNote="Using Cost-Divided Gross Margin prevents accidentally applying markup twice on parts and total invoice."
+  exampleIntro="Illustrative 2-hour HVAC component replacement flat-rate task:"
+  exampleInputs={[
+    'Tech Labor: 2.0 hrs @ $45/hr base + 20% burden ($54/hr loaded = $108.00)',
+    'Parts: $192.00; Warranty Reserve: 5% of labor + parts ($15.00)',
+    'Travel $25 + Consumables $10 ($35); Direct Cost = $350.00; Overhead: 10% ($35); Target Margin: 30%',
+  ]}
+  exampleOutputs={[
+    { text: 'Break-Even Price = $350.00 + $35.00 = $385.00' },
+    { text: 'Recommended Flat-Rate Price = $385.00 ÷ 0.70 = $550.00', tone: 'copper' },
+    { text: 'Expected Gross Profit = $165.00 (30.0% margin)', tone: 'profit' },
+  ]}
+  exampleDisclaimer="Starter parts, wages, and warranty reserve figures are illustrative examples only."
+  limitations={[
+    'Financial task-pricing calculator only — provides NO HVAC diagnostic procedures, EPA 608 refrigerant handling instructions, or equipment installation/repair steps.',
+    'Confirm local sales tax rules on parts or repair labor before presenting final customer invoices.',
+  ]}
+  related={[
+    { href: '/calculators/service-call-trip-charge/', title: 'Service Call & Trip Charge', description: 'Verify minimum diagnostic dispatch pricing before quoting repairs.' },
+    { href: '/calculators/labor-cost/', title: 'Labor Cost Calculator', description: 'Calculate exact crew burden and overtime multipliers.' },
+    { href: '/calculators/job-pricing/', title: 'Job Pricing Calculator', description: 'Compare three margin bid tiers for larger HVAC equipment changeouts.' },
+  ]}
+>
+  <HvacFlatRateCalculator client:load />
+</CalculatorPageShell>

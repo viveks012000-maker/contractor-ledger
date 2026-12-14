@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { CurrencyInput } from '../ui/CurrencyInput';
 import { PercentageInput } from '../ui/PercentageInput';
 import { ProfitBreakdownBar } from '../ui/ProfitBreakdownBar';
@@ -7,6 +7,7 @@ import { CurrencyAmount } from '../ui/CurrencyAmount';
 import { calculateJobPricing } from '../../lib/financial/jobPricing';
 import { formatCurrency, formatPercent } from '../../lib/financial/formatters';
 import { loadSharedSettings } from '../../lib/financial/storage';
+import { clearEstimateTransfer, loadEstimateTransfer } from '../../lib/financial/transfer';
 import type { OverheadMode } from '../../lib/financial/types';
 import { CalculatorIcon, OpenInNewIcon } from '../ui/Icons';
 
@@ -25,6 +26,22 @@ export const JobPricingCalculator: React.FC<JobPricingCalculatorProps> = ({
   const [overheadMode, setOverheadMode] = useState<OverheadMode>('fixed');
   const [overheadValue, setOverheadValue] = useState(0);
   const [targetMarginPct, setTargetMarginPct] = useState(25);
+  const [importedFrom, setImportedFrom] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (isPreview || typeof window === 'undefined') return;
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('import') !== '1') return;
+    const transfer = loadEstimateTransfer();
+    if (!transfer) return;
+    setLaborCost(transfer.laborCost);
+    setMaterialCost(transfer.materialCost);
+    setOtherCost(transfer.otherCost);
+    if (transfer.suggestedOverheadMode) setOverheadMode(transfer.suggestedOverheadMode);
+    if (transfer.suggestedOverheadValue !== undefined) setOverheadValue(transfer.suggestedOverheadValue);
+    if (transfer.suggestedMarginPct !== undefined) setTargetMarginPct(transfer.suggestedMarginPct);
+    setImportedFrom(transfer.sourceName);
+  }, [isPreview]);
 
   const result = calculateJobPricing({
     laborCost,
@@ -43,6 +60,8 @@ export const JobPricingCalculator: React.FC<JobPricingCalculatorProps> = ({
   };
 
   const handleReset = () => {
+    clearEstimateTransfer();
+    setImportedFrom(null);
     setLaborCost(600);
     setMaterialCost(450);
     setOtherCost(150);
@@ -97,6 +116,16 @@ export const JobPricingCalculator: React.FC<JobPricingCalculatorProps> = ({
       </div>
 
       {/* Main Grid: Inputs on Left, Output Card on Right */}
+      {!isPreview && importedFrom && (
+        <div role="status" className="mb-5 p-3 rounded-lg bg-brand-copper-light border border-brand-copper-border flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span className="text-text-primary font-medium">
+            Imported direct costs from <strong>{importedFrom}</strong>. Review or adjust any field below.
+          </span>
+          <button type="button" onClick={handleReset} className="font-semibold text-brand-copper hover:underline">
+            Clear &amp; Restore Example
+          </button>
+        </div>
+      )}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Form Inputs (Left) */}
         <div className={isPreview ? 'lg:col-span-12 space-y-4' : 'lg:col-span-7 space-y-5'}>

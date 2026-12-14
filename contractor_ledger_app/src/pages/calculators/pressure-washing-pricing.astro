@@ -1,0 +1,48 @@
+---
+import CalculatorPageShell from '../../components/layout/CalculatorPageShell.astro';
+import { PressureWashingCalculator } from '../../components/calculators/PressureWashingCalculator';
+---
+
+<CalculatorPageShell
+  calculatorId="pressure-washing-pricing"
+  title="Pressure Washing Pricing Calculator"
+  description="Price pressure washing and soft-wash jobs from cleaning area, crew speed, chemical usage, equipment, travel, minimum charge, and target margin."
+  h1="Pressure Washing Pricing Calculator"
+  lead="Estimate job duration, direct operating cost, price per square foot, and suggested customer quote using your own production rate and expense assumptions."
+  instructions="Enter surface area, your crew's cleaning speed, chemical and rig costs, travel, and target margin below."
+  formulaHeading="Time, Direct Cost & Minimum Charge Logic"
+  formulaIntro="Washing duration scales by your crew's production rate, plus setup and teardown time:"
+  formulas={[
+    { text: 'Washing Hours = Cleaning Area (sq ft) ÷ Production Speed (sq ft/hr)' },
+    { text: 'Person-Hours = (Washing Hours + Setup Hours) × Crew Size' },
+    { text: 'Direct Cost = Labor + Chemicals + (Wash Hrs × Rig Rate) + (Miles × $/mi)' },
+    { text: 'Margin Quote = Total Job Cost ÷ (1 − Target Margin % ÷ 100)', highlight: true },
+    { text: 'Suggested Quote = max(Margin Quote, Minimum Service Charge)', highlight: true },
+  ]}
+  formulaNote="Surface category labels organize your quote without imposing invented market $/sq ft pricing. Adjust production speed to match surface porosity, delicate wood/siding prep, or heavy oil stains."
+  exampleIntro="Illustrative 1,500 sq ft concrete driveway wash with a 1-person rig:"
+  exampleInputs={[
+    'Cleaning Area: 1,500 sq ft @ 750 sq ft/hr + 30 min setup/cleanup',
+    'Crew: 1 worker @ $40.00/hr loaded rate',
+    'Chemicals: 2 gal @ $15/gal ($30); Rig: $10/hr ($20); Travel: 20 mi @ $0.70/mi ($14)',
+    'Minimum Charge: $175.00; Overhead: $0; Target Margin: 20.0%',
+  ]}
+  exampleOutputs={[
+    { text: 'On-Site Duration = 2.0 hrs wash + 0.5 hr setup = 2.5 hrs' },
+    { text: 'Total Direct Cost = $100 labor + $30 chem + $20 rig + $14 travel = $164.00' },
+    { text: 'Suggested Quote = $164.00 ÷ 0.80 = $205.00 ($0.14/sq ft)', tone: 'copper' },
+    { text: 'Expected Gross Profit = $41.00 (20.0% margin)', tone: 'profit' },
+  ]}
+  exampleDisclaimer="Starter rates are illustrative examples only — substitute your actual wages, chemical dilutions, and minimum truck-roll thresholds."
+  limitations={[
+    'Does not generate regional market pricing or prescribe chemical dilution ratios for specific substrates.',
+    'Confirm water supply availability, runoff containment regulations, and delicate-surface PSI/soft-wash safety procedures on site.',
+  ]}
+  related={[
+    { href: '/calculators/service-call-trip-charge/', title: 'Service Call & Trip Charge', description: 'Verify your minimum service-call charge covers travel and dispatch overhead.' },
+    { href: '/calculators/painting-estimate/', title: 'Painting Estimate Calculator', description: 'Price exterior prep, priming, and finish painting after washing.' },
+    { href: '/calculators/job-pricing/', title: 'Job Pricing Calculator', description: 'Roll multiple exterior cleaning services into one target-margin bid.' },
+  ]}
+>
+  <PressureWashingCalculator client:load />
+</CalculatorPageShell>

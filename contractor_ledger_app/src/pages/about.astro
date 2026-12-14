@@ -1,9 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { AdSlot } from '../components/ui/AdSlot';
+import { CALCULATOR_CATEGORIES, TOTAL_CALCULATORS } from '../lib/calculators';
 
 const title = 'About Contractor Ledger | Free Contractor Estimating Tools';
-const description = 'Learn what Contractor Ledger calculators do, how estimates are calculated, and what the results include.';
+const description = `Learn what Contractor Ledger’s ${TOTAL_CALCULATORS} contractor estimating, financial, construction, and preliminary electrical calculators do.`;
 ---
 
 <BaseLayout title={title} description={description} canonicalPath="/about/">
@@ -20,41 +21,42 @@ const description = 'Learn what Contractor Ledger calculators do, how estimates 
         About Contractor Ledger
       </h1>
       <p class="text-base text-text-secondary leading-relaxed">
-        Contractor Ledger is a set of free browser-based estimating calculators for contractors. Enter your own job costs to estimate prices, labor, materials, break-even rates, and project totals.
+        Contractor Ledger is a suite of {TOTAL_CALCULATORS} free browser-based estimating, job-costing, construction material, financial management, and preliminary electrical planning tools built for U.S. contractors and homeowners.
       </p>
     </div>
 
     <!-- Core Philosophy -->
     <article class="bg-surface rounded-xl border border-border-default p-6 sm:p-8 shadow-subtle space-y-5">
       <h2 class="text-xl font-bold text-text-primary font-headline">
-        Tools for Everyday Estimating
+        Tools for Everyday Estimating Across Five Categories
       </h2>
       <div class="space-y-4 text-sm text-text-secondary leading-relaxed">
         <p>
-          The six calculators cover job pricing, labor cost, margin and markup, break-even, material markup, and itemized project estimates. Each shows the values it uses and updates its result as you make changes.
+          The {TOTAL_CALCULATORS} calculators span {CALCULATOR_CATEGORIES.map(c => c.title).join(', ')}. Each tool shows its underlying formulas, updates live as you adjust numbers, and runs strictly from the assumptions you enter.
         </p>
         <p>
-          The estimates reflect only the numbers entered. They do not verify supplier prices, labor rates, taxes, fees, insurance, or other costs that may apply to a job.
+          Results do not substitute for supplier quotes, payroll records, legal contract review, structural engineering, or licensed electrical and medical evaluations.
         </p>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3">
           <div class="p-4 rounded-lg bg-canvas border border-border-default">
             <h3 class="font-bold text-text-primary text-sm mb-1">Useful for</h3>
             <ul class="text-xs text-text-secondary space-y-1.5 list-disc list-inside">
-              <li>Estimating labor, materials, and overhead</li>
-              <li>Comparing target margin and markup</li>
-              <li>Building itemized project totals</li>
-              <li>Saving optional cost defaults in this browser</li>
+              <li>Estimating labor, materials, trades, and overhead</li>
+              <li>Comparing target profit margin and cost markup</li>
+              <li>Managing change orders, retainage, cash flow, and draw schedules</li>
+              <li>Preliminary residential load, battery runtime, and energy comparisons</li>
+              <li>Saving optional contractor cost defaults locally in your browser</li>
             </ul>
           </div>
 
           <div class="p-4 rounded-lg bg-canvas border border-border-default">
             <h3 class="font-bold text-text-primary text-sm mb-1">Keep in mind</h3>
             <ul class="text-xs text-text-secondary space-y-1.5 list-disc list-inside">
-              <li>Results depend on the assumptions you enter</li>
-              <li>Missing costs are not added automatically</li>
+              <li>Starter values are editable examples, never live regional prices</li>
+              <li>Structural, permitting, tax, and code checks require qualified pros</li>
+              <li>Medical battery estimates are approximations, not clinical guarantees</li>
               <li>Currency amounts are rounded to cents</li>
-              <li>Estimates are not a guaranteed bid or profit</li>
             </ul>
           </div>
         </div>
@@ -68,10 +70,10 @@ const description = 'Learn what Contractor Ledger calculators do, how estimates 
       </h2>
       <div class="space-y-3 text-sm text-text-secondary leading-relaxed">
         <p>
-          Calculations run in your browser using the values you enter. The site does not send calculator inputs to a calculation service.
+          Calculations run locally in your web browser using the values you enter. The site does not send your project estimates, equipment lists, or financial figures to an external server or database.
         </p>
         <p>
-          If you save shared cost defaults, they are stored in this browser until you clear them. The page also requests fonts from Google Fonts; see the Privacy Policy for more detail.
+          If you save shared contractor cost defaults in Cost Settings, they stay in your browser's local storage until you reset or clear them. Electrical and energy tools never import contractor profit margins automatically. See the <a href="/privacy/" class="text-brand-copper font-semibold hover:underline">Privacy Policy</a> for details.
         </p>
       </div>
     </article>

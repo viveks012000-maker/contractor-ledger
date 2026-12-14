@@ -251,11 +251,55 @@ export const CostSettingsModal: React.FC = () => {
                 <span className="text-sm text-text-muted ml-1.5">%</span>
               </div>
             </div>
+
+            <div>
+              <label htmlFor="settings-vehicle-rate" className="text-sm font-semibold text-text-primary uppercase tracking-wider block mb-1">
+                Vehicle Cost ($/mi)
+              </label>
+              <div className="h-10 rounded bg-canvas border border-border-default shadow-field flex items-center px-3 focus-within:border-brand-copper">
+                <span className="text-sm text-text-muted mr-1.5">$</span>
+                <input
+                  id="settings-vehicle-rate"
+                  type="number"
+                  inputMode="decimal"
+                  min="0"
+                  max="100"
+                  step="any"
+                  value={settings.defaultVehicleCostPerMile}
+                  onChange={e =>
+                    setSettings({ ...settings, defaultVehicleCostPerMile: parseFloat(e.target.value) || 0 })
+                  }
+                  className="w-full bg-transparent text-sm font-semibold tabular-nums focus:outline-none"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label htmlFor="settings-material-markup" className="text-sm font-semibold text-text-primary uppercase tracking-wider block mb-1">
+                Material Markup (%)
+              </label>
+              <div className="h-10 rounded bg-canvas border border-border-default shadow-field flex items-center px-3 focus-within:border-brand-copper">
+                <input
+                  id="settings-material-markup"
+                  type="number"
+                  inputMode="decimal"
+                  min="0"
+                  max="300"
+                  step="any"
+                  value={settings.defaultMaterialMarkupPercent}
+                  onChange={e =>
+                    setSettings({ ...settings, defaultMaterialMarkupPercent: parseFloat(e.target.value) || 0 })
+                  }
+                  className="w-full bg-transparent text-sm font-semibold tabular-nums focus:outline-none"
+                />
+                <span className="text-sm text-text-muted ml-1.5">%</span>
+              </div>
+            </div>
           </div>
 
           <div className="p-3 rounded bg-canvas border border-border-default text-xs text-text-secondary leading-relaxed space-y-1">
             <p><strong>Device Storage:</strong> These reusable defaults are saved in this browser's local storage and are not linked to an account.</p>
-            <p>Starter values are editable assumptions, not verified local wage, tax, or overhead rates.</p>
+            <p>Starter values (including $0.70/mi vehicle cost) are editable assumptions, not IRS rates, verified market wages, or statutory tax figures. Electrical and energy tools never pull contractor profit defaults automatically.</p>
           </div>
 
           {saveError && <p role="alert" className="text-xs font-medium text-error-text">{saveError}</p>}

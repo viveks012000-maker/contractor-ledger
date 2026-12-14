@@ -1,0 +1,51 @@
+---
+import CalculatorPageShell from '../../components/layout/CalculatorPageShell.astro';
+import { BackupBatteryRuntimeCalculator } from '../../components/calculators/BackupBatteryRuntimeCalculator';
+---
+
+<CalculatorPageShell
+  calculatorId="backup-battery-runtime"
+  title="Outage & Medical Equipment Battery Runtime Estimator"
+  description="Estimate backup battery runtime, usable Wh, inverter draw, and startup surge capacity for outage essentials and medical equipment."
+  h1="Outage & Medical Equipment Battery Runtime Estimator"
+  lead="Estimate preliminary backup battery runtime from rated Wh or Ah×V, depth of discharge, safety reserve, inverter conversion losses, and device duty cycles while checking continuous and startup surge limits."
+  instructions="Enter your power station or battery bank specifications, confirm inverter limits, and add devices using actual measured or manufacturer-specified wattages."
+  formulaHeading="Usable Energy & Runtime Formulas"
+  formulaIntro="Rated battery capacity is reduced by usable Depth of Discharge (DoD), safety reserve, and inverter conversion efficiency:"
+  formulas={[
+    { text: 'Gross Wh = Rated Wh (or Battery Ah × Nominal Voltage)' },
+    { text: 'Net Available Wh = Gross Wh × (Usable DoD % ÷ 100) × (1 − Reserve % ÷ 100)', highlight: true },
+    { text: 'Battery Draw (W) = Sum of ((Run Watts × Duty % ÷ 100 × Qty) ÷ Conversion Efficiency)' },
+    { text: 'Estimated Runtime (hrs) = Net Available Wh ÷ Total Battery Draw (W)', highlight: true },
+    { text: 'Worst-Case Startup (W) = Sum of Peak Running Watts + max(Start Watts − Run Watts)' },
+  ]}
+  formulaNote="DC-to-DC adapters bypass double AC-DC inversion losses for compatible low-voltage electronics, improving battery efficiency when manufacturer-approved."
+  exampleIntro="Illustrative 100 Ah @ 12.8V LiFePO4 battery with router and cyclic refrigerator:"
+  exampleInputs={[
+    'Battery: 100 Ah × 12.8V = 1,280 Wh; 80% usable DoD; 10% safety reserve → 921.6 Wh net',
+    'Inverter: 600W continuous / 700W surge @ 80% AC efficiency',
+    'Loads: Router (15W @ 100% duty) + Refrigerator (120W run / 700W surge @ 50% duty)',
+  ]}
+  exampleOutputs={[
+    { text: 'Average Battery Draw = (15 ÷ 0.80) + ((120 × 0.50) ÷ 0.80) = 18.75 + 75.00 = 93.8 W' },
+    { text: 'Estimated Runtime = 921.6 Wh ÷ 93.8 W = 9.83 hours', tone: 'copper' },
+    { text: 'Peak Running = 135 W (OK vs 600W) | Worst Startup = 715 W (Exceeds 700W surge!)', tone: 'profit' },
+  ]}
+  exampleDisclaimer="Illustrative non-medical example only. For CPAP or medical devices, enter actual wattage from your device manual, power brick, or wattmeter — never guess."
+  limitations={[
+    'CRITICAL MEDICAL DISCLAIMER: Never treat estimated runtime as a clinically safe treatment duration or uninterrupted life-support guarantee.',
+    'Does not insert assumed CPAP or medical device wattages — heated humidifiers, heated tubing, pressure settings, and battery temperature drastically reduce actual runtime.',
+    'Follow FDA Home Healthcare Medical Device Power Outage Checklist: maintain an emergency power file, test backup batteries regularly, register with your utility medical-baseline/priority restoration list, and prepare clinical contingency plans with your provider.',
+  ]}
+  sources={[
+    { label: 'U.S. Food & Drug Administration (FDA)', detail: 'How to Prepare for and Handle Power Outages for Medical Devices That Require Electricity (emergency checklists, utility registration, manufacturer power specs).' },
+    { label: 'U.S. Consumer Product Safety Commission (CPSC)', detail: 'Portable power station and home outage backup safety considerations.' },
+  ]}
+  related={[
+    { href: '/calculators/generator-surge-sizing/', title: 'Generator Surge Sizing', description: 'Compare fuel-powered generator running and surge capacity for extended outages.' },
+    { href: '/calculators/off-grid-wire-battery/', title: 'Off-Grid Wire & Battery', description: 'Size multi-day 12V/24V/48V battery banks and check DC cable voltage drop.' },
+    { href: '/calculators/electrical-panel-load/', title: 'Electrical Panel Load Check', description: 'Evaluate main service panel demand before installing transfer equipment.' },
+  ]}
+>
+  <BackupBatteryRuntimeCalculator client:load />
+</CalculatorPageShell>

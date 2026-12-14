@@ -1,0 +1,45 @@
+---
+import CalculatorPageShell from '../../components/layout/CalculatorPageShell.astro';
+import { ContractorOverheadCalculator } from '../../components/calculators/ContractorOverheadCalculator';
+---
+
+<CalculatorPageShell
+  calculatorId="contractor-overhead"
+  title="Contractor Overhead Calculator"
+  description="Calculate annual and monthly indirect contractor overhead, overhead recovery per billable hour, and overhead as a percentage of revenue."
+  h1="Contractor Overhead Calculator"
+  lead="Aggregate indirect operating expenses across monthly and annual billing cycles to determine your true overhead cost per billable hour and share of gross revenue."
+  instructions="Enter indirect expenses using monthly or annual frequency, then specify expected annual billable crew hours and revenue."
+  formulaHeading="Indirect Overhead Normalization & Recovery"
+  formulaIntro="Monthly expenses multiply by 12 so every category is compared on a consistent annual baseline:"
+  formulas={[
+    { text: 'Annual Expense = Monthly Amount × 12 (or Annual Amount × 1)' },
+    { text: 'Total Monthly Overhead = Total Annual Overhead ÷ 12' },
+    { text: 'Overhead per Billable Hour = Total Annual Overhead ÷ Annual Billable Hours', highlight: true },
+    { text: 'Overhead % of Revenue = (Total Annual Overhead ÷ Annual Revenue) × 100', highlight: true },
+  ]}
+  formulaNote="Direct job costs—field crew wages, payroll burden already included in labor rates, job-specific materials, and subcontractor invoices—belong in direct job pricing rather than overhead."
+  exampleIntro="Illustrative small contracting shop overhead check:"
+  exampleInputs={[
+    'Shop Rent: $1,500/mo ($18,000/yr); Commercial Insurance: $6,000/yr',
+    'Annual Billable Crew Hours: 2,400 hrs/yr; Expected Revenue: $240,000/yr',
+  ]}
+  exampleOutputs={[
+    { text: 'Total Annual Overhead = $18,000 + $6,000 = $24,000.00 / yr' },
+    { text: 'Monthly Overhead Burn = $2,000.00 / mo' },
+    { text: 'Overhead Recovery Needed = $10.00 per billable hour', tone: 'copper' },
+    { text: 'Overhead Share of Revenue = 10.0%', tone: 'profit' },
+  ]}
+  exampleDisclaimer="Starter amounts are illustrative only; verify actual lease, insurance, and administrative payroll records."
+  limitations={[
+    'Does not include direct field labor, workers’ compensation already inside labor burden, or direct job materials.',
+    'Do not enter owner billable field wages here if those wages are already priced as direct labor on estimates.',
+  ]}
+  related={[
+    { href: '/calculators/break-even/', title: 'Break-Even Rate Calculator', description: 'Combine fixed monthly overhead with hourly variable costs to find break-even rates.' },
+    { href: '/calculators/job-pricing/', title: 'Job Pricing Calculator', description: 'Apply your overhead allocation and target margin to individual job bids.' },
+    { href: '/calculators/handyman-hourly-rate/', title: 'Handyman Hourly Rate', description: 'Translate solo operator overhead and pay goals into an hourly rate.' },
+  ]}
+>
+  <ContractorOverheadCalculator client:load />
+</CalculatorPageShell>

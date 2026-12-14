@@ -10,14 +10,16 @@ const baseUrl = (process.env.SCREENSHOT_BASE_URL ?? 'http://127.0.0.1:4321').rep
 
 fs.mkdirSync(outDir, { recursive: true });
 
+const calculatorsSource = fs.readFileSync(path.resolve(__dirname, '../src/lib/calculators.ts'), 'utf8');
+const calculatorPaths = [...calculatorsSource.matchAll(/href:\s*'(\/calculators\/[^']+)'/g)].map(m => m[1]);
+const calculatorRoutes = calculatorPaths.map(calcPath => ({
+  name: calcPath.replace(/^\/calculators\/|\/$/g, ''),
+  path: calcPath,
+}));
+
 const routes = [
   { name: 'homepage', path: '/' },
-  { name: 'job-pricing', path: '/calculators/job-pricing/' },
-  { name: 'labor-cost', path: '/calculators/labor-cost/' },
-  { name: 'profit-margin', path: '/calculators/profit-margin/' },
-  { name: 'break-even', path: '/calculators/break-even/' },
-  { name: 'material-markup', path: '/calculators/material-markup/' },
-  { name: 'project-estimate', path: '/calculators/project-estimate/' },
+  ...calculatorRoutes,
   { name: 'methodology', path: '/methodology/' },
   { name: 'about', path: '/about/' },
   { name: 'contact', path: '/contact/' },
@@ -26,7 +28,7 @@ const routes = [
   { name: '404', path: '/non-existent-page/' },
 ];
 
-const viewports = [
+const allViewports = [
   { name: 'desktop-1440', width: 1440, height: 900 },
   { name: 'desktop-1280', width: 1280, height: 800 },
   { name: 'tablet-1024', width: 1024, height: 768 },
@@ -34,6 +36,13 @@ const viewports = [
   { name: 'mobile-375', width: 375, height: 812 },
   { name: 'mobile-320', width: 320, height: 568 },
 ];
+
+const selectedViewportNames = process.env.SCREENSHOT_VIEWPORTS
+  ? new Set(process.env.SCREENSHOT_VIEWPORTS.split(',').map(v => v.trim()).filter(Boolean))
+  : null;
+const viewports = selectedViewportNames
+  ? allViewports.filter(v => selectedViewportNames.has(v.name))
+  : allViewports;
 
 async function run() {
   const browser = await chromium.launch();
@@ -109,6 +118,27 @@ async function run() {
       await page.getByRole('dialog', { name: 'Contractor Cost Settings' }).waitFor({ state: 'visible' });
       await page.screenshot({ path: path.join(outDir, `modal-settings_${viewport.name}.png`) });
       screenshotCount += 1;
+      await page.locator('#settings-close').click();
+
+      if (viewport.width < 1024) {
+        await page.locator('#mobile-menu-toggle').click();
+        await page.locator('#mobile-navigation').waitFor({ state: 'visible' });
+        await page.screenshot({ path: path.join(outDir, `mobile-nav_${viewport.name}.png`) });
+        screenshotCount += 1;
+      }
+
+      await page.goto(`${baseUrl}/calculators/deck-material-cost/`, { waitUntil: 'networkidle' });
+      currentRoute = '/calculators/deck-material-cost/';
+      await page.locator('#deck-length').fill('-5');
+      await page.screenshot({ path: path.join(outDir, `invalid-input_${viewport.name}.png`) });
+      screenshotCount += 1;
+
+      await page.goto(`${baseUrl}/calculators/job-pricing/`, { waitUntil: 'networkidle' });
+      currentRoute = '/calculators/job-pricing/';
+      await page.locator('#job-labor').fill('987654321');
+      await page.screenshot({ path: path.join(outDir, `long-numeric_${viewport.name}.png`) });
+      screenshotCount += 1;
+
       await context.close();
     }
   } finally {

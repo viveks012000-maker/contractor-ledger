@@ -1,0 +1,48 @@
+---
+import CalculatorPageShell from '../../components/layout/CalculatorPageShell.astro';
+import { DrywallMaterialCalculator } from '../../components/calculators/DrywallMaterialCalculator';
+---
+
+<CalculatorPageShell
+  calculatorId="drywall-material-cost"
+  title="Drywall Material & Cost Calculator"
+  description="Estimate drywall sheets, fasteners, joint compound, tape rolls, waste allowances, hanging labor, finishing costs, and bid price."
+  h1="Drywall Material & Cost Calculator"
+  lead="Estimate wall and ceiling drywall sheets after door and window deductions, calculate screws, compound, and tape from user-entered coverage rates, and price the complete installation."
+  instructions="Enter wall and ceiling areas, openings, layer count, sheet dimensions, finishing coverage rates, and labor costs below."
+  formulaHeading="Area-Based Sheet & Finishing Coverage Logic"
+  formulaIntro="Drywall sheets scale with the number of board layers (e.g., double-layer assemblies), while joint compound and tape apply only to the exposed finished face:"
+  formulas={[
+    { text: 'Net Wall Area = max(0, Gross Wall Area − Door & Window Openings)' },
+    { text: 'Exposed Face Area = Net Wall Area + Ceiling Area' },
+    { text: 'Sheets Needed = ceil(((Exposed Face × Layers) × (1 + Waste % ÷ 100)) ÷ Sheet Area)', highlight: true },
+    { text: 'Compound Gallons = ceil(Exposed Face ÷ Compound Sq Ft per Gallon)' },
+    { text: 'Recommended Bid = Total Job Cost ÷ (1 − Target Margin % ÷ 100)', highlight: true },
+  ]}
+  formulaNote="Theoretical area-based sheet counts help establish material budgets quickly, but exact board ordering on complex layouts should be checked against stud spacing and room-by-room sheet orientation."
+  exampleIntro="Illustrative multi-wall room with 2 fire-rated drywall layers:"
+  exampleInputs={[
+    'Wall Area: 480 sq ft; Ceiling: 200 sq ft; 2 doors (42 sq ft) + 2 windows (30 sq ft) deducted',
+    '2 layers of 4×8 ft (32 sq ft) sheets, 10% waste; 32 screws/sheet; 100 sq ft/gal compound; 350 sq ft/roll tape',
+    'Materials: $15/sheet, $25/screw box (1,000), $20/gal mud, $8/tape, $50 bead; Labor: $800 hang + $900 finish; 20% margin',
+  ]}
+  exampleOutputs={[
+    { text: 'Exposed Face = (480 − 72) + 200 = 608 sq ft; 2 layers = 1,216 sq ft' },
+    { text: 'With 10% Waste = 1,337.6 sq ft ÷ 32 = 42 sheets (1,344 screws → 2 boxes)' },
+    { text: 'Exposed Finishing = 7 gal compound + 2 rolls tape → Total Materials = $896.00' },
+    { text: 'Total Direct Cost = $896 + $1,700 labor = $2,596.00 → Bid Price = $3,245.00', tone: 'copper' },
+    { text: 'Expected Gross Profit = $649.00 (20.0% margin)', tone: 'profit' },
+  ]}
+  exampleDisclaimer="Starter coverage rates and sheet prices are illustrative only; Level 5 skim coats consume substantially more compound than Level 3/4 taping."
+  limitations={[
+    'Area-based sheet estimation does not generate an exact room-by-room cutting diagram or stud-centering sheet layout.',
+    'Specialty moisture-resistant, acoustic, or Type X fire-code board requirements must be confirmed with local building officials and plans.',
+  ]}
+  related={[
+    { href: '/calculators/painting-estimate/', title: 'Painting Estimate Calculator', description: 'Estimate primer and finish paint coats after drywall finishing is complete.' },
+    { href: '/calculators/project-estimate/', title: 'Project Estimate Ledger', description: 'Combine framing, insulation, drywall, and painting into one bid.' },
+    { href: '/calculators/material-markup/', title: 'Material Markup Calculator', description: 'Test standalone markup and waste buffers on drywall packages.' },
+  ]}
+>
+  <DrywallMaterialCalculator client:load />
+</CalculatorPageShell>

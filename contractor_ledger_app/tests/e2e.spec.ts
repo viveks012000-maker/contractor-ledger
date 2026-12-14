@@ -1,4 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
+import { CALCULATORS } from '../src/lib/calculators';
 
 async function waitForInteractiveIslands(page: Page): Promise<void> {
   await page.waitForFunction(() =>
@@ -31,7 +32,7 @@ test.describe('Contractor Ledger End-to-End Suite', () => {
       await moduleGate;
       await route.continue();
     });
-    await page.goto('/calculators/job-pricing/', { waitUntil: 'commit' });
+    await page.goto('/calculators/job-pricing/', { waitUntil: 'domcontentloaded' });
     const calculator = page.locator('#job-labor').locator('xpath=ancestor::astro-island[1]');
     await expect(calculator).toHaveAttribute('aria-busy', 'true');
     await expect(calculator).toHaveAttribute('inert', '');
@@ -316,7 +317,7 @@ test.describe('Contractor Ledger End-to-End Suite', () => {
     await expect(trigger).toHaveAttribute('aria-expanded', 'true');
     await expect(navigation).toBeVisible();
     await expect(navigation.getByRole('link', { name: 'Home' })).toBeVisible();
-    await expect(navigation.locator('a[href^="/calculators/"]')).toHaveCount(6);
+    await expect(navigation.locator('a[href^="/calculators/"]')).toHaveCount(CALCULATORS.length);
     await expect(navigation.getByRole('link', { name: 'Project Estimate' })).toHaveAttribute('aria-current', 'page');
     const lastLink = navigation.getByRole('link', { name: 'Contact' });
     if ((page.viewportSize()?.height ?? 0) < 600) {
@@ -484,9 +485,8 @@ test.describe('Contractor Ledger End-to-End Suite', () => {
   test('Sitemap, robots, and indexable route metadata match the configured public origin', async ({ page, request }) => {
     const publicOrigin = new URL(process.env.PUBLIC_SITE_URL!).origin;
     const routes = [
-      '/', '/calculators/job-pricing/', '/calculators/labor-cost/',
-      '/calculators/profit-margin/', '/calculators/break-even/',
-      '/calculators/material-markup/', '/calculators/project-estimate/',
+      '/',
+      ...CALCULATORS.map(c => c.href),
       '/methodology/', '/about/', '/contact/', '/privacy/', '/terms/',
     ];
 
@@ -501,6 +501,7 @@ test.describe('Contractor Ledger End-to-End Suite', () => {
     const robots = await robotsResponse.text();
     expect(robots).toContain(`Sitemap: ${publicOrigin}/sitemap.xml`);
 
+    const labelByRoute = Object.fromEntries(CALCULATORS.map(c => [c.href, c.breadcrumbLabel]));
     const titles = new Set<string>();
     const descriptions = new Set<string>();
     for (const route of routes) {
@@ -540,14 +541,6 @@ test.describe('Contractor Ledger End-to-End Suite', () => {
       } else if (route.startsWith('/calculators/')) {
         await expect(schema).toHaveCount(1);
         const structuredData = JSON.parse((await schema.textContent()) ?? '{}');
-        const labelByRoute: Record<string, string> = {
-          '/calculators/job-pricing/': 'Job Pricing',
-          '/calculators/labor-cost/': 'Labor Cost',
-          '/calculators/profit-margin/': 'Profit Margin',
-          '/calculators/break-even/': 'Break-Even',
-          '/calculators/material-markup/': 'Material Markup',
-          '/calculators/project-estimate/': 'Project Estimate',
-        };
         const label = labelByRoute[route];
         expect(structuredData).toMatchObject({
           '@context': 'https://schema.org',
@@ -588,19 +581,142 @@ test.describe('Contractor Ledger End-to-End Suite', () => {
         expect(html, `${route} should expose a crawlable link to ${destination}`).toContain(`href="${destination}"`);
       }
     }
+
+    for (const calc of CALCULATORS) {
+      const response = await request.get(calc.href);
+      expect(response.status(), `${calc.href} should return 200`).toBe(200);
+      const html = await response.text();
+      expect(html).toContain('Related');
+    }
   });
 
   test('All published pages fit the active viewport without horizontal overflow', async ({ page }) => {
     const routes = [
-      '/', '/calculators/job-pricing/', '/calculators/labor-cost/',
-      '/calculators/profit-margin/', '/calculators/break-even/',
-      '/calculators/material-markup/', '/calculators/project-estimate/',
+      '/',
+      ...CALCULATORS.map(c => c.href),
       '/methodology/', '/about/', '/contact/', '/privacy/', '/terms/', '/non-existent-page',
     ];
     for (const route of routes) {
       await gotoInteractiveRoute(page, route === '/non-existent-page' ? '/non-existent-page/' : route, { waitUntil: 'domcontentloaded' });
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
       expect(overflow, `${route} overflows at ${page.viewportSize()?.width}px`).toBe(false);
+    }
+  });
+
+  test('Homepage displays exactly 31 unique calculators across 5 categories and supports filtering and search', async ({ page }) => {
+    await gotoInteractiveRoute(page, '/');
+    await expect(page.locator('#core-calculators a[data-calc-card="true"]')).toHaveCount(31);
+
+    // Filter by Electrical & Energy
+    await page.getByRole('button', { name: 'Electrical & Energy (5)' }).click();
+    await expect(page.locator('#core-calculators a[data-calc-card="true"]:visible')).toHaveCount(5);
+
+    // Filter by keyword search
+    await page.getByRole('button', { name: 'All (31)' }).click();
+    await expect(page.locator('#core-calculators a[data-calc-card="true"]:visible')).toHaveCount(31);
+    const search = page.locator('#calculator-directory-search');
+    await search.fill('retainage');
+    await expect(page.locator('#core-calculators a[data-calc-card="true"]:visible')).toHaveCount(2);
+    await expect(page.locator('#core-calculators a[href="/calculators/construction-retainage/"]')).toBeVisible();
+    await expect(page.locator('#core-calculators a[href="/calculators/contractor-payment-schedule/"]')).toBeVisible();
+
+    await search.fill('holdback');
+    await expect(page.locator('#core-calculators a[data-calc-card="true"]:visible')).toHaveCount(1);
+    await expect(page.locator('#core-calculators a[href="/calculators/construction-retainage/"]')).toBeVisible();
+
+    await search.fill('no-such-tool-xyz');
+    await expect(page.locator('#calculator-empty-state')).toBeVisible();
+    await page.locator('#calculator-clear-filter').click();
+    await expect(page.locator('#core-calculators a[data-calc-card="true"]:visible')).toHaveCount(31);
+  });
+
+  test('New construction, trade, financial, and electrical calculators hydrate, compute, reset, and transfer cleanly', async ({ page }) => {
+    const pageErrors: string[] = [];
+    page.on('pageerror', err => pageErrors.push(err.message));
+
+    // Deck Material -> change length -> verify update -> reset -> transfer to Job Pricing
+    await gotoInteractiveRoute(page, '/calculators/deck-material-cost/');
+    await expect(page.locator('.result-panel').getByText('$4,400.00').first()).toBeVisible();
+    await page.locator('#deck-length').fill('20');
+    await expect(page.locator('.result-panel').getByText('240 sq ft').first()).toBeVisible();
+    await page.getByRole('button', { name: 'Reset Example' }).click();
+    await expect(page.locator('.result-panel').getByText('$4,400.00').first()).toBeVisible();
+
+    await page.getByRole('button', { name: 'Send to Job Pricing' }).click();
+    await waitForInteractiveIslands(page);
+    await expect(page).toHaveURL('/calculators/job-pricing/?import=1');
+    await expect(page.getByText('Imported direct costs from')).toBeVisible();
+    await expect(page.locator('#job-labor')).toHaveValue('1200');
+    await page.getByRole('button', { name: 'Clear & Restore Example' }).click();
+    await expect(page.locator('#job-labor')).toHaveValue('600');
+
+    // Concrete Calculator
+    await gotoInteractiveRoute(page, '/calculators/concrete-quantity-cost/');
+    await expect(page.locator('.result-panel').getByText('4.07').first()).toBeVisible();
+
+    // Electrical Panel Load Check + safety warning visibility
+    await gotoInteractiveRoute(page, '/calculators/electrical-panel-load/');
+    await expect(page.getByText('Preliminary Educational Estimate — Not NEC-Certified or Permit-Ready')).toBeVisible();
+    await expect(page.locator('.result-panel').getByText('142.1').first()).toBeVisible();
+
+    // Backup Battery Runtime + medical safety callout visibility
+    await gotoInteractiveRoute(page, '/calculators/backup-battery-runtime/');
+    await expect(page.getByText('Critical Medical Equipment & Life-Safety Limitations')).toBeVisible();
+    await page.getByRole('button', { name: 'Add Medical Load (0W Prompt)' }).click();
+    await expect(page.getByText('Medical Load Warning:')).toBeVisible();
+
+    // Heat Pump Payback (checks Section 25C legislative notice)
+    await gotoInteractiveRoute(page, '/calculators/heat-pump-induction-payback/');
+    await expect(page.getByText('December 31, 2025').first()).toBeVisible();
+
+    // Generator Surge Sizing (checks CPSC 20-ft & backfeeding notice)
+    await gotoInteractiveRoute(page, '/calculators/generator-surge-sizing/');
+    await expect(page.getByText('at least 20 feet away').first()).toBeVisible();
+
+    // Off-Grid Wire/Battery (checks NEC Table 8 and ampacity warning)
+    await gotoInteractiveRoute(page, '/calculators/off-grid-wire-battery/');
+    await expect(page.getByText('Ampacity Check Required:')).toBeVisible();
+
+    // Change Order deductive check
+    await gotoInteractiveRoute(page, '/calculators/construction-change-order/');
+    await page.locator('#co-labor').fill('0');
+    await page.locator('#co-mat').fill('0');
+    await page.locator('#co-equip').fill('0');
+    await page.locator('#co-sub').fill('0');
+    await expect(page.locator('.result-panel').getByText('-$600.00').first()).toBeVisible();
+
+    // Payment Schedule over-allocation warning
+    await gotoInteractiveRoute(page, '/calculators/contractor-payment-schedule/');
+    await page.locator('#ps-dep-pct').fill('90');
+    await expect(page.locator('.result-panel').getByRole('alert')).toContainText('exceed the remaining available contract balance');
+
+    expect(pageErrors).toEqual([]);
+  });
+
+  test('All 8 required desktop, tablet, and mobile viewport widths render without horizontal overflow on key routes', async ({ page }) => {
+    const requiredWidths = [320, 360, 375, 390, 428, 768, 1024, 1440];
+    const sampleRoutes = [
+      '/',
+      '/calculators/deck-material-cost/',
+      '/calculators/construction-cash-flow/',
+      '/calculators/electrical-panel-load/',
+      '/calculators/off-grid-wire-battery/',
+    ];
+
+    for (const width of requiredWidths) {
+      await page.setViewportSize({ width, height: 800 });
+      for (const route of sampleRoutes) {
+        await gotoInteractiveRoute(page, route, { waitUntil: 'domcontentloaded' });
+        const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+        expect(overflow, `${route} overflows at ${width}px`).toBe(false);
+      }
+    }
+  });
+
+  test('Preserved Search Console verification static endpoints remain accessible', async ({ request }) => {
+    for (const path of ['/google6f7ba9cd7518f381.html', '/googled83f8fb98f4d4f5d.html']) {
+      const response = await request.get(path);
+      expect(response.status()).toBe(200);
     }
   });
 
@@ -629,5 +745,149 @@ test.describe('Contractor Ledger End-to-End Suite', () => {
 
     await gotoInteractiveRoute(page, '/terms/');
     await expect(page.locator('h1')).toContainText('Terms of Service');
+  });
+
+  test('Remaining 16 new calculators hydrate, recalculate on input, validate safely, and reset cleanly', async ({ page }) => {
+    const pageErrors: string[] = [];
+    const consoleErrors: string[] = [];
+    page.on('pageerror', err => pageErrors.push(err.message));
+    page.on('console', msg => {
+      if (msg.type() === 'error') consoleErrors.push(msg.text());
+    });
+
+    const cases: Array<{ route: string; inputId: string; newValue: string }> = [
+      { route: '/calculators/pressure-washing-pricing/', inputId: '#pw-area', newValue: '4000' },
+      { route: '/calculators/painting-estimate/', inputId: '#paint-len', newValue: '30' },
+      { route: '/calculators/handyman-hourly-rate/', inputId: '#hm-owner-pay', newValue: '95000' },
+      { route: '/calculators/roofing-estimate/', inputId: '#roof-footprint', newValue: '2500' },
+      { route: '/calculators/fence-material-cost/', inputId: '#fence-spacing', newValue: '6' },
+      { route: '/calculators/lawn-mowing-pricing/', inputId: '#lawn-area', newValue: '22000' },
+      { route: '/calculators/contractor-overhead/', inputId: '#oh-billable-hrs', newValue: '1800' },
+      { route: '/calculators/drywall-material-cost/', inputId: '#dw-wall', newValue: '2400' },
+      { route: '/calculators/flooring-installation-cost/', inputId: '#fl-cov-box', newValue: '30' },
+      { route: '/calculators/house-cleaning-pricing/', inputId: '#hc-area', newValue: '3200' },
+      { route: '/calculators/construction-retainage/', inputId: '#ret-orig', newValue: '150000' },
+      { route: '/calculators/estimated-vs-actual-job-cost/', inputId: '#eva-est-rev', newValue: '20000' },
+      { route: '/calculators/equipment-rental-vs-purchase/', inputId: '#eq-price', newValue: '60000' },
+      { route: '/calculators/construction-cash-flow/', inputId: '#cf-start', newValue: '40000' },
+      { route: '/calculators/service-call-trip-charge/', inputId: '#sc-miles', newValue: '40' },
+      { route: '/calculators/hvac-flat-rate-pricing/', inputId: '#hvac-hrs', newValue: '4' },
+    ];
+
+    for (const item of cases) {
+      await gotoInteractiveRoute(page, item.route);
+      const panel = page.locator('.result-panel').first();
+      await expect(panel).toBeVisible();
+      const initialText = (await panel.innerText()).trim();
+      expect(initialText).not.toMatch(/\bNaN\b|\bInfinity\b|\bundefined\b/);
+
+      const input = page.locator(item.inputId);
+      await input.fill(item.newValue);
+      const updatedText = (await panel.innerText()).trim();
+      expect(updatedText, `${item.route} should recalculate when ${item.inputId} changes`).not.toBe(initialText);
+      expect(updatedText).not.toMatch(/\bNaN\b|\bInfinity\b|\bundefined\b/);
+
+      // Reject extreme invalid input gracefully without NaN/Infinity
+      await input.fill('1e308');
+      const invalidStateText = (await panel.innerText()).trim();
+      expect(invalidStateText).not.toMatch(/\bNaN\b|\bInfinity\b|\bundefined\b/);
+
+      await page.getByRole('button', { name: 'Reset Example' }).click();
+      const resetText = (await panel.innerText()).trim();
+      expect(resetText, `${item.route} Reset Example should restore initial calculation`).toBe(initialText);
+    }
+
+    expect(pageErrors).toEqual([]);
+    expect(consoleErrors).toEqual([]);
+  });
+
+  test('All 37 published routes have zero console errors, valid labels, keyboard focusability, and zero broken internal links', async ({ page, request }) => {
+    const pageErrors: string[] = [];
+    const consoleErrors: string[] = [];
+    page.on('pageerror', err => pageErrors.push(`${page.url()}: ${err.message}`));
+    page.on('console', msg => {
+      if (msg.type() === 'error') consoleErrors.push(`${page.url()}: ${msg.text()}`);
+    });
+
+    const routes = [
+      '/',
+      ...CALCULATORS.map(c => c.href),
+      '/methodology/',
+      '/about/',
+      '/contact/',
+      '/privacy/',
+      '/terms/',
+    ];
+
+    const discoveredInternalPaths = new Set<string>();
+
+    for (const route of routes) {
+      await gotoInteractiveRoute(page, route);
+
+      // Collect internal links and verify headings + accessible form control names + no positive tabindex
+      const audit = await page.evaluate(() => {
+        const hrefs = Array.from(document.querySelectorAll<HTMLAnchorElement>('a[href]'))
+          .map(a => a.getAttribute('href') || '')
+          .filter(h => h.startsWith('/') && !h.startsWith('//'));
+
+        const badControls: string[] = [];
+        for (const el of Array.from(document.querySelectorAll<HTMLElement>('input, select, textarea'))) {
+          if (el instanceof HTMLInputElement && el.type === 'hidden') continue;
+          const style = getComputedStyle(el);
+          if (style.display === 'none' || style.visibility === 'hidden') continue;
+          const ariaLabel = el.getAttribute('aria-label')?.trim() || '';
+          const ariaLabelledBy = el.getAttribute('aria-labelledby')?.trim() || '';
+          const id = el.getAttribute('id');
+          const hasForLabel = id ? Boolean(document.querySelector(`label[for="${CSS.escape(id)}"]`)?.textContent?.trim()) : false;
+          const hasWrappingLabel = Boolean(el.closest('label')?.textContent?.trim());
+          if (!ariaLabel && !ariaLabelledBy && !hasForLabel && !hasWrappingLabel) {
+            badControls.push(`${el.tagName.toLowerCase()}#${id || el.getAttribute('name') || 'unnamed'}`);
+          }
+        }
+
+        const positiveTabindex = Array.from(document.querySelectorAll<HTMLElement>('[tabindex]'))
+          .filter(el => Number(el.getAttribute('tabindex')) > 0)
+          .length;
+
+        const unnamedButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('button'))
+          .filter(btn => {
+            const style = getComputedStyle(btn);
+            if (style.display === 'none' || style.visibility === 'hidden') return false;
+            const text = btn.textContent?.trim() || '';
+            const label = btn.getAttribute('aria-label')?.trim() || btn.getAttribute('title')?.trim() || '';
+            return !text && !label;
+          })
+          .length;
+
+        const h1Count = document.querySelectorAll('h1').length;
+
+        return { hrefs, badControls, positiveTabindex, unnamedButtons, h1Count };
+      });
+
+      for (const href of audit.hrefs) {
+        const pathOnly = href.split('#')[0].split('?')[0] || '/';
+        discoveredInternalPaths.add(pathOnly);
+      }
+
+      expect(audit.h1Count, `${route} should have exactly 1 <h1>`).toBe(1);
+      expect(audit.badControls, `${route} unlabeled controls: ${audit.badControls.join(', ')}`).toEqual([]);
+      expect(audit.positiveTabindex, `${route} positive tabindex count`).toBe(0);
+      expect(audit.unnamedButtons, `${route} unnamed visible buttons`).toBe(0);
+    }
+
+    // Verify every discovered internal link returns HTTP 200
+    for (const internalPath of discoveredInternalPaths) {
+      const response = await request.get(internalPath);
+      expect(response.status(), `Broken internal link: ${internalPath}`).toBe(200);
+    }
+
+    // Keyboard tab navigation sanity check on a new calculator route
+    await gotoInteractiveRoute(page, '/calculators/electrical-panel-load/');
+    await page.keyboard.press('Tab');
+    const firstFocusedTag = await page.evaluate(() => document.activeElement?.textContent?.trim() || '');
+    expect(firstFocusedTag).toContain('Skip to main content');
+
+    expect(pageErrors).toEqual([]);
+    expect(consoleErrors).toEqual([]);
   });
 });

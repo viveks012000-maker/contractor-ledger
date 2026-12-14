@@ -1,0 +1,51 @@
+---
+import CalculatorPageShell from '../../components/layout/CalculatorPageShell.astro';
+import { HeatPumpPaybackCalculator } from '../../components/calculators/HeatPumpPaybackCalculator';
+---
+
+<CalculatorPageShell
+  calculatorId="heat-pump-induction-payback"
+  title="Gas-to-Heat-Pump & Induction Payback Calculator"
+  description="Compare gas vs. electric operating costs, BTU-to-kWh conversions, incremental install cost, and simple payback for space heating, water heating, and induction cooking."
+  h1="Gas-to-Heat-Pump & Induction Payback Calculator"
+  lead="Compare annual energy costs and simple payback when transitioning gas space heating, water heating, or cooking to heat pumps and induction ranges using exact thermal conversions."
+  instructions="Enter local electricity and natural gas rates, toggle each appliance segment you are evaluating, enter efficiencies and incremental costs, and confirm any active local rebates."
+  formulaHeading="Thermal Equivalence & Payback Formulas"
+  formulaIntro="Each end-use preserves its own physical efficiency metric rather than misapplying heat pump COP to cooking:"
+  formulas={[
+    { text: '1 Therm = 100,000 BTU | 1 kWh = 3,412.14 BTU' },
+    { text: 'Delivered Thermal BTU = Gas Therms × 100,000 × Gas Appliance Efficiency' },
+    { text: 'New Electric kWh = Delivered BTU ÷ (3,412.14 × Electric COP / UEF / Thermal Eff.)', highlight: true },
+    { text: 'Net Incremental Cost = max(0, Gross Install − Avoided Gas Replacement − Confirmed Rebates)' },
+    { text: 'Simple Payback (yrs) = Net Incremental Cost ÷ Year-1 Savings (when Savings > $0)', highlight: true },
+  ]}
+  formulaNote="Under current U.S. federal tax law (OBBBA), the Section 25C federal tax credit expired for property placed in service after December 31, 2025. Leave rebates at $0 unless you have confirmed an active utility, state, or municipal incentive."
+  exampleIntro="Illustrative space-heating conversion (600 therms/yr @ 80% AFUE furnace → COP 3.0 heat pump):"
+  exampleInputs={[
+    'Rates: $0.14/kWh electricity, $1.50/therm gas ($900.00/yr baseline gas)',
+    'Delivered Heat = 600 × 100,000 × 0.80 = 48,000,000 BTU/yr',
+    'Incremental Investment: $14,000 HP − $6,000 avoided furnace replacement = $8,000 net ($0 rebates)',
+  ]}
+  exampleOutputs={[
+    { text: 'Heat Pump Electricity Needed = 48,000,000 ÷ (3,412.14 × 3.0) = 4,689.1 kWh/yr ($656.48/yr)' },
+    { text: 'Year-1 Operating Savings = $900.00 − $656.48 = $243.52 / yr', tone: 'profit' },
+    { text: 'Simple Payback = $8,000 ÷ $243.52 = 32.9 years (or negative savings in high-kWh/low-gas regions)', tone: 'copper' },
+  ]}
+  exampleDisclaimer="Starter rates, efficiencies, and installation quotes are illustrative examples only; high electricity-to-gas rate ratios can produce negative savings and no positive payback."
+  limitations={[
+    'Heat pump seasonal COP drops in cold climates — consult NEEP Cold Climate specs and Manual J/S sizing for your specific climate zone.',
+    'Does not automatically apply expired federal tax credits or unverified state rebates.',
+    'Does not include electrical panel upgrade costs inside install costs unless you add them to the equipment installation figures.',
+  ]}
+  sources={[
+    { label: 'U.S. Department of Energy (DOE) & EIA', detail: 'Exact thermal definitions (1 therm = 100,000 BTU; 1 kWh = 3,412.14 BTU), Residential Cooking Efficiency test findings (~84–90% induction vs ~32–40% gas), and HSPF2-to-COP conversions.' },
+    { label: 'Internal Revenue Service (IRS)', detail: 'Section 25C Energy Efficient Home Improvement Credit termination effective after December 31, 2025.' },
+  ]}
+  related={[
+    { href: '/calculators/electrical-panel-load/', title: 'Electrical Panel Load Check', description: 'Check preliminary 240V service capacity before adding heat pumps or induction ranges.' },
+    { href: '/calculators/hvac-flat-rate-pricing/', title: 'HVAC Flat Rate Pricing', description: 'Price HVAC repairs and service calls using contractor margin math.' },
+    { href: '/calculators/job-pricing/', title: 'Job Pricing Calculator', description: 'Price contractor heat-pump installation bids with overhead and target margin.' },
+  ]}
+>
+  <HeatPumpPaybackCalculator client:load />
+</CalculatorPageShell>

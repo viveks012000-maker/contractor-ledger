@@ -1,14 +1,15 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { TOTAL_CALCULATORS } from '../lib/calculators';
 
 const title = 'Page Not Found (404) | Contractor Ledger';
-const description = 'The requested calculator or ledger page could not be located. Explore our six trade financial calculators.';
+const description = `The requested calculator or ledger page could not be located. Explore our ${TOTAL_CALCULATORS} contractor estimating, financial, and electrical calculators.`;
 ---
 
 <BaseLayout title={title} description={description} robots="noindex, follow">
   <div class="max-w-2xl mx-auto px-4 sm:px-6 py-16 sm:py-24 text-center space-y-6">
     <div class="w-16 h-16 rounded-2xl bg-brand-copper-light text-brand-copper flex items-center justify-center mx-auto shadow-xs">
-      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <circle cx="12" cy="12" r="10" />
         <line x1="12" y1="8" x2="12" y2="12" />
         <line x1="12" y1="16" x2="12.01" y2="16" />
@@ -36,7 +37,7 @@ const description = 'The requested calculator or ledger page could not be locate
         href="/#core-calculators"
         class="px-5 py-2.5 rounded border border-border-default hover:bg-canvas text-text-primary text-xs font-semibold transition-colors"
       >
-        Browse All 6 Calculators
+        Browse All {TOTAL_CALCULATORS} Calculators
       </a>
     </div>
 

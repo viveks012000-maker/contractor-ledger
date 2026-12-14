@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import type { EstimateCategory, EstimateLineItem, OverheadMode } from '../../lib/financial/types';
 import { calculateProjectEstimate } from '../../lib/financial/projectEstimate';
 import { formatCurrency, formatPercent, MAX_SAFE_CURRENCY } from '../../lib/financial/formatters';
+import { clearEstimateTransfer, loadEstimateTransfer } from '../../lib/financial/transfer';
 import { CurrencyAmount } from '../ui/CurrencyAmount';
 import { ProfitBreakdownBar } from '../ui/ProfitBreakdownBar';
 import { ScenarioComparisonCard } from '../ui/ScenarioComparisonCard';
@@ -52,6 +53,20 @@ export const ProjectEstimateCalculator: React.FC = () => {
   const [overheadMode, setOverheadMode] = useState<OverheadMode>('percentage');
   const [overheadValue, setOverheadValue] = useState(12);
   const [targetMarginPct, setTargetMarginPct] = useState(22);
+  const [importedFrom, setImportedFrom] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('import') !== '1') return;
+    const transfer = loadEstimateTransfer();
+    if (!transfer || !transfer.lineItems || transfer.lineItems.length === 0) return;
+    setItems(transfer.lineItems);
+    if (transfer.suggestedOverheadMode) setOverheadMode(transfer.suggestedOverheadMode);
+    if (transfer.suggestedOverheadValue !== undefined) setOverheadValue(transfer.suggestedOverheadValue);
+    if (transfer.suggestedMarginPct !== undefined) setTargetMarginPct(transfer.suggestedMarginPct);
+    setImportedFrom(transfer.sourceName);
+  }, []);
 
   // New item draft state
   const [newDesc, setNewDesc] = useState('');
@@ -106,6 +121,8 @@ export const ProjectEstimateCalculator: React.FC = () => {
   };
 
   const handleResetToSample = () => {
+    clearEstimateTransfer();
+    setImportedFrom(null);
     setItems(INITIAL_ITEMS);
     setOverheadMode('percentage');
     setOverheadValue(12);
@@ -140,6 +157,16 @@ export const ProjectEstimateCalculator: React.FC = () => {
       </div>
 
       {/* Main Grid: Ledger & Add Form on Left, Output Rail on Right */}
+      {importedFrom && (
+        <div role="status" className="p-3 rounded-lg bg-brand-copper-light border border-brand-copper-border flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span className="text-text-primary font-medium">
+            Imported itemized costs from <strong>{importedFrom}</strong>. Add or edit line items below.
+          </span>
+          <button type="button" onClick={handleResetToSample} className="font-semibold text-brand-copper hover:underline">
+            Restore Sample Bid
+          </button>
+        </div>
+      )}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Left: Itemized Line Items & Categories */}
         <div className="lg:col-span-8 space-y-6">

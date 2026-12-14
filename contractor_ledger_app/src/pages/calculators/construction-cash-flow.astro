@@ -1,0 +1,45 @@
+---
+import CalculatorPageShell from '../../components/layout/CalculatorPageShell.astro';
+import { ConstructionCashFlowCalculator } from '../../components/calculators/ConstructionCashFlowCalculator';
+---
+
+<CalculatorPageShell
+  calculatorId="construction-cash-flow"
+  title="Construction Cash Flow Calculator"
+  description="Project period-by-period construction cash inflows, payment delays, retainage holdbacks, outflows, closing cash balances, and maximum funding shortage."
+  h1="Construction Cash Flow Calculator"
+  lead="Project monthly or period-by-period inflows, invoice payment lags, retainage holdbacks, and outflows to uncover your maximum working capital shortfall before breaking ground."
+  instructions="Enter starting cash reserve, retainage percentage, collection lag, and inflows/outflows for each project period."
+  formulaHeading="Cash Timing & Funding Shortage Logic"
+  formulaIntro="Unlike accrual accounting profit, project cash flow tracks the exact periods cash enters and leaves your bank account:"
+  formulas={[
+    { text: 'Net Progress Collection = Billed Amount × (1 − Retainage % ÷ 100), shifted by Delay Periods' },
+    { text: 'Period Net Cash Flow = (Deposits + Delayed Collections + Retainage Released) − Total Outflows' },
+    { text: 'Closing Cash Balance = Opening Balance + Period Net Cash Flow', highlight: true },
+    { text: 'Max Funding Shortage = max(0, −Lowest Closing Balance)', highlight: true },
+  ]}
+  formulaNote="A highly profitable job can still trigger a severe mid-project cash crunch when payroll and material bills are due weeks before progress draws clear."
+  exampleIntro="Illustrative 2-month job with Net-30 payment delay and 10% retainage:"
+  exampleInputs={[
+    'Starting Cash Balance: $5,000; Retainage: 10%; Payment Delay: 1 period (Net-30)',
+    'Month 1: $20,000 progress billed, $15,000 payroll + material outflows',
+    'Month 2: $0 billed, $2,000 retainage released, $5,000 payroll outflow',
+  ]}
+  exampleOutputs={[
+    { text: 'Month 1 Net Cash Flow = $0 − $15,000 = -$15,000 → Closing = -$10,000.00' },
+    { text: 'Maximum Projected Funding Shortage = $10,000.00 (Credit line needed)', tone: 'copper' },
+    { text: 'Month 2 Collections = ($20,000 × 0.90) + $2,000 = $20,000 − $5,000 outflow → Closing = +$5,000.00', tone: 'profit' },
+  ]}
+  exampleDisclaimer="Starter schedule values are illustrative examples only."
+  limitations={[
+    'Cash flow projections show liquidity timing only and are NOT net profit or tax-basis income statements.',
+    'Progress billings whose delayed collection falls beyond the last period appear separately as post-period receivables.',
+  ]}
+  related={[
+    { href: '/calculators/construction-retainage/', title: 'Construction Retainage', description: 'Compute exact pay-application retainage withheld and net draw amounts.' },
+    { href: '/calculators/contractor-payment-schedule/', title: 'Deposit & Payment Schedule', description: 'Structure upfront deposits and milestones to prevent negative cash troughs.' },
+    { href: '/calculators/estimated-vs-actual-job-cost/', title: 'Estimated vs. Actual Job Cost', description: 'Audit realized job profitability separately from cash timing.' },
+  ]}
+>
+  <ConstructionCashFlowCalculator client:load />
+</CalculatorPageShell>

@@ -1,0 +1,47 @@
+---
+import CalculatorPageShell from '../../components/layout/CalculatorPageShell.astro';
+import { FenceMaterialCalculator } from '../../components/calculators/FenceMaterialCalculator';
+---
+
+<CalculatorPageShell
+  calculatorId="fence-material-cost"
+  title="Fence Material & Cost Calculator"
+  description="Estimate fence posts, panels or pickets, rails, gates, concrete, waste, and installation pricing across multiple fence runs and shared corners."
+  h1="Fence Material & Cost Calculator"
+  lead="Estimate posts, concrete, panels or individual pickets, rails, gates, and installation pricing across multiple fence runs while handling shared corners accurately."
+  instructions="Add each fence run, specify how many corners are shared, set gate openings, choose panel or picket style, and enter material and labor prices."
+  formulaHeading="Fence Run, Shared Corner & Gate Math"
+  formulaIntro="Posts depend on whether runs stand independently, connect at shared corners, or split at gate openings:"
+  formulas={[
+    { text: 'Net Fencing Length = Total Run Length − (Gates Count × Gate Width)' },
+    { text: 'Bays = Sum across runs of ceil(Net Run Length ÷ Post Spacing)' },
+    { text: 'Line & Corner Posts = Bays + Active Runs − Shared Corners', highlight: true },
+    { text: 'Total Posts = Line & Corner Posts + Gate Opening Posts (+1 per gate)' },
+    { text: 'Pickets = ceil(((Net Length × 12) ÷ (Picket Width + Gap)) × (1 + Waste % ÷ 100))', highlight: true },
+  ]}
+  formulaNote="No single post spacing fits every fence height, material, soil type, or wind-load zone. Confirm post depth, diameter, and spacing against local code and manufacturer specs."
+  exampleIntro="Illustrative 40 ft straight fence with one 4 ft gate (8 ft max post spacing):"
+  exampleInputs={[
+    '1 straight run of 40 ft, 0 shared corners, 1 gate (4 ft wide)',
+    'Panel style (8 ft panels), 0% waste, $25/post, $10 concrete/post, $90/panel, $250 gate, $500 labor',
+  ]}
+  exampleOutputs={[
+    { text: 'Net Fencing Length = 40 − 4 = 36 ft → ceil(36 ÷ 8) = 5 panel bays' },
+    { text: 'Posts = 5 bays + 1 run − 0 corners + 1 gate split = 7 posts total' },
+    { text: 'Materials = (7 × $35) + (5 × $90) + $250 = $945.00 (+ $500 labor = $1,445 direct)' },
+    { text: 'Selling Price (20% margin) = $1,445.00 ÷ 0.80 = $1,806.25', tone: 'copper' },
+    { text: 'Expected Gross Profit = $361.25', tone: 'profit' },
+  ]}
+  exampleDisclaimer="Starter prices are illustrative examples only; sloped terrain stepping/racking and rocky soil excavation can significantly increase labor and post lengths."
+  limitations={[
+    'Does not prescribe structurally compliant post depth, concrete footing diameter, or wind-load spacing for specific fence heights or soil conditions.',
+    'Always verify property lines, HOA guidelines, and underground utility locates (call 811 in the U.S.) before digging post holes.',
+  ]}
+  related={[
+    { href: '/calculators/concrete-quantity-cost/', title: 'Concrete Quantity & Cost', description: 'Verify total concrete volume when pouring large fence post footings.' },
+    { href: '/calculators/deck-material-cost/', title: 'Deck Material & Cost', description: 'Price outdoor deck lumber and fasteners alongside yard fencing.' },
+    { href: '/calculators/project-estimate/', title: 'Project Estimate Ledger', description: 'Combine fencing, demolition, and grading into an itemized customer proposal.' },
+  ]}
+>
+  <FenceMaterialCalculator client:load />
+</CalculatorPageShell>

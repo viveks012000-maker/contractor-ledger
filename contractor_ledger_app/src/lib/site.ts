@@ -1,17 +1,14 @@
-export const INDEXABLE_ROUTES = [
+import { CALCULATORS } from './calculators';
+
+export const INDEXABLE_ROUTES: readonly string[] = [
   '/',
-  '/calculators/job-pricing/',
-  '/calculators/labor-cost/',
-  '/calculators/profit-margin/',
-  '/calculators/break-even/',
-  '/calculators/material-markup/',
-  '/calculators/project-estimate/',
+  ...CALCULATORS.map(calculator => calculator.href),
   '/methodology/',
   '/about/',
   '/contact/',
   '/privacy/',
   '/terms/',
-] as const;
+];
 
 const SITEMAP_NAMESPACE = 'http://www.sitemaps.org/schemas/sitemap/0.9';
 

@@ -1,0 +1,48 @@
+---
+import CalculatorPageShell from '../../components/layout/CalculatorPageShell.astro';
+import { ConcreteQuantityCalculator } from '../../components/calculators/ConcreteQuantityCalculator';
+---
+
+<CalculatorPageShell
+  calculatorId="concrete-quantity-cost"
+  title="Concrete Quantity & Cost Calculator"
+  description="Calculate concrete cubic feet, cubic yards, pre-mixed bag counts, waste allowances, ready-mix delivery costs, and project pricing for slabs, footings, and columns."
+  h1="Concrete Quantity & Cost Calculator"
+  lead="Calculate net and waste-adjusted cubic yards, cubic feet, estimated bag counts, and project costs for rectangular slabs, footings, and cylindrical columns."
+  instructions="Select your pour shape, enter dimensions and section count, choose ready-mix or bagged concrete, and verify delivery and finishing costs."
+  formulaHeading="Concrete Volume & Bag Conversion Formulas"
+  formulaIntro="All geometric shapes convert to cubic feet first and divide by exactly 27 cubic feet per cubic yard:"
+  formulas={[
+    { text: 'Slab / Footing Volume (cu ft) = Length (ft) × Width (ft) × (Thickness (in) ÷ 12)' },
+    { text: 'Cylindrical Column Volume (cu ft) = π × ((Diameter (in) ÷ 12) ÷ 2)² × Height (ft)' },
+    { text: 'Net Cubic Yards = (Section Volume × Count) ÷ 27' },
+    { text: 'Waste-Adjusted Yards = Net Cubic Yards × (1 + Waste % ÷ 100)', highlight: true },
+    { text: 'Estimated Bags = ceil((Net Cu Ft × (1 + Waste % ÷ 100)) ÷ Bag Yield Cu Ft)', highlight: true },
+  ]}
+  formulaNote="Always check the exact cubic-foot yield printed on your concrete bag label (commonly 0.60 cu ft per 80-lb bag or 0.45 cu ft per 60-lb bag) rather than assuming a universal yield."
+  exampleIntro="Illustrative 20 ft × 15 ft × 4 in rectangular concrete patio slab:"
+  exampleInputs={[
+    'Dimensions: 20 ft × 15 ft × 4 in thick (1 section), 10% waste allowance',
+    'Ready-Mix Price: $180/cu yd + $150 delivery fee + $1,200 labor/forming; 20% margin',
+    'Bagged yield check: 0.60 cu ft per bag',
+  ]}
+  exampleOutputs={[
+    { text: 'Net Volume = 20 × 15 × (4 ÷ 12) = 100.00 cu ft (3.70 cu yd)' },
+    { text: 'With 10% Waste = 110.00 cu ft (4.07 cu yd) or ceil(110 ÷ 0.60) = 184 bags' },
+    { text: 'Ready-Mix Material Cost = (4.074 × $180) = $733.33 (+ $150 delivery + $1,200 labor)' },
+    { text: 'Recommended Bid Price (20% margin) = $2,083.33 ÷ 0.80 = $2,604.16', tone: 'copper' },
+    { text: 'Expected Profit = $520.83', tone: 'profit' },
+  ]}
+  exampleDisclaimer="Starter ready-mix prices and labor allowances are illustrative examples only."
+  limitations={[
+    'Calculates geometric volume only — does NOT specify concrete compressive strength (PSI), slump, air entrainment, rebar/mesh reinforcement, control joint spacing, or soil bearing capacity.',
+    'Uneven subgrade grading, thickened edges, and pump-truck priming require extra material allowance.',
+  ]}
+  related={[
+    { href: '/calculators/deck-material-cost/', title: 'Deck Material & Cost', description: 'Estimate surface boards after sizing cylindrical pier concrete.' },
+    { href: '/calculators/fence-material-cost/', title: 'Fence Material & Cost', description: 'Calculate concrete post footings alongside fence lumber and gates.' },
+    { href: '/calculators/job-pricing/', title: 'Job Pricing Calculator', description: 'Fold excavation, concrete, and finishing into an overall job bid.' },
+  ]}
+>
+  <ConcreteQuantityCalculator client:load />
+</CalculatorPageShell>

@@ -1,5 +1,7 @@
 ---
-const calculators = [
+import { CALCULATOR_CATEGORIES, TOTAL_CALCULATORS } from '../../lib/calculators';
+
+const coreCalculators = [
   { href: '/calculators/job-pricing/', label: 'Job Pricing Calculator' },
   { href: '/calculators/labor-cost/', label: 'Labor Cost & Burden Calculator' },
   { href: '/calculators/profit-margin/', label: 'Profit Margin vs. Markup Calculator' },
@@ -19,9 +21,9 @@ const companyLinks = [
 
 <footer class="w-full bg-graphite border-t border-graphite-border mt-auto text-white">
   <div class="max-w-container mx-auto px-4 sm:px-6 py-12 md:py-16">
-    <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 pb-12 border-b border-graphite-border">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 pb-12 border-b border-graphite-border">
       <!-- Col 1: Identity -->
-      <div class="md:col-span-5 space-y-4 pr-0 md:pr-6">
+      <div class="md:col-span-4 space-y-4 pr-0 md:pr-4">
         <div class="flex items-center gap-2.5">
           <div class="w-8 h-8 rounded-md bg-brand-copper flex items-center justify-center text-white">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -35,7 +37,7 @@ const companyLinks = [
           </span>
         </div>
         <p class="text-sm text-text-inverse-muted leading-relaxed max-w-sm">
-          Browser-based pricing and estimating tools for independent general contractors, trade specialists, and project managers.
+          {TOTAL_CALCULATORS} browser-based pricing, construction material, financial management, and preliminary electrical planning tools for U.S. contractors and homeowners.
         </p>
         <div class="pt-2 text-xs text-text-inverse-muted flex flex-wrap items-center gap-x-2 gap-y-1">
           <span>Series 2026</span>
@@ -46,13 +48,13 @@ const companyLinks = [
         </div>
       </div>
 
-      <!-- Col 2: The 6 Tools -->
-      <div class="md:col-span-4 space-y-3">
+      <!-- Col 2: Core Financial Calculators -->
+      <div class="md:col-span-3 space-y-3">
         <h2 class="text-sm font-bold uppercase tracking-wider text-white font-headline">
           Core Financial Calculators
         </h2>
-        <ul class="space-y-2 text-sm">
-          {calculators.map(c => (
+        <ul class="space-y-1.5 text-sm">
+          {coreCalculators.map(c => (
             <li>
               <a
                 href={c.href}
@@ -68,12 +70,34 @@ const companyLinks = [
         </ul>
       </div>
 
-      <!-- Col 3: Framework & Legal -->
+      <!-- Col 3: All 5 Calculator Categories -->
       <div class="md:col-span-3 space-y-3">
+        <h2 class="text-sm font-bold uppercase tracking-wider text-white font-headline">
+          Browse by Category ({TOTAL_CALCULATORS})
+        </h2>
+        <ul class="space-y-1.5 text-sm">
+          {CALCULATOR_CATEGORIES.map(cat => (
+            <li>
+              <a
+                href={`/#cat-${cat.id}`}
+                class="text-text-inverse-muted hover:text-white transition-colors flex items-center gap-1.5 py-1"
+              >
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-brand-copper shrink-0">
+                  <polyline points="9 18 15 12 9 6" />
+                </svg>
+                <span>{cat.title}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Col 4: Framework & Legal -->
+      <div class="md:col-span-2 space-y-3">
         <h2 class="text-sm font-bold uppercase tracking-wider text-white font-headline">
           Framework &amp; Policy
         </h2>
-        <ul class="space-y-2 text-sm">
+        <ul class="space-y-1.5 text-sm">
           {companyLinks.map(l => (
             <li>
               <a
@@ -93,7 +117,7 @@ const companyLinks = [
 
     <!-- Bottom Legals -->
     <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-text-inverse-muted">
-      <p>© 2026 Contractor Ledger. All rights reserved. Free, open financial utility for US contractors.</p>
+      <p>© 2026 Contractor Ledger. All rights reserved. Free estimating utility for US contractors.</p>
       <div class="flex items-center gap-4">
         <span>Cost-Divided Arithmetic</span>
         <span>•</span>

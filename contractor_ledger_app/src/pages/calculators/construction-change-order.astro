@@ -1,0 +1,47 @@
+---
+import CalculatorPageShell from '../../components/layout/CalculatorPageShell.astro';
+import { ChangeOrderCalculator } from '../../components/calculators/ChangeOrderCalculator';
+---
+
+<CalculatorPageShell
+  calculatorId="construction-change-order"
+  title="Construction Change Order Calculator"
+  description="Calculate net additive or deductive change orders, contract-permitted overhead and markup, applicable taxes, and revised contract totals."
+  h1="Construction Change Order Calculator"
+  lead="Price additive scope changes or deductive credits using your contract's permitted overhead, markup method, and tax rules to calculate the revised contract total."
+  instructions="Enter original contract value, prior approved change orders, direct additions, removed-work credits, and contract markup terms."
+  formulaHeading="Change Order & Revised Contract Formulas"
+  formulaIntro="Select either additive or compounded overhead and profit depending on the prime contract clause:"
+  formulas={[
+    { text: 'Net Direct Change = (Labor + Materials + Equipment + Subs) − Removed Work Credits' },
+    { text: 'Additive OH & Markup = Direct × OH% + Direct × Markup%' },
+    { text: 'Compounded OH & Markup = Direct × OH% + (Direct + OH) × Markup%' },
+    { text: 'Net Change Order = (Net Direct + OH + Markup) × (1 + Tax % ÷ 100)', highlight: true },
+    { text: 'Revised Contract Value = Original Contract + Prior COs + Net Change Order', highlight: true },
+  ]}
+  formulaNote="Contracts vary on whether overhead and fee are credited back to the owner on negative (deductive) change orders—toggle that behavior explicitly to match your written agreement."
+  exampleIntro="Illustrative positive change order with deductive credit offset:"
+  exampleInputs={[
+    'Original Contract: $50,000; Prior Approved COs: -$1,000',
+    'Additions: $1,200 labor + $800 materials = $2,000; Deductive credit: $400',
+    'Contract Terms: 10% overhead + 10% markup (additive), 5% applicable tax',
+  ]}
+  exampleOutputs={[
+    { text: 'Net Direct Change = $2,000 − $400 = $1,600.00' },
+    { text: 'Overhead ($160) + Markup ($160) = $320.00 → Subtotal = $1,920.00' },
+    { text: 'Tax (5%) = $96.00 → Net Change Order = +$2,016.00', tone: 'copper' },
+    { text: 'Revised Contract Value = $50,000 − $1,000 + $2,016 = $51,016.00', tone: 'profit' },
+  ]}
+  exampleDisclaimer="Starter percentages are illustrative only and never override your executed construction contract terms."
+  limitations={[
+    'Does not impose standard AIA or consensus markup caps — enter the exact overhead and profit percentages specified in your contract.',
+    'Check state/local sales tax rules on construction labor versus materials before entering an applicable tax rate.',
+  ]}
+  related={[
+    { href: '/calculators/construction-retainage/', title: 'Construction Retainage', description: 'Track retainage holdbacks and net progress payments on the revised contract.' },
+    { href: '/calculators/contractor-payment-schedule/', title: 'Deposit & Payment Schedule', description: 'Update draw milestones after an approved change order.' },
+    { href: '/calculators/project-estimate/', title: 'Project Estimate Ledger', description: 'Itemize change order tasks before issuing a formal change proposal.' },
+  ]}
+>
+  <ChangeOrderCalculator client:load />
+</CalculatorPageShell>

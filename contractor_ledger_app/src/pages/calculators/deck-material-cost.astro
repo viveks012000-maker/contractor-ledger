@@ -1,0 +1,51 @@
+---
+import CalculatorPageShell from '../../components/layout/CalculatorPageShell.astro';
+import { DeckMaterialCalculator } from '../../components/calculators/DeckMaterialCalculator';
+---
+
+<CalculatorPageShell
+  calculatorId="deck-material-cost"
+  title="Deck Material & Cost Calculator"
+  description="Estimate deck surface boards, fasteners, waste allowances, direct project cost, and recommended selling price for U.S. decking installations."
+  h1="Deck Material & Cost Calculator"
+  lead="Estimate decking board quantities, fasteners, waste-adjusted material costs, and a target-margin selling price from your deck dimensions and local supplier pricing."
+  instructions="Enter your deck measurements, board dimensions, waste allowance, and labor costs below. Results update immediately."
+  formulaHeading="Deck Board & Fastener Estimation Formulas"
+  formulaIntro="Board rows depend on whether decking runs parallel to length, parallel to width, or at a 45-degree diagonal:"
+  formulas={[
+    { text: 'Deck Area (sq ft) = Deck Length × Deck Width' },
+    { text: 'Board Module Width (in) = Actual Board Width + Gap Spacing' },
+    { text: 'Parallel Rows = ceil((Span Across Width × 12) ÷ Board Module Width)' },
+    { text: 'Boards to Buy = ceil((Net Linear Ft × (1 + Waste % ÷ 100)) ÷ Stock Board Length)', highlight: true },
+    { text: 'Selling Price = Total Cost ÷ (1 − Target Margin % ÷ 100)', highlight: true },
+  ]}
+  formulaNote="Use actual dressed board widths (such as 5.5 inches for nominal 5/4×6 lumber) rather than nominal lumber sizes. Fastener counts use joist spacing purely to tally board-to-joist crossings."
+  exampleIntro="Illustrative 16 ft × 12 ft rectangular deck with boards running along the 16 ft length:"
+  exampleInputs={[
+    'Deck Size: 16 ft × 12 ft (192 sq ft)',
+    'Board: 5.5 in actual width, 16 ft stock length, 0.125 in gap, 10% waste',
+    'Joist Spacing (fasteners only): 16 in OC, 2 screws/crossing, 350/box',
+    'Costs: $35/board, $45/screw box, $600 framing, $1,200 labor, $50 other, 10% OH, 25% margin',
+  ]}
+  exampleOutputs={[
+    { text: 'Board Rows = ceil(144 in ÷ 5.625 in) = 26 rows (416 net linear ft)' },
+    { text: 'Waste-Adjusted Linear Ft = 416 × 1.10 = 457.6 LF → 29 boards (16 ft each)' },
+    { text: 'Estimated Fasteners = ceil(26 × 13 × 2 × 1.10) = 744 screws → 3 boxes' },
+    { text: 'Total Direct Cost = $1,750 materials + $1,200 labor + $50 other = $3,000.00' },
+    { text: 'Total Cost w/ 10% OH = $3,300.00 → Selling Price = $4,400.00', tone: 'copper' },
+    { text: 'Expected Gross Profit = $1,100.00 (25.0% margin)', tone: 'profit' },
+  ]}
+  exampleDisclaimer="Starter values are illustrative only, not local lumberyard or labor quotes."
+  limitations={[
+    'Estimates decking surface boards, fasteners, and job pricing only — does not perform structural engineering.',
+    'Does not calculate joist spans, girder beam sizing, ledger board attachment loads, footing frost depths, or guardrail/stair code compliance.',
+    'Substructure, railing, and permit expenses must be entered manually based on local building codes and supplier quotes.',
+  ]}
+  related={[
+    { href: '/calculators/job-pricing/', title: 'Job Pricing Calculator', description: 'Transfer deck material and labor totals to price an overall contractor quote.' },
+    { href: '/calculators/concrete-quantity-cost/', title: 'Concrete Quantity & Cost', description: 'Estimate concrete volume and bag counts for deck pier footings.' },
+    { href: '/calculators/fence-material-cost/', title: 'Fence Material & Cost', description: 'Calculate posts, rails, pickets, and gates for outdoor carpentry bids.' },
+  ]}
+>
+  <DeckMaterialCalculator client:load />
+</CalculatorPageShell>

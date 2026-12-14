@@ -349,6 +349,28 @@ describe('INDEPENDENT AUDIT: Shared Capabilities & Storage Robustness', () => {
     expect(saveResult).toBe(false);
   });
 
+  it('Storage Audit 4: Safely migrates legacy v1 user preferences to v2 without erasing saved values', () => {
+    mockStorage['contractor_ledger_user_defaults_v1'] = JSON.stringify({
+      version: 1,
+      defaultLaborRate: 92.5,
+      defaultBurdenPercent: 0,
+      defaultOverheadPercent: 18,
+      defaultTargetMarginPercent: 28,
+      preferredUnit: 'hrs',
+      updatedAt: '2026-10-20T00:00:00.000Z',
+    });
+
+    const migrated = loadSharedSettings();
+    expect(migrated.version).toBe(2);
+    expect(migrated.defaultLaborRate).toBe(92.5);
+    expect(migrated.defaultBurdenPercent).toBe(0);
+    expect(migrated.defaultOverheadPercent).toBe(18);
+    expect(migrated.defaultTargetMarginPercent).toBe(28);
+    expect(migrated.defaultVehicleCostPerMile).toBe(DEFAULT_SHARED_SETTINGS.defaultVehicleCostPerMile);
+    expect(migrated.defaultMaterialMarkupPercent).toBe(DEFAULT_SHARED_SETTINGS.defaultMaterialMarkupPercent);
+    expect(JSON.parse(mockStorage['contractor_ledger_user_defaults_v2']).defaultLaborRate).toBe(92.5);
+  });
+
   it('Scenario Audit: Side-by-Side Comparison Independence', () => {
     const baseline = calculatePriceScenarios(1000, 200, 25);
     expect(baseline.totalCost).toBe(1200);

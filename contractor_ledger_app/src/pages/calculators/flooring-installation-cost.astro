@@ -1,0 +1,48 @@
+---
+import CalculatorPageShell from '../../components/layout/CalculatorPageShell.astro';
+import { FlooringInstallationCalculator } from '../../components/calculators/FlooringInstallationCalculator';
+---
+
+<CalculatorPageShell
+  calculatorId="flooring-installation-cost"
+  title="Flooring Installation Cost Calculator"
+  description="Sum multiple room dimensions, add installation waste, round purchasable flooring boxes upward, and calculate underlayment, removal, labor, and selling price."
+  h1="Flooring Installation Cost Calculator"
+  lead="Add multiple rooms, calculate net and waste-adjusted floor area, round required flooring cartons upward to whole boxes, and price underlayment, demolition, labor, and profit margin."
+  instructions="Enter room dimensions below, adjust material coverage per box and waste percentage, and set removal, labor, and margin inputs."
+  formulaHeading="Multi-Room Box Rounding & Pricing Math"
+  formulaIntro="Flooring boxes are always rounded upward after adding installation waste so crews do not run short on the final rows:"
+  formulas={[
+    { text: 'Net Floor Area = Sum across rooms of (Room Length × Room Width)' },
+    { text: 'Waste-Adjusted Area = Net Floor Area × (1 + Waste % ÷ 100)' },
+    { text: 'Boxes Required = ceil(Waste-Adjusted Area ÷ Coverage per Box)', highlight: true },
+    { text: 'Direct Job Cost = (Boxes × Box Cost) + Underlayment + Removal + Labor + Trim' },
+    { text: 'Recommended Bid = Total Job Cost ÷ (1 − Target Margin % ÷ 100)', highlight: true },
+  ]}
+  formulaNote="Diagonal plank layouts, herringbone patterns, and large-format tile typically require higher waste percentages than straight plank installations."
+  exampleIntro="Illustrative two-room LVP flooring installation:"
+  exampleInputs={[
+    'Rooms: 12 ft × 15 ft (180 sq ft) + 10 ft × 10 ft (100 sq ft) = 280 net sq ft',
+    'Box Coverage: 25 sq ft/box @ $75/box; 10% waste; No underlayment',
+    'Removal: $125; Labor: $3.00/sq ft ($840); Trim/Transitions: $60; 25% target margin',
+  ]}
+  exampleOutputs={[
+    { text: 'Waste-Adjusted Area = 280 × 1.10 = 308.00 sq ft' },
+    { text: 'Boxes Required = ceil(308 ÷ 25) = 13 boxes (325 sq ft purchased = $975.00)' },
+    { text: 'Total Direct Cost = $975 + $125 + $840 + $60 = $2,000.00' },
+    { text: 'Recommended Selling Price = $2,000.00 ÷ 0.75 = $2,666.67 ($9.52/sq ft)', tone: 'copper' },
+    { text: 'Expected Gross Profit = $666.67 (25.0% margin)', tone: 'profit' },
+  ]}
+  exampleDisclaimer="Starter material and labor rates are illustrative examples only."
+  limitations={[
+    'Does not calculate subfloor leveling self-leveler bag counts or complex stair-nose/tread carpentry — add those under Transitions & Prep.',
+    'Confirm carton square footage directly from the manufacturer SKU before ordering.',
+  ]}
+  related={[
+    { href: '/calculators/material-markup/', title: 'Material Markup Calculator', description: 'Compare markup percentages vs. gross margin on flooring materials.' },
+    { href: '/calculators/painting-estimate/', title: 'Painting Estimate Calculator', description: 'Estimate baseboard and wall repainting alongside floor replacements.' },
+    { href: '/calculators/job-pricing/', title: 'Job Pricing Calculator', description: 'Roll multi-trade flooring and trim work into one client bid.' },
+  ]}
+>
+  <FlooringInstallationCalculator client:load />
+</CalculatorPageShell>

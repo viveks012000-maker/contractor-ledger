@@ -1,0 +1,47 @@
+---
+import CalculatorPageShell from '../../components/layout/CalculatorPageShell.astro';
+import { LawnMowingCalculator } from '../../components/calculators/LawnMowingCalculator';
+---
+
+<CalculatorPageShell
+  calculatorId="lawn-mowing-pricing"
+  title="Lawn Mowing Pricing Calculator"
+  description="Calculate lawn mowing time using mower width, speed, and field efficiency, plus cost per visit, suggested price, and recurring seasonal revenue."
+  h1="Lawn Mowing Pricing Calculator"
+  lead="Estimate realistic mowing duration, cost per stop, suggested per-visit customer price, and recurring seasonal revenue using your mower size and field efficiency."
+  instructions="Enter turf area in square feet or acres, mower deck width, operating speed, field efficiency, trimming/drive times, and crew rates."
+  formulaHeading="Effective Turf Capacity & Visit Pricing"
+  formulaIntro="Theoretical blade coverage is scaled down by field efficiency to account for deck overlap, turns, gates, trees, and discharge turns:"
+  formulas={[
+    { text: '1 Acre = 43,560 sq ft' },
+    { text: 'Effective Capacity (sq ft/hr) = (Deck Width ÷ 12) × (Speed mph × 5,280) × (Efficiency % ÷ 100)' },
+    { text: 'Mowing Minutes = (Turf Area sq ft ÷ Effective Capacity) × 60', highlight: true },
+    { text: 'Labor Cost = ((Mowing + Trim + Travel Minutes) ÷ 60) × Crew × Loaded Rate' },
+    { text: 'Suggested Price = max(Cost ÷ (1 − Margin % ÷ 100), Minimum Job Charge)', highlight: true },
+  ]}
+  formulaNote="Assuming 100% uninterrupted mower operation underestimates route time on residential lots with beds, fencing, and tight turns."
+  exampleIntro="Illustrative 1-acre turf property mowed with a 48-inch deck:"
+  exampleInputs={[
+    'Area: 1.0 acre (43,560 sq ft); Deck: 48 in (4 ft); Speed: 5.0 mph; Field Efficiency: 75%',
+    'Trim/Edge: 15 min; Drive Time: 12 min; 1 crew member @ $45/hr',
+    'Fuel $5.00 + Equipment $10.00/visit; Min Charge $50; Weekly (26 visits); 25% margin',
+  ]}
+  exampleOutputs={[
+    { text: 'Effective Capacity = 4 × 26,400 × 0.75 = 79,200 sq ft/hr → 33.0 min mowing' },
+    { text: 'Total Route Time = 33 + 15 + 12 = 60.0 min (1.0 hr) → $45 labor + $15 fuel/wear = $60.00 cost' },
+    { text: 'Suggested Visit Price = $60.00 ÷ 0.75 = $80.00 / visit', tone: 'copper' },
+    { text: 'Seasonal Revenue (26 visits) = $2,080.00 ($520.00 gross profit)', tone: 'profit' },
+  ]}
+  exampleDisclaimer="Starter wages, speeds, and visit counts are illustrative examples only; adjust for steep slopes, wet spring growth, or bagging time."
+  limitations={[
+    'Does not account for leaf cleanup, bagging haul-away fees, or fertilization/weed-control licensing.',
+    'Confirm whether local turf schedules span fewer or more weeks based on regional climate.',
+  ]}
+  related={[
+    { href: '/calculators/service-call-trip-charge/', title: 'Service Call & Trip Charge', description: 'Verify minimum stop fees for isolated small residential lawns.' },
+    { href: '/calculators/pressure-washing-pricing/', title: 'Pressure Washing Pricing', description: 'Price driveway and patio soft-wash add-ons for lawn clients.' },
+    { href: '/calculators/handyman-hourly-rate/', title: 'Handyman Hourly Rate', description: 'Model solo owner annual utilization and overhead across an entire season.' },
+  ]}
+>
+  <LawnMowingCalculator client:load />
+</CalculatorPageShell>

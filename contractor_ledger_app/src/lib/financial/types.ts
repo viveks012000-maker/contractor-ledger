@@ -188,6 +188,8 @@ export interface ContractorSharedSettings {
   defaultBurdenPercent: number;
   defaultOverheadPercent: number;
   defaultTargetMarginPercent: number;
+  defaultVehicleCostPerMile: number;
+  defaultMaterialMarkupPercent: number;
   preferredUnit: string;
   updatedAt: string;
 }

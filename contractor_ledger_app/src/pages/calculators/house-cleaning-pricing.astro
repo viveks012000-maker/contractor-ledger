@@ -1,0 +1,46 @@
+---
+import CalculatorPageShell from '../../components/layout/CalculatorPageShell.astro';
+import { HouseCleaningCalculator } from '../../components/calculators/HouseCleaningCalculator';
+---
+
+<CalculatorPageShell
+  calculatorId="house-cleaning-pricing"
+  title="House Cleaning Pricing Calculator"
+  description="Calculate total person-hours, service cost, suggested customer price, and recurring annual revenue for standard, deep, and move-in/out cleanings."
+  h1="House Cleaning Pricing Calculator"
+  lead="Calculate total cleaner person-hours, per-visit operating costs, suggested customer pricing, and recurring revenue across standard, deep, and move-in/move-out cleaning jobs."
+  instructions="Enter property details, your expected on-site duration, number of cleaners, loaded hourly wage, supplies, travel, and target profit margin."
+  formulaHeading="Person-Hours & Recurring Revenue Formulas"
+  formulaIntro="On-site clock hours multiply by cleaner headcount to measure true payroll person-hours:"
+  formulas={[
+    { text: 'Total Person-Hours = Estimated On-Site Hours × Number of Cleaners', highlight: true },
+    { text: 'Total Service Cost = (Person-Hours × Loaded Wage) + Supplies + Travel' },
+    { text: 'Suggested Customer Price = Total Service Cost ÷ (1 − Target Margin % ÷ 100)', highlight: true },
+    { text: 'Annual Recurring Revenue = Customer Price × Annual Visits (52 / 26 / 12)' },
+  ]}
+  formulaNote="This calculator uses the on-site hours you expect rather than inventing national average cleaning speeds or fixed per-bedroom dollar rates."
+  exampleIntro="Illustrative 2,000 sq ft, 3-bedroom, 2.5-bath biweekly standard clean:"
+  exampleInputs={[
+    'On-Site Time: 2.5 hrs with 2 cleaners = 5.0 person-hours @ $32.00/hr loaded',
+    'Supplies: $12.00/visit; Travel: $10.00/visit (example uses $8.00 travel for $180 cost); 25% margin',
+    'Frequency: Bi-Weekly (26 visits/year)',
+  ]}
+  exampleOutputs={[
+    { text: 'Labor Cost = 5.0 × $32.00 = $160.00 (+ $12 supplies + $8 travel = $180.00 cost)' },
+    { text: 'Suggested Price = $180.00 ÷ 0.75 = $240.00 / visit ($48.00/person-hr)', tone: 'copper' },
+    { text: 'Expected Profit / Visit = $60.00 (25.0% margin)', tone: 'profit' },
+    { text: 'Projected Annual Recurring Revenue (26x) = $6,240.00 ($1,560.00 profit)' },
+  ]}
+  exampleDisclaimer="Starter duration and wage figures are illustrative only; heavy buildup, pets, or post-construction dust require higher estimated hours."
+  limitations={[
+    'Does not prescribe cleaning times automatically from square footage — adjust On-Site Duration to reflect home condition and scope.',
+    'Confirm whether non-billable drive time between stops is factored into travel or overhead.',
+  ]}
+  related={[
+    { href: '/calculators/labor-cost/', title: 'Labor Cost Calculator', description: 'Compute loaded cleaner hourly cost including FICA, workers’ comp, and travel.' },
+    { href: '/calculators/service-call-trip-charge/', title: 'Service Call & Trip Charge', description: 'Check minimum visit fees for single-cleaner or short maintenance stops.' },
+    { href: '/calculators/contractor-overhead/', title: 'Contractor Overhead', description: 'Track bonding, insurance, booking software, and admin overhead.' },
+  ]}
+>
+  <HouseCleaningCalculator client:load />
+</CalculatorPageShell>

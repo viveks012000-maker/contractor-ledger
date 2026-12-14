@@ -1,0 +1,47 @@
+---
+import CalculatorPageShell from '../../components/layout/CalculatorPageShell.astro';
+import { EstimatedVsActualCalculator } from '../../components/calculators/EstimatedVsActualCalculator';
+---
+
+<CalculatorPageShell
+  calculatorId="estimated-vs-actual-job-cost"
+  title="Estimated vs. Actual Job Cost Calculator"
+  description="Compare estimated vs. actual contractor costs across labor, materials, equipment, subcontractors, and overhead to measure overruns and realized margin."
+  h1="Estimated vs. Actual Job Cost Calculator"
+  lead="Compare estimated budgets against actual job costs across six cost categories, pinpoint overruns, and verify actual profit and realized profit margin."
+  instructions="Enter estimated and actual contract revenue alongside estimated and actual spend for each cost category."
+  formulaHeading="Variance & Realized Margin Formulas"
+  formulaIntro="Positive cost variances indicate budget overruns; negative profit values and margins highlight money-losing jobs:"
+  formulas={[
+    { text: 'Cost Variance = Actual Cost − Estimated Cost (Positive = Overrun)' },
+    { text: 'Category Variance % = (Cost Variance ÷ Estimated Cost) × 100 (when Estimated > $0)' },
+    { text: 'Expected Profit = Estimated Revenue − Estimated Total Cost' },
+    { text: 'Actual Profit = Actual Revenue − Actual Total Cost', highlight: true },
+    { text: 'Actual Gross Margin % = (Actual Profit ÷ Actual Revenue) × 100', highlight: true },
+  ]}
+  formulaNote="Categories with $0 estimated spend display N/A for percentage variance instead of dividing by zero."
+  exampleIntro="Illustrative post-job cost audit where labor ran 15% over budget:"
+  exampleInputs={[
+    'Estimated Revenue: $22,000; Actual Revenue: $22,000',
+    'Estimated Costs: Labor $6,000, Materials $4,500, Equip $800, Subs $3,200, OH $1,500, Other $500 ($16,500 total)',
+    'Actual Costs: Labor $6,900 (+$900), Materials $4,300 (-$200), Equip $1,050 (+$250), Subs $3,200, OH $1,650, Other $450 ($17,550 total)',
+  ]}
+  exampleOutputs={[
+    { text: 'Total Cost Variance = $17,550 − $16,500 = +$1,050.00 (+6.4% overrun)' },
+    { text: 'Expected Profit = $5,500.00 (25.0% margin)' },
+    { text: 'Actual Realized Profit = $22,000 − $17,550 = $4,450.00', tone: 'copper' },
+    { text: 'Actual Profit Margin = 20.2% (-$1,050.00 profit slippage)', tone: 'profit' },
+  ]}
+  exampleDisclaimer="Audit completed jobs promptly so future bid assumptions reflect true field productivity and waste."
+  limitations={[
+    'Actual labor should include payroll burden and overtime so comparisons against burdened estimates remain apples-to-apples.',
+    'Unbilled change orders should be excluded from Actual Revenue unless collectible.',
+  ]}
+  related={[
+    { href: '/calculators/profit-margin/', title: 'Profit Margin Calculator', description: 'Analyze margin vs. markup on completed invoices or future target bids.' },
+    { href: '/calculators/job-pricing/', title: 'Job Pricing Calculator', description: 'Update your next bid pricing using actual historical costs.' },
+    { href: '/calculators/labor-cost/', title: 'Labor Cost Calculator', description: 'Audit crew hours, overtime, and payroll burden against job estimates.' },
+  ]}
+>
+  <EstimatedVsActualCalculator client:load />
+</CalculatorPageShell>

@@ -1,0 +1,47 @@
+---
+import CalculatorPageShell from '../../components/layout/CalculatorPageShell.astro';
+import { EquipmentRentalVsPurchaseCalculator } from '../../components/calculators/EquipmentRentalVsPurchaseCalculator';
+---
+
+<CalculatorPageShell
+  calculatorId="equipment-rental-vs-purchase"
+  title="Equipment Rental vs. Purchase Calculator"
+  description="Compare net equipment ownership cost (purchase minus resale, loan interest, maintenance, insurance, and time value of money) against rental fees and break-even utilization."
+  h1="Equipment Rental vs. Purchase Calculator"
+  lead="Compare total net ownership cost against comparable rental expenses over the same multi-month period, find your break-even utilization rate, and avoid double-counting depreciation."
+  instructions="Enter purchase price, resale value, optional financing terms, operating costs, opportunity cost rate, and rental pricing below."
+  formulaHeading="Net Ownership vs. Rental Formulas"
+  formulaIntro="To prevent counting both full purchase price and book depreciation, net capital consumption equals purchase price minus expected resale value, plus actual financing interest:"
+  formulas={[
+    { text: 'Net Depreciation = Purchase Price − Estimated Resale Value' },
+    { text: 'Loan Interest = Amortized interest paid during the comparison horizon' },
+    { text: 'Total Net Ownership = Net Depreciation + Interest + Operating Costs + Opportunity Cost', highlight: true },
+    { text: 'Total Rental Cost = (Months × Days/Mo × Daily Rate) + Delivery Fees', highlight: true },
+    { text: 'Break-Even Days/Mo = (Net Ownership − Rental Delivery Fees) ÷ (Months × Daily Rate)' },
+  ]}
+  formulaNote="Financing adds interest cost during the holding period, while tying up cash equity carries an optional time-value-of-money opportunity cost based on your entered APR."
+  exampleIntro="Illustrative 24-month cash purchase vs. daily rental analysis:"
+  exampleInputs={[
+    'Purchase Price: $30,000 (Cash); Estimated Resale Value after 24 mo: $12,000',
+    'Maintenance + Insurance/Storage: $250/mo × 24 mo = $6,000; 0% TVM rate',
+    'Rental Comparison: $200/day, 8 days/month (192 total days), $0 delivery fee',
+  ]}
+  exampleOutputs={[
+    { text: 'Net Depreciation = $30,000 − $12,000 = $18,000.00' },
+    { text: 'Total Net Ownership Cost = $18,000 + $6,000 = $24,000.00' },
+    { text: 'Total Rental Cost = 192 days × $200 = $38,400.00', tone: 'copper' },
+    { text: 'Buying Advantage = $14,400.00 (Break-even utilization = 5.0 days/month)', tone: 'profit' },
+  ]}
+  exampleDisclaimer="Starter prices, maintenance, and resale values are illustrative only."
+  limitations={[
+    'Does not calculate Section 179/MACRS tax depreciation shields or sales tax — consult your CPA for after-tax fleet modeling.',
+    'Unplanned major repairs, idle winter months, and trailer/CDL transport constraints can shift real ownership economics.',
+  ]}
+  related={[
+    { href: '/calculators/contractor-overhead/', title: 'Contractor Overhead', description: 'Allocate owned equipment fixed payments and insurance across annual billable hours.' },
+    { href: '/calculators/construction-cash-flow/', title: 'Construction Cash Flow', description: 'See how a cash down payment or monthly loan affects project working capital.' },
+    { href: '/calculators/break-even/', title: 'Break-Even Rate Calculator', description: 'Check how new equipment monthly fixed costs change your hourly break-even rate.' },
+  ]}
+>
+  <EquipmentRentalVsPurchaseCalculator client:load />
+</CalculatorPageShell>

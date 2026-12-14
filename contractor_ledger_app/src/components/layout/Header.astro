@@ -1,4 +1,6 @@
 ---
+import { CALCULATOR_CATEGORIES, CALCULATORS, TOTAL_CALCULATORS } from '../../lib/calculators';
+
 interface Props {
   currentPath?: string;
 }
@@ -6,19 +8,10 @@ interface Props {
 const { currentPath = '/' } = Astro.props;
 
 const navLinks = [
-  { href: '/#core-calculators', label: 'All 6 Calculators' },
+  { href: '/#core-calculators', label: `All ${TOTAL_CALCULATORS} Calculators` },
   { href: '/methodology/', label: 'Methodology' },
   { href: '/about/', label: 'About' },
   { href: '/contact/', label: 'Contact' },
-];
-
-const calculatorLinks = [
-  { href: '/calculators/job-pricing/', label: 'Job Pricing' },
-  { href: '/calculators/labor-cost/', label: 'Labor Cost' },
-  { href: '/calculators/profit-margin/', label: 'Profit Margin' },
-  { href: '/calculators/break-even/', label: 'Break-Even' },
-  { href: '/calculators/material-markup/', label: 'Material Markup' },
-  { href: '/calculators/project-estimate/', label: 'Project Estimate' },
 ];
 ---
 
@@ -104,19 +97,28 @@ const calculatorLinks = [
           Home
         </a>
       </li>
-      <li class="px-3 pt-3 pb-1 text-xs font-bold uppercase tracking-wider text-text-inverse-muted">Calculators</li>
-      {calculatorLinks.map(link => {
-        const isActive = currentPath === link.href;
+      {CALCULATOR_CATEGORIES.map(category => {
+        const items = CALCULATORS.filter(c => c.categoryId === category.id);
         return (
-          <li>
-            <a
-              href={link.href}
-              aria-current={isActive ? 'page' : undefined}
-              class={`block min-h-11 rounded px-3 py-3 text-sm font-medium ${isActive ? 'bg-graphite-raised text-white font-semibold' : 'text-text-inverse-muted hover:bg-graphite-raised hover:text-white'}`}
-            >
-              {link.label}
-            </a>
-          </li>
+          <>
+            <li class="px-3 pt-3 pb-1 text-xs font-bold uppercase tracking-wider text-text-inverse-muted">
+              {category.title}
+            </li>
+            {items.map(item => {
+              const isActive = currentPath === item.href;
+              return (
+                <li>
+                  <a
+                    href={item.href}
+                    aria-current={isActive ? 'page' : undefined}
+                    class={`block min-h-11 rounded px-3 py-2.5 text-sm font-medium ${isActive ? 'bg-graphite-raised text-white font-semibold' : 'text-text-inverse-muted hover:bg-graphite-raised hover:text-white'}`}
+                  >
+                    {item.shortTitle}
+                  </a>
+                </li>
+              );
+            })}
+          </>
         );
       })}
       <li class="px-3 pt-3 pb-1 text-xs font-bold uppercase tracking-wider text-text-inverse-muted">More</li>

@@ -1,0 +1,45 @@
+---
+import CalculatorPageShell from '../../components/layout/CalculatorPageShell.astro';
+import { ServiceCallTripChargeCalculator } from '../../components/calculators/ServiceCallTripChargeCalculator';
+---
+
+<CalculatorPageShell
+  calculatorId="service-call-trip-charge"
+  title="Minimum Service Call & Trip Charge Calculator"
+  description="Calculate truck-roll travel cost, windshield and setup time, minimum billable labor, administrative dispatch, and recommended minimum service charge."
+  h1="Minimum Service Call & Trip Charge Calculator"
+  lead="Determine a profitable minimum service-call and trip charge that recovers round-trip mileage, driving time, setup, minimum diagnostic labor, and dispatch overhead."
+  instructions="Enter round-trip distance, vehicle per-mile rate, travel/setup/on-site minutes, loaded hourly labor cost, and target profit margin."
+  formulaHeading="Minimum Service Call Cost & Margin Math"
+  formulaIntro="Every short repair or diagnostic call consumes vehicle mileage plus non-productive windshield and setup minutes:"
+  formulas={[
+    { text: 'Travel Mileage Expense = Round-Trip Miles × Vehicle Expense per Mile' },
+    { text: 'Committed Hours = (Drive Minutes + Setup Minutes + Minimum Billable Minutes) ÷ 60' },
+    { text: 'Minimum Break-Even Cost = Travel Expense + (Committed Hours × Loaded Rate) + Admin + Overhead' },
+    { text: 'Recommended Minimum Charge = Break-Even Cost ÷ (1 − Target Margin % ÷ 100)', highlight: true },
+  ]}
+  formulaNote="If you apply shared Cost Settings, verify that your overhead percentage does not already include vehicle mileage so mileage is not counted twice."
+  exampleIntro="Illustrative 30-mile round-trip service dispatch:"
+  exampleInputs={[
+    'Round-Trip Miles: 30 mi @ $0.70/mi ($21.00); Drive 30 min + Setup 15 min + Min On-Site 45 min = 90 min (1.5 hrs)',
+    'Loaded Tech Labor: $80.00/hr ($120.00); Dispatch Admin: $15.00; Additional OH: $0',
+    'Target Margin: 20.0%',
+  ]}
+  exampleOutputs={[
+    { text: 'Minimum Break-Even Cost = $21.00 + $120.00 + $15.00 = $156.00' },
+    { text: 'Recommended Minimum Service Charge = $156.00 ÷ 0.80 = $195.00', tone: 'copper' },
+    { text: 'Expected Gross Profit = $39.00 (20.0% margin)', tone: 'profit' },
+  ]}
+  exampleDisclaimer="Starter mileage and labor inputs are illustrative examples only — the $0.70/mi starter assumption is not an IRS reimbursement guarantee or verified fleet rate."
+  limitations={[
+    'Does not cover parts, permits, or extended repair time beyond the entered Minimum Billable On-Site Time.',
+    'Do not count vehicle costs inside both per-mile travel expense and percentage overhead simultaneously.',
+  ]}
+  related={[
+    { href: '/calculators/hvac-flat-rate-pricing/', title: 'HVAC Flat Rate Pricing', description: 'Build full parts-and-labor flat-rate repair quotes above your minimum trip fee.' },
+    { href: '/calculators/handyman-hourly-rate/', title: 'Handyman Hourly Rate', description: 'Verify annual solo utilization and hourly billing rate targets.' },
+    { href: '/calculators/break-even/', title: 'Break-Even Rate Calculator', description: 'Check monthly fixed shop overhead recovery across billable hours.' },
+  ]}
+>
+  <ServiceCallTripChargeCalculator client:load />
+</CalculatorPageShell>

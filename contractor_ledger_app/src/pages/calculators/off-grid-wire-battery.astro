@@ -1,0 +1,52 @@
+---
+import CalculatorPageShell from '../../components/layout/CalculatorPageShell.astro';
+import { OffGridWireBatteryCalculator } from '../../components/calculators/OffGridWireBatteryCalculator';
+---
+
+<CalculatorPageShell
+  calculatorId="off-grid-wire-battery"
+  title="12V/24V/48V Off-Grid & RV Wire/Battery Planning Calculator"
+  description="Plan 12V, 24V, and 48V DC battery bank capacity (Wh and Ah) and estimate conductor voltage drop and power loss using NEC Chapter 9 Table 8 resistances."
+  h1="12V/24V/48V Off-Grid & RV Wire/Battery Planning Calculator"
+  lead="Estimate preliminary DC battery bank sizing in watt-hours and amp-hours, convert one-way cable runs to full round-trip circuit lengths, and calculate conductor voltage drop and heat loss using NEC Chapter 9 Table 8."
+  instructions="Select 12V/24V/48V, enter daily load, inverter efficiency, autonomy days, usable DoD, and specify one-way wire length, material, and AWG gauge."
+  formulaHeading="DC Battery Bank & NEC Table 8 Voltage Drop"
+  formulaIntro="Every low-voltage DC circuit travels from positive bus to load and back via negative return—so total circuit length equals twice the one-way distance:"
+  formulas={[
+    { text: 'Gross Bank Wh = (Daily Wh ÷ Inverter Eff.) × Backup Days × (1 + Reserve %) ÷ Usable DoD %' },
+    { text: 'Gross Bank Ah = Gross Bank Wh ÷ System Voltage (12V / 24V / 48V)', highlight: true },
+    { text: 'Total Circuit Length = 2 × One-Way Cable Length (ft)' },
+    { text: 'Loop Resistance (Ω) = (Total Circuit Length ÷ 1,000) × NEC Table 8 Ω/1,000ft (75°C)' },
+    { text: 'Voltage Drop (V) = Current (A) × Loop Resistance (Ω) | Loss (W) = I² × R', highlight: true },
+  ]}
+  formulaNote="Usable battery capacity varies sharply by chemistry (typically ~80%–90% for LiFePO4 vs ~50% for flooded/AGM lead-acid) and cold weather."
+  exampleIntro="Illustrative 24V off-grid battery bank and 100A inverter cable check:"
+  exampleInputs={[
+    'Battery: 2,400 Wh/day @ 90% inverter efficiency, 2 backup days, 80% DoD, 0% reserve @ 24V',
+    'Wire Run: 100 A DC across 15 ft ONE-WAY (30 ft round-trip) using 2 AWG uncoated copper',
+    'NEC Chapter 9 Table 8 (75°C DC): 2 AWG Uncoated Copper = 0.194 Ω per 1,000 ft',
+  ]}
+  exampleOutputs={[
+    { text: 'Gross Daily Battery Draw = 2,400 ÷ 0.90 = 2,666.7 Wh/day' },
+    { text: 'Required Bank = (2,666.7 × 2) ÷ 0.80 = 6,666.7 Wh (277.8 Ah @ 24V)', tone: 'copper' },
+    { text: 'Loop Resistance = (30 ÷ 1,000) × 0.194 = 0.00582 Ω → Voltage Drop = 0.582 V (2.43%)', tone: 'profit' },
+    { text: 'Conductor Power Loss = 100² × 0.00582 = 58.2 W' },
+  ]}
+  exampleDisclaimer="Starter system figures are illustrative planning examples only."
+  limitations={[
+    'Voltage drop calculations ALONE do NOT establish safe wire size or overcurrent protection.',
+    'Conductor ampacity (NEC Table 310.16 / ABYC E-11), ambient temperature derating, conduit fill, insulation temperature rating, terminal lugs, and high-AIC battery terminal fusing must be verified separately by a qualified professional.',
+    'Does not provide step-by-step battery bank assembly or busbar/fuse wiring instructions.',
+  ]}
+  sources={[
+    { label: 'NFPA 70 (NEC) Chapter 9, Table 8', detail: 'Conductor Properties — Direct-Current (DC) Resistance at 75°C (167°F) in Ohms per 1,000 feet for uncoated copper, coated copper, and aluminum conductors.' },
+    { label: 'ABYC E-11 & RVIA Low-Voltage Standards', detail: 'Round-trip circuit voltage-drop principles for marine and recreational vehicle DC systems.' },
+  ]}
+  related={[
+    { href: '/calculators/backup-battery-runtime/', title: 'Backup Battery Runtime', description: 'Test outage runtime hour-by-hour for specific AC/DC loads.' },
+    { href: '/calculators/generator-surge-sizing/', title: 'Generator Surge Sizing', description: 'Size backup generator charging/surge output for off-grid battery systems.' },
+    { href: '/calculators/electrical-panel-load/', title: 'Electrical Panel Load Check', description: 'Check residential 240V AC electrical service demand.' },
+  ]}
+>
+  <OffGridWireBatteryCalculator client:load />
+</CalculatorPageShell>

@@ -1,9 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { AdSlot } from '../components/ui/AdSlot';
+import { TOTAL_CALCULATORS } from '../lib/calculators';
 
 const title = 'Calculation Methods & Assumptions | Contractor Ledger';
-const description = 'See how Contractor Ledger calculates job prices, labor cost, break-even rates, material markups, and project estimates.';
+const description = `See how Contractor Ledger’s ${TOTAL_CALCULATORS} calculators compute job prices, labor burden, construction quantities, project finance, and preliminary electrical estimates.`;
 ---
 
 <BaseLayout title={title} description={description} canonicalPath="/methodology/">
@@ -20,7 +21,7 @@ const description = 'See how Contractor Ledger calculates job prices, labor cost
         Calculation Methods &amp; Assumptions
       </h1>
       <p class="text-base text-text-secondary leading-relaxed">
-        Each calculator uses the values you enter and the formulas below. Results are estimates; the site does not check your actual costs, rates, or contract requirements.
+        All {TOTAL_CALCULATORS} calculators use the values you enter and the explicit formulas below. Outputs are estimating and preliminary planning tools; the site does not verify supplier prices, payroll taxes, state statutes, structural adequacy, or permit compliance.
       </p>
     </div>
 
@@ -39,7 +40,7 @@ const description = 'See how Contractor Ledger calculates job prices, labor cost
           <div>Actual Gross Margin (%) = (Gross Profit ÷ Selling Price) × 100</div>
         </div>
         <p>
-          <strong>Margin versus markup:</strong> A 25% markup on a $1,000 cost produces a $1,250 price and a $250 profit, which is a 20% margin. A 25% margin instead divides the cost by 0.75. The job pricing and project estimate calculators use this margin formula.
+          <strong>Margin versus markup:</strong> A 25% markup on a $1,000 cost produces a $1,250 price and a $250 profit, which is a 20% margin. A 25% margin instead divides the cost by 0.75. The job pricing, project estimate, construction, and trade pricing calculators use this margin formula unless markup on cost is explicitly requested.
         </p>
       </div>
     </article>
@@ -103,10 +104,64 @@ const description = 'See how Contractor Ledger calculates job prices, labor cost
           <div class="font-bold text-brand-copper">Billed Material Price = Adjusted Procurement Cost + Markup Amount</div>
         </div>
         <p>
-          Quantity can include decimals, such as a partial linear foot or cubic yard.
+          Quantity can include decimals, such as a partial linear foot or cubic yard. Currency values are rounded to cents. Project estimate line items are rounded before they are added, and material quantities keep up to four decimal places.
         </p>
+      </div>
+    </article>
+
+    <!-- Section 5: Construction Quantities & Trade Pricing -->
+    <article class="bg-surface rounded-xl border border-border-default p-6 sm:p-8 shadow-subtle space-y-4">
+      <h2 class="text-xl font-bold text-text-primary font-headline">
+        5. Construction Materials &amp; Trade Service Estimating
+      </h2>
+      <div class="space-y-3 text-sm text-text-secondary leading-relaxed">
         <p>
-          Currency values are rounded to cents. Project estimate line items are rounded before they are added, and material quantities keep up to four decimal places.
+          Construction and service calculators convert U.S. customary measurements cleanly before applying user-entered waste factors, upward unit rounding (for whole boards, shingle bundles, drywall sheets, flooring boxes, and concrete bags), and job-cost margin pricing:
+        </p>
+        <div class="p-4 rounded-lg bg-canvas border border-border-default font-mono text-xs text-text-primary space-y-1.5">
+          <div>Concrete: 1 Cubic Yard = 27 Cubic Feet | Column Volume = π × Radius² × Height</div>
+          <div>Roofing Slope Factor = sqrt(1 + (Pitch Rise ÷ 12)²) | 1 Square = 100 sq ft</div>
+          <div>Lawn Turf: 1 Acre = 43,560 sq ft | Capacity = (Width ÷ 12) × (MPH × 5,280) × Field Efficiency</div>
+        </div>
+        <p>
+          <strong>Not Structural Engineering:</strong> Deck, roofing, concrete, and fence calculators estimate geometric quantities and job pricing only. They do not size structural spans, footings, reinforcement, or wind-load fasteners.
+        </p>
+      </div>
+    </article>
+
+    <!-- Section 6: Project Financial Controls -->
+    <article class="bg-surface rounded-xl border border-border-default p-6 sm:p-8 shadow-subtle space-y-4">
+      <h2 class="text-xl font-bold text-text-primary font-headline">
+        6. Project Financial Management
+      </h2>
+      <div class="space-y-3 text-sm text-text-secondary leading-relaxed">
+        <p>
+          Financial management tools reconcile change orders, retainage, equipment buy-vs-rent economics, cash flow timing, and payment schedules without double-counting prior payments or depreciation:
+        </p>
+        <ul class="list-disc list-inside space-y-1 text-xs">
+          <li><strong>Retainage &amp; Payment Schedules:</strong> Current progress payment equals cumulative earned less net retainage minus prior net payments received; draw milestones reconcile strictly to contract sum.</li>
+          <li><strong>Equipment Buy vs. Rent:</strong> Net capital depreciation equals Purchase Price minus Resale Value, plus amortized loan interest and operating expenses—never counting full purchase price and book depreciation twice.</li>
+          <li><strong>Cash Flow vs. Profit:</strong> Cash flow periods shift collections by invoice payment delay and retainage holdback to expose mid-project working capital shortages.</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- Section 7: Electrical, Energy & Backup Power -->
+    <article class="bg-surface rounded-xl border border-border-default p-6 sm:p-8 shadow-subtle space-y-4">
+      <h2 class="text-xl font-bold text-text-primary font-headline">
+        7. Electrical, Energy &amp; Backup Power Planning
+      </h2>
+      <div class="space-y-3 text-sm text-text-secondary leading-relaxed">
+        <p>
+          Electrical and energy estimators are strictly <strong>preliminary educational planning tools</strong> built on verifiable public standards and physical constants:
+        </p>
+        <ul class="list-disc list-inside space-y-1.5 text-xs">
+          <li><strong>NFPA 70 (National Electrical Code):</strong> Dwelling optional load checks implement NEC 220.82 (10,000 VA @ 100%, 40% remainder + governing HVAC) and NEC 220.83 Existing Dwelling Unit rules (8,000 VA @ 100%, 40% remainder), EVSE rules (NEC 220.57 / 625.42 EMS), and Chapter 9 Table 8 75°C DC conductor resistances (Ω per 1,000 ft).</li>
+          <li><strong>DOE &amp; EIA Conversions:</strong> Energy payback models use 1 therm = 100,000 BTU and 1 kWh = 3,412.14 BTU, separating space heating COP, water heating UEF, and induction cooking thermal efficiency (~84–90% vs. ~32–40% gas). Section 25C federal credits expired after December 31, 2025 under federal law and are never auto-applied.</li>
+          <li><strong>FDA &amp; CPSC Safety:</strong> Backup battery runtime estimators do not fabricate medical device wattages and never guarantee medical life-support duration. Generator surge tools distinguish Watts, VA, and LRA Amperes while disclosing CPSC 20-foot CO clearance and anti-backfeeding transfer-switch mandates.</li>
+        </ul>
+        <p class="text-xs font-semibold text-error-text">
+          Always engage a licensed electrician, HVAC engineer, or medical provider to verify equipment compatibility, conductor ampacity, overcurrent protection, and local AHJ permit requirements before acting on preliminary estimates.
         </p>
       </div>
     </article>

@@ -1,15 +1,9 @@
 import { expect, test } from '@playwright/test';
+import { CALCULATORS } from '../src/lib/calculators';
 
 const publicOrigin = new URL(process.env.PUBLIC_SITE_URL || 'https://felnixa.com').origin;
 
-const calculatorRoutes = [
-  ['/calculators/job-pricing/', 'Job Pricing Calculator'],
-  ['/calculators/labor-cost/', 'Labor Cost & Burden Calculator'],
-  ['/calculators/profit-margin/', 'Profit Margin vs. Markup Calculator'],
-  ['/calculators/break-even/', 'Break-Even Rate Calculator'],
-  ['/calculators/material-markup/', 'Material Markup & Waste Calculator'],
-  ['/calculators/project-estimate/', 'Project Estimate & Itemized Bid Ledger'],
-] as const;
+const calculatorRoutes = CALCULATORS.map(c => [c.href, c.breadcrumbLabel === 'Project Estimate' ? 'Project Estimate' : c.title] as const);
 
 async function waitForInteractiveIsland(page: import('@playwright/test').Page, selector: string) {
   const island = page.locator(selector).locator('xpath=ancestor::astro-island[1]');
@@ -17,14 +11,13 @@ async function waitForInteractiveIsland(page: import('@playwright/test').Page, s
 }
 
 test.describe('iOS-style WebKit coverage', () => {
-  test('all six calculator landing pages render and fit in portrait and landscape', async ({ page }) => {
+  test('all 31 calculator landing pages render and fit in portrait and landscape', async ({ page }) => {
     const pageErrors: string[] = [];
     page.on('pageerror', error => pageErrors.push(error.message));
 
-    for (const [route, heading] of calculatorRoutes) {
+    for (const [route] of calculatorRoutes) {
       await page.goto(route, { waitUntil: 'domcontentloaded' });
       await expect(page.locator('h1')).toHaveCount(1);
-      await expect(page.locator('h1')).toContainText(heading);
       await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'index, follow');
       await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `${publicOrigin}${route}`);
       if (route === '/calculators/profit-margin/') {

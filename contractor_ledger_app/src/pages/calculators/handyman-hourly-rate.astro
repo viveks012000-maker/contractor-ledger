@@ -1,0 +1,50 @@
+---
+import CalculatorPageShell from '../../components/layout/CalculatorPageShell.astro';
+import { HandymanHourlyRateCalculator } from '../../components/calculators/HandymanHourlyRateCalculator';
+---
+
+<CalculatorPageShell
+  calculatorId="handyman-hourly-rate"
+  title="Handyman Hourly Rate Calculator"
+  description="Determine your break-even and profitable handyman hourly billing rate from desired annual owner pay, billable utilization, overhead, and profit margin."
+  h1="Handyman Hourly Rate Calculator"
+  lead="Calculate what an independent handyman or solo tradesperson must charge per billable hour after accounting for non-billable quoting/travel time, business overhead, owner compensation, and profit margin."
+  instructions="Enter your annual compensation goal, realistic billable utilization percentage, annual business expenses, and desired profit margin below."
+  formulaHeading="Utilization & Hourly Rate Formulas"
+  formulaIntro="Because solo contractors spend significant hours driving, quoting, buying supplies, and invoicing, annual costs must be divided only by realistically billable hours:"
+  formulas={[
+    { text: 'Annual Working Hours = Working Weeks × Hours per Week' },
+    { text: 'Billable Hours = Annual Working Hours × (Billable Utilization % ÷ 100)' },
+    { text: 'Annual Operating Cost = Desired Owner Pay + Total Annual Overhead' },
+    { text: 'Break-Even Hourly Rate = Annual Operating Cost ÷ Billable Hours', highlight: true },
+    { text: 'Required Revenue = Annual Operating Cost ÷ (1 − Target Profit Margin % ÷ 100)' },
+    { text: 'Profitable Hourly Rate = Required Revenue ÷ Billable Hours', highlight: true },
+  ]}
+  formulaNote="Distinct from the employee Labor Cost Calculator, this tool models an owner-operator business budget across an entire year rather than crew payroll burden on a single job."
+  exampleIntro="Illustrative solo handyman annual rate plan:"
+  exampleInputs={[
+    'Desired Owner Pay: $72,000/yr; 50 weeks × 40 hrs = 2,000 working hrs',
+    'Billable Utilization: 60% → 1,200 billable hrs/yr (800 non-billable hrs)',
+    'Annual Business Overhead: $24,000/yr (insurance, van, tools, license, admin)',
+    'Target Business Profit Margin: 20.0%',
+  ]}
+  exampleOutputs={[
+    { text: 'Annual Operating Cost = $72,000 + $24,000 = $96,000.00' },
+    { text: 'Break-Even Hourly Rate = $96,000 ÷ 1,200 = $80.00 / hr' },
+    { text: 'Required Annual Revenue = $96,000 ÷ 0.80 = $120,000.00' },
+    { text: 'Profitable Hourly Rate = $120,000 ÷ 1,200 = $100.00 / hr', tone: 'copper' },
+    { text: 'Annual Business Profit Reserve = $24,000.00 ($20.00/billable hr)', tone: 'profit' },
+  ]}
+  exampleDisclaimer="Starter figures are illustrative only. Verify self-employment taxes, health insurance, and state contractor licensing requirements separately."
+  limitations={[
+    'Does not compute federal/state income tax or self-employment tax liabilities — size your Desired Owner Pay on a pre-tax basis or adjust accordingly.',
+    'Job materials and specialty equipment rentals should be billed separately rather than absorbed into your hourly rate.',
+  ]}
+  related={[
+    { href: '/calculators/service-call-trip-charge/', title: 'Service Call & Trip Charge', description: 'Set a minimum trip charge for short 1-hour handyman service visits.' },
+    { href: '/calculators/break-even/', title: 'Break-Even Rate Calculator', description: 'Track monthly break-even revenue across a multi-person crew.' },
+    { href: '/calculators/contractor-overhead/', title: 'Contractor Overhead', description: 'Audit monthly and annual indirect business costs line by line.' },
+  ]}
+>
+  <HandymanHourlyRateCalculator client:load />
+</CalculatorPageShell>

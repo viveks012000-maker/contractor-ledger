@@ -2,147 +2,209 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { JobPricingCalculator } from '../components/calculators/JobPricingCalculator';
 import { AdSlot } from '../components/ui/AdSlot';
+import { CalculatorIconByName } from '../components/ui/CalculatorIconByName';
+import {
+  CALCULATOR_CATEGORIES,
+  CALCULATORS,
+  TOTAL_CALCULATORS,
+} from '../lib/calculators';
 
 const title = 'Contractor Ledger | Free Contractor Estimating Calculators';
-const description = 'Free estimating calculators for U.S. contractors. Price jobs, estimate labor and material costs, check break-even revenue, and build project estimates.';
-
-const calculators = [
-  {
-    title: 'Job Pricing',
-    href: '/calculators/job-pricing/',
-    description: 'Find what to charge for a job from its costs and your target margin.',
-    iconSvg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2" /><line x1="8" y1="6" x2="16" y2="6" /><line x1="16" y1="14" x2="16" y2="14" /><line x1="12" y1="14" x2="12" y2="14" /><line x1="8" y1="14" x2="8" y2="14" /><line x1="16" y1="18" x2="16" y2="18" /><line x1="12" y1="18" x2="12" y2="18" /><line x1="8" y1="18" x2="8" y2="18" /></svg>`,
-  },
-  {
-    title: 'Labor Cost',
-    href: '/calculators/labor-cost/',
-    description: 'Calculate what your crew really costs per hour, including burden and overtime.',
-    iconSvg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" /></svg>`,
-  },
-  {
-    title: 'Profit Margin',
-    href: '/calculators/profit-margin/',
-    description: 'See how price, profit, margin, and markup compare.',
-    iconSvg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="5" x2="5" y2="19" /><circle cx="6.5" cy="6.5" r="2.5" /><circle cx="17.5" cy="17.5" r="2.5" /></svg>`,
-  },
-  {
-    title: 'Break-Even',
-    href: '/calculators/break-even/',
-    description: 'Find the monthly revenue and hourly rate needed to cover costs.',
-    iconSvg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10M12 3v18M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg>`,
-  },
-  {
-    title: 'Material Markup',
-    href: '/calculators/material-markup/',
-    description: 'Set a selling price for materials, including an allowance for waste.',
-    iconSvg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>`,
-  },
-  {
-    title: 'Project Estimate',
-    href: '/calculators/project-estimate/',
-    description: 'Build one project estimate from labor, materials, equipment, and subcontractors.',
-    iconSvg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1-2-1Z"/><path d="M8 7h8M8 11h8M8 15h5"/></svg>`,
-  },
-];
+const description = `Free U.S. contractor calculators (${TOTAL_CALCULATORS} tools): price jobs, estimate construction materials and trade services, manage project finances, and run preliminary electrical checks.`;
 ---
 
 <BaseLayout title={title} description={description} canonicalPath="/" includeBrandSchema={true}>
   <!-- Practical, light-first introduction with a live calculator preview -->
   <section class="home-hero w-full bg-canvas text-text-primary">
     <div class="max-w-container mx-auto px-4 sm:px-6 py-12 lg:py-16">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-      <div class="lg:col-span-6 flex flex-col justify-center pr-0 lg:pr-4 lg:self-stretch">
-        <p class="mb-4 text-xs font-bold uppercase tracking-[0.16em] text-brand-copper">
-          Free estimating tools for U.S. contractors
-        </p>
-        <h1 class="home-hero-title text-4xl sm:text-5xl lg:text-[52px] font-extrabold text-text-primary tracking-[-0.04em] leading-[1.08] font-headline mb-5">
-          Know your costs. Price the job.
-        </h1>
-        <p class="text-lg text-text-secondary max-w-xl leading-relaxed mb-8">
-          Use six free calculators to price jobs, estimate labor and material costs, and build bids from your own numbers.
-        </p>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+        <div class="lg:col-span-6 flex flex-col justify-center pr-0 lg:pr-4 lg:self-stretch">
+          <p class="mb-4 text-xs font-bold uppercase tracking-[0.16em] text-brand-copper">
+            Free estimating tools for U.S. contractors
+          </p>
+          <h1 class="home-hero-title text-4xl sm:text-5xl lg:text-[52px] font-extrabold text-text-primary tracking-[-0.04em] leading-[1.08] font-headline mb-5">
+            Know your costs. Price the job.
+          </h1>
+          <p class="text-lg text-text-secondary max-w-xl leading-relaxed mb-8">
+            Use {TOTAL_CALCULATORS} free calculators to price jobs, estimate materials and trades, manage project finances, and plan electrical loads from your own numbers.
+          </p>
 
-        <div class="flex flex-wrap items-center gap-4">
-          <a
-            href="#core-calculators"
-            class="inline-flex items-center gap-2 px-6 py-3.5 rounded-md bg-brand-copper text-white font-semibold text-sm hover:bg-brand-copper-hover transition-colors shadow-subtle focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-copper"
-          >
-            <span>Choose a Calculator</span>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="5" y1="12" x2="19" y2="12" />
-              <polyline points="12 5 19 12 12 19" />
-            </svg>
-          </a>
-
-        </div>
-
-        <div class="mt-10 pt-6 border-t border-border-default flex flex-wrap items-center gap-x-6 gap-y-3 text-text-secondary text-sm font-medium">
-          <div class="flex items-center gap-1.5">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-brand-copper">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-              <polyline points="9 12 11 14 15 10" />
-            </svg>
-            <span>Transparent formulas</span>
+          <div class="flex flex-wrap items-center gap-4">
+            <a
+              href="#core-calculators"
+              class="inline-flex items-center gap-2 px-6 py-3.5 rounded-md bg-brand-copper text-white font-semibold text-sm hover:bg-brand-copper-hover transition-colors shadow-subtle focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-copper"
+            >
+              <span>Choose a Calculator</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </a>
           </div>
 
-          <div class="flex items-center gap-1.5">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-brand-copper">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-            </svg>
-            <span>No account required</span>
+          <div class="mt-10 pt-6 border-t border-border-default flex flex-wrap items-center gap-x-6 gap-y-3 text-text-secondary text-sm font-medium">
+            <div class="flex items-center gap-1.5">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-brand-copper" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                <polyline points="9 12 11 14 15 10" />
+              </svg>
+              <span>Transparent formulas</span>
+            </div>
+
+            <div class="flex items-center gap-1.5">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-brand-copper" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              </svg>
+              <span>No account required</span>
+            </div>
           </div>
         </div>
-      </div>
 
-      <!-- Right Column: Live Interactive Job Pricing Preview -->
-      <div class="hidden lg:block lg:col-span-6 w-full">
-        <JobPricingCalculator isPreview={true} client:visible />
+        <!-- Right Column: Live Interactive Job Pricing Preview -->
+        <div class="hidden lg:block lg:col-span-6 w-full">
+          <JobPricingCalculator isPreview={true} client:visible />
+        </div>
       </div>
-    </div>
     </div>
   </section>
 
-  <!-- PART TWO: THE SIX CORE CALCULATORS DIRECTORY -->
+  <!-- PART TWO: ALL 31 CALCULATORS ORGANIZED IN 5 CATEGORIES -->
   <section class="w-full max-w-container mx-auto px-4 sm:px-6 py-12 lg:py-16 border-t border-border-default/60 scroll-mt-24" id="core-calculators">
-    <div class="max-w-2xl mb-8">
-      <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-text-primary tracking-tight font-headline">
-        Calculators for everyday estimating
-      </h2>
-      <p class="text-base text-text-secondary mt-1 leading-relaxed">
-        Pick the tool that matches the number you need for this bid.
-      </p>
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+      <div class="max-w-2xl">
+        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-text-primary tracking-tight font-headline">
+          Calculators for everyday estimating
+        </h2>
+        <p class="text-base text-text-secondary mt-1 leading-relaxed">
+          Browse all {TOTAL_CALCULATORS} free tools across five practical categories, or filter by keyword.
+        </p>
+      </div>
+
+      <!-- Lightweight Search Input -->
+      <div class="w-full lg:w-80">
+        <label for="calculator-directory-search" class="sr-only">
+          Filter all {TOTAL_CALCULATORS} calculators
+        </label>
+        <div class="h-11 rounded-md bg-surface border border-border-default shadow-field flex items-center px-3 focus-within:ring-2 focus-within:ring-brand-copper focus-within:border-brand-copper">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-text-muted mr-2 shrink-0" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+          <input
+            id="calculator-directory-search"
+            type="search"
+            placeholder={`Search ${TOTAL_CALCULATORS} calculators (e.g. roof, NEC, margin)...`}
+            class="w-full bg-transparent text-sm text-text-primary placeholder:text-text-muted focus:outline-none"
+          />
+        </div>
+      </div>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-      {calculators.map(c => (
-        <a
-          href={c.href}
-          class="group bg-surface rounded-xl p-7 border border-border-default shadow-card hover:border-brand-copper transition-colors flex flex-col justify-between"
-        >
-          <div>
-            <div class="flex items-center gap-3 mb-3">
-              <div
-                class="w-11 h-11 rounded-lg bg-brand-copper-light flex items-center justify-center text-brand-copper group-hover:bg-brand-copper group-hover:text-white transition-colors"
-                set:html={c.iconSvg}
-              />
-              <h3 class="text-xl font-bold font-headline text-text-primary group-hover:text-brand-copper transition-colors tracking-tight">
-                {c.title}
-              </h3>
-            </div>
-            <p class="text-sm text-text-secondary leading-relaxed min-h-[44px]">
-              {c.description}
-            </p>
-          </div>
+    <!-- Category Filter Bar -->
+    <div class="flex flex-wrap items-center gap-2 mb-8" role="toolbar" aria-label="Filter calculators by category">
+      <button
+        type="button"
+        data-category-filter="all"
+        aria-pressed="true"
+        class="min-h-10 px-3.5 py-2 rounded-md text-xs font-semibold border transition-colors bg-brand-copper text-white border-brand-copper"
+      >
+        All ({TOTAL_CALCULATORS})
+      </button>
+      {CALCULATOR_CATEGORIES.map(cat => {
+        const count = CALCULATORS.filter(c => c.categoryId === cat.id).length;
+        return (
+          <button
+            type="button"
+            data-category-filter={cat.id}
+            aria-pressed="false"
+            class="min-h-10 px-3.5 py-2 rounded-md text-xs font-semibold border transition-colors bg-surface text-text-secondary border-border-default hover:border-brand-copper hover:text-text-primary"
+          >
+            {cat.shortTitle} ({count})
+          </button>
+        );
+      })}
+    </div>
 
-          <div class="pt-4 border-t border-border-default/60 mt-5 flex items-center justify-between text-sm font-semibold text-brand-copper">
-            <span>Open Calculator</span>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="5" y1="12" x2="19" y2="12" />
-              <polyline points="12 5 19 12 12 19" />
-            </svg>
-          </div>
-        </a>
-      ))}
+    <div id="calculator-filter-status" aria-live="polite" class="sr-only"></div>
+
+    <div id="calculator-empty-state" class="hidden p-8 rounded-xl bg-surface border border-border-default text-center space-y-3 mb-8">
+      <p class="text-sm font-semibold text-text-primary">No calculators matched your search filter.</p>
+      <button
+        type="button"
+        id="calculator-clear-filter"
+        class="min-h-10 px-4 py-2 rounded-md bg-brand-copper text-white text-xs font-semibold hover:bg-brand-copper-hover transition-colors"
+      >
+        Show All {TOTAL_CALCULATORS} Calculators
+      </button>
+    </div>
+
+    <!-- Five Distinct Category Sections -->
+    <div class="space-y-12">
+      {CALCULATOR_CATEGORIES.map(category => {
+        const items = CALCULATORS.filter(c => c.categoryId === category.id);
+        return (
+          <section
+            id={`cat-${category.id}`}
+            data-category-section={category.id}
+            class="scroll-mt-24 space-y-5"
+          >
+            <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 pb-3 border-b border-border-default">
+              <div>
+                <h3 class="text-xl sm:text-2xl font-bold text-text-primary font-headline tracking-tight">
+                  {category.title}
+                </h3>
+                <p class="text-sm text-text-secondary mt-0.5 max-w-3xl">
+                  {category.description}
+                </p>
+              </div>
+              <span class="text-xs font-bold uppercase tracking-wider text-brand-copper shrink-0">
+                {items.length} Tools
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {items.map(c => (
+                <a
+                  href={c.href}
+                  data-calc-card="true"
+                  data-calc-category={c.categoryId}
+                  data-calc-search={`${c.title} ${c.shortTitle} ${c.description} ${c.keywords.join(' ')}`.toLowerCase()}
+                  class="group bg-surface rounded-xl p-6 border border-border-default shadow-card hover:border-brand-copper transition-colors flex flex-col justify-between"
+                >
+                  <div>
+                    <div class="flex items-start gap-3 mb-3">
+                      <div class="w-11 h-11 rounded-lg bg-brand-copper-light flex items-center justify-center text-brand-copper group-hover:bg-brand-copper group-hover:text-white transition-colors shrink-0">
+                        <CalculatorIconByName name={c.iconName} size={22} />
+                      </div>
+                      <div class="min-w-0">
+                        <h3 class="text-lg font-bold font-headline text-text-primary group-hover:text-brand-copper transition-colors tracking-tight leading-snug">
+                          {c.title}
+                        </h3>
+                        {c.isSafetySensitive && (
+                          <span class="inline-block mt-1 text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-brand-copper-light border border-brand-copper-border text-brand-copper">
+                            Preliminary Planning Tool
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                    <p class="text-sm text-text-secondary leading-relaxed min-h-[44px]">
+                      {c.description}
+                    </p>
+                  </div>
+
+                  <div class="pt-4 border-t border-border-default/60 mt-5 flex items-center justify-between text-sm font-semibold text-brand-copper">
+                    <span>Open Calculator</span>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <line x1="5" y1="12" x2="19" y2="12" />
+                      <polyline points="12 5 19 12 12 19" />
+                    </svg>
+                  </div>
+                </a>
+              ))}
+            </div>
+          </section>
+        );
+      })}
     </div>
   </section>
 
@@ -241,7 +303,7 @@ const calculators = [
 
       <!-- Formula Pill -->
       <div class="mt-6 p-4 rounded-lg bg-canvas border border-border-default flex items-center gap-3 text-xs text-text-secondary">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-brand-copper shrink-0">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-brand-copper shrink-0" aria-hidden="true">
           <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z" />
           <path d="M8 7h8M8 11h8" />
         </svg>
@@ -252,3 +314,65 @@ const calculators = [
     </div>
   </section>
 </BaseLayout>
+
+<script>
+  const searchInput = document.getElementById('calculator-directory-search') as HTMLInputElement | null;
+  const filterButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-category-filter]'));
+  const categorySections = Array.from(document.querySelectorAll<HTMLElement>('[data-category-section]'));
+  const calcCards = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-calc-card="true"]'));
+  const emptyState = document.getElementById('calculator-empty-state');
+  const clearBtn = document.getElementById('calculator-clear-filter');
+  const statusEl = document.getElementById('calculator-filter-status');
+
+  let activeCategory = 'all';
+
+  function applyFilters() {
+    const query = (searchInput?.value || '').trim().toLowerCase();
+    let visibleCount = 0;
+
+    for (const card of calcCards) {
+      const cardCat = card.dataset.calcCategory || '';
+      const haystack = card.dataset.calcSearch || '';
+      const matchesCat = activeCategory === 'all' || cardCat === activeCategory;
+      const matchesQuery = query === '' || haystack.includes(query);
+      const show = matchesCat && matchesQuery;
+      card.classList.toggle('hidden', !show);
+      if (show) visibleCount += 1;
+    }
+
+    for (const section of categorySections) {
+      const sectionCards = section.querySelectorAll('[data-calc-card="true"]:not(.hidden)');
+      section.classList.toggle('hidden', sectionCards.length === 0);
+    }
+
+    emptyState?.classList.toggle('hidden', visibleCount > 0);
+    if (statusEl) {
+      statusEl.textContent = `${visibleCount} calculator${visibleCount === 1 ? '' : 's'} shown.`;
+    }
+  }
+
+  for (const btn of filterButtons) {
+    btn.addEventListener('click', () => {
+      activeCategory = btn.dataset.categoryFilter || 'all';
+      for (const b of filterButtons) {
+        const isActive = b === btn;
+        b.setAttribute('aria-pressed', String(isActive));
+        b.classList.toggle('bg-brand-copper', isActive);
+        b.classList.toggle('text-white', isActive);
+        b.classList.toggle('border-brand-copper', isActive);
+        b.classList.toggle('bg-surface', !isActive);
+        b.classList.toggle('text-text-secondary', !isActive);
+        b.classList.toggle('border-border-default', !isActive);
+      }
+      applyFilters();
+    });
+  }
+
+  searchInput?.addEventListener('input', applyFilters);
+
+  clearBtn?.addEventListener('click', () => {
+    if (searchInput) searchInput.value = '';
+    const allBtn = filterButtons.find(b => b.dataset.categoryFilter === 'all');
+    allBtn?.click();
+  });
+</script>

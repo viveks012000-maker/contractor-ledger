@@ -1,0 +1,48 @@
+---
+import CalculatorPageShell from '../../components/layout/CalculatorPageShell.astro';
+import { RetainageCalculator } from '../../components/calculators/RetainageCalculator';
+---
+
+<CalculatorPageShell
+  calculatorId="construction-retainage"
+  title="Construction Retainage Calculator"
+  description="Calculate gross earned billing, retainage withheld on completed work and stored materials, retainage releases, and net progress payment due."
+  h1="Construction Retainage Calculator"
+  lead="Track cumulative completed work, eligible stored materials, retainage holdbacks and releases, and net current payment due without double-subtracting prior payments."
+  instructions="Enter contract sum, cumulative work and stored materials to date, retainage percentages, prior net payments received, and any approved retainage release."
+  formulaHeading="Progress Billing & Retainage Reconciliation"
+  formulaIntro="Following cumulative progress-billing accounting prevents subtracting prior retainage twice when prior payments were already received net of holdbacks:"
+  formulas={[
+    { text: 'Revised Contract Sum = Original Contract + Approved Change Orders' },
+    { text: 'Gross Earned = Completed Work to Date + Stored Materials to Date' },
+    { text: 'Retainage Held = max(0, (Work × Work Ret%) + (Stored × Stored Ret%) − Released)' },
+    { text: 'Earned Less Retainage = Gross Earned − Retainage Held', highlight: true },
+    { text: 'Current Payment Due = Earned Less Retainage − Prior Net Payments Received', highlight: true },
+  ]}
+  formulaNote="If you compare Prior Retainage Held against Remaining Retainage Held, the difference reflects the incremental retainage withheld or released during this billing period."
+  exampleIntro="Illustrative Pay Application #3 with partial retainage release:"
+  exampleInputs={[
+    'Contract: $100,000 + $10,000 CO = $110,000 Revised Sum',
+    'Completed Work: $60,000 @ 10% retainage; Stored Materials: $10,000 @ 10% retainage',
+    'Retainage Released: $2,000; Prior Net Payments Received: $45,000 (after $5,000 prior holdback)',
+  ]}
+  exampleOutputs={[
+    { text: 'Gross Earned = $60,000 + $10,000 = $70,000.00' },
+    { text: 'Gross Retainage ($7,000) − Released ($2,000) = $5,000.00 Remaining Retainage Held' },
+    { text: 'Net Earned Less Retainage = $70,000 − $5,000 = $65,000.00' },
+    { text: 'Current Payment Due = $65,000 − $45,000 = $20,000.00', tone: 'copper' },
+    { text: 'Balance to Finish + Retainage = $45,000.00', tone: 'profit' },
+  ]}
+  exampleDisclaimer="Starter percentages are illustrative examples only."
+  limitations={[
+    'Retainage caps (often 5% or 10%, with step-down rules at 50% completion on some public projects) vary by U.S. state statute and contract.',
+    'Confirm lien waivers, stored-material insurance certificates, and contract billing terms with the project owner or lender.',
+  ]}
+  related={[
+    { href: '/calculators/construction-change-order/', title: 'Construction Change Order', description: 'Compute approved contract additions or credits before updating retainage.' },
+    { href: '/calculators/construction-cash-flow/', title: 'Construction Cash Flow', description: 'Model how retainage holdbacks affect monthly working capital.' },
+    { href: '/calculators/contractor-payment-schedule/', title: 'Deposit & Payment Schedule', description: 'Plan draw milestones and final retainage release dates.' },
+  ]}
+>
+  <RetainageCalculator client:load />
+</CalculatorPageShell>

@@ -1,0 +1,46 @@
+---
+import CalculatorPageShell from '../../components/layout/CalculatorPageShell.astro';
+import { PaymentScheduleCalculator } from '../../components/calculators/PaymentScheduleCalculator';
+---
+
+<CalculatorPageShell
+  calculatorId="contractor-payment-schedule"
+  title="Contractor Deposit & Payment Schedule Calculator"
+  description="Structure contractor deposits, progress milestones, optional retainage, prior payments, and reconciled final balance matching total contract value."
+  h1="Contractor Deposit & Payment Schedule Calculator"
+  lead="Build a milestone-based customer draw schedule that accounts for prior payments, deposits, optional retainage, and final completion payout reconciled to the penny."
+  instructions="Enter contract value, prior payments collected, upfront deposit, and custom progress milestones. The final completion balance reconciles automatically."
+  formulaHeading="Contract Draw Reconciliation Logic"
+  formulaIntro="Every scheduled dollar plus previously received payments equals the total contract value:"
+  formulas={[
+    { text: 'Available Contract Balance = Total Contract Value − Prior Payments Received' },
+    { text: 'Milestone Net Payable = Milestone Gross × (1 − Retainage % ÷ 100)' },
+    { text: 'Final Completion Gross = Available Balance − (Deposit + Sum of Progress Milestones)', highlight: true },
+    { text: 'Final Payout = Final Completion Gross + Released Progress Retainage', highlight: true },
+  ]}
+  formulaNote="If entered deposits and milestones exceed the remaining available contract balance, an explicit over-allocation warning flags the excess dollar amount."
+  exampleIntro="Illustrative $40,000 remodeling contract draw schedule:"
+  exampleInputs={[
+    'Total Contract Value: $40,000.00; Prior Payments: $0.00',
+    'Deposit: 25% ($10,000.00); Milestone 1 (Rough-in): 40% ($16,000.00)',
+    'Progress Retainage: 10% ($1,600 held on Milestone 1, released at completion)',
+  ]}
+  exampleOutputs={[
+    { text: 'Deposit Payable = $10,000.00' },
+    { text: 'Milestone 1 Net Payable = $16,000 − $1,600 retainage = $14,400.00' },
+    { text: 'Final Completion Gross ($14,000) + Retainage Release ($1,600) = $15,600.00', tone: 'copper' },
+    { text: 'Total Reconciled Contract Schedule = $10,000 + $14,400 + $15,600 = $40,000.00', tone: 'profit' },
+  ]}
+  exampleDisclaimer="Starter percentages are illustrative only."
+  limitations={[
+    'U.S. state contractor licensing statutes vary widely on maximum residential down payments and progress-payment rules (some states cap deposits strictly).',
+    'Verify legal deposit limits and written contract requirements in your project’s state before presenting this schedule.',
+  ]}
+  related={[
+    { href: '/calculators/construction-retainage/', title: 'Construction Retainage', description: 'Track cumulative work completed and retainage across pay applications.' },
+    { href: '/calculators/construction-cash-flow/', title: 'Construction Cash Flow', description: 'Verify whether your draw milestones cover monthly payroll and supplier bills.' },
+    { href: '/calculators/construction-change-order/', title: 'Construction Change Order', description: 'Update the contract sum when scope changes are approved.' },
+  ]}
+>
+  <PaymentScheduleCalculator client:load />
+</CalculatorPageShell>

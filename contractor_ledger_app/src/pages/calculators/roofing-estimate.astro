@@ -1,0 +1,48 @@
+---
+import CalculatorPageShell from '../../components/layout/CalculatorPageShell.astro';
+import { RoofingEstimateCalculator } from '../../components/calculators/RoofingEstimateCalculator';
+---
+
+<CalculatorPageShell
+  calculatorId="roofing-estimate"
+  title="Roofing Estimate Calculator"
+  description="Calculate sloped roof surface area from footprint and pitch or direct measurement, roofing squares, bundles, underlayment, tear-off, and selling price."
+  h1="Roofing Estimate Calculator"
+  lead="Calculate true sloped roof surface area, roofing squares, waste-adjusted material quantities, underlayment rolls, tear-off costs, and recommended bid price."
+  instructions="Choose either Horizontal Footprint + Roof Pitch or Direct Sloped Roof Area, then enter manufacturer coverage, labor, and margin inputs."
+  formulaHeading="Roof Pitch Geometry & Squares Formulas"
+  formulaIntro="When estimating from a horizontal footprint, slope is converted using the Pythagorean pitch multiplier—and skipped completely if you enter a direct sloped measurement:"
+  formulas={[
+    { text: 'Pitch Multiplier = sqrt(1 + (Pitch Rise ÷ 12)²)' },
+    { text: 'Sloped Roof Area = Footprint Area × Pitch Multiplier (or Direct Area × 1.0)' },
+    { text: 'Roofing Squares = Sloped Roof Area (sq ft) ÷ 100' },
+    { text: 'Material Units = ceil((Sloped Area × (1 + Waste % ÷ 100)) ÷ Coverage/Unit)', highlight: true },
+    { text: 'Recommended Bid = Total Job Cost ÷ (1 − Target Margin % ÷ 100)', highlight: true },
+  ]}
+  formulaNote="Always verify coverage per bundle/panel/roll from the manufacturer's product sheet (e.g., architectural shingles often cover 33.33 sq ft per bundle, or 3 bundles per square)."
+  exampleIntro="Illustrative 2,000 sq ft footprint roof with a 5/12 pitch:"
+  exampleInputs={[
+    'Footprint: 2,000 sq ft; Pitch: 5/12 (Multiplier = 13/12 ≈ 1.0833)',
+    'Material: 33.333 sq ft/bundle @ $40/bundle; 10% waste; Underlayment 1,000 sq ft/roll @ $120',
+    'Labor: Lump sum $3,000; Tear-off $1,000; Disposal $500; Accessories $400; 25% margin',
+  ]}
+  exampleOutputs={[
+    { text: 'Sloped Area = 2,000 × 1.0833 = 2,166.67 sq ft (21.67 squares)' },
+    { text: 'Waste-Adjusted Area = 2,383.33 sq ft → 72 bundles ($2,880) + 3 underlayment rolls ($360)' },
+    { text: 'Total Direct Cost = $3,640 materials + $3,000 labor + $1,500 tear-off/dump = $8,140.00' },
+    { text: 'Recommended Bid Price = $8,140.00 ÷ 0.75 = $10,853.33', tone: 'copper' },
+    { text: 'Expected Gross Profit = $2,713.33 (25.0% margin)', tone: 'profit' },
+  ]}
+  exampleDisclaimer="Starter unit rates and waste allowances are illustrative examples only."
+  limitations={[
+    'Does not inspect roof decking condition, rafter/truss load capacity, wind-uplift fastening patterns, ice-and-water shield code zones, or structural framing.',
+    'Hip, valley, and dormer geometry can create higher cut waste than simple gable roofs — adjust Waste Allowance % accordingly.',
+  ]}
+  related={[
+    { href: '/calculators/job-pricing/', title: 'Job Pricing Calculator', description: 'Combine roofing with gutter or siding scopes into one project price.' },
+    { href: '/calculators/project-estimate/', title: 'Project Estimate Ledger', description: 'Build an itemized roofing bid with line-by-line subcontractor and disposal costs.' },
+    { href: '/calculators/material-markup/', title: 'Material Markup Calculator', description: 'Check standalone wholesale material markup versus gross profit margin.' },
+  ]}
+>
+  <RoofingEstimateCalculator client:load />
+</CalculatorPageShell>

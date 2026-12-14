@@ -1,0 +1,49 @@
+---
+import CalculatorPageShell from '../../components/layout/CalculatorPageShell.astro';
+import { PaintingEstimateCalculator } from '../../components/calculators/PaintingEstimateCalculator';
+---
+
+<CalculatorPageShell
+  calculatorId="painting-estimate"
+  title="Painting Estimate Calculator"
+  description="Calculate net paintable wall and ceiling area, door and window deductions, paint and primer gallons, prep labor, and job selling price."
+  h1="Painting Estimate Calculator"
+  lead="Calculate net paintable wall and ceiling area after door and window deductions, estimate primer and finish paint gallons, and price painting jobs without double-counting coats or labor."
+  instructions="Enter room dimensions or direct surface square footage, openings, coat counts, paint coverage, and labor hours below."
+  formulaHeading="Surface Area, Gallon & Labor Calculation"
+  formulaIntro="Openings are deducted once from gross wall area before coat multipliers are applied to paint gallons:"
+  formulas={[
+    { text: 'Gross Wall Area = 2 × (Length + Width) × Wall Height' },
+    { text: 'Net Wall Area = max(0, Gross Wall Area − Door & Window Openings)' },
+    { text: 'Paint Application Area = (Net Wall Area × Wall Coats) + (Ceiling Area × Ceiling Coats)' },
+    { text: 'Paint Gallons = ceil((Paint Application Area ÷ Coverage/Gal) × (1 + Waste % ÷ 100))', highlight: true },
+    { text: 'Labor Cost = (Prep Hours + Total Painting Hours) × Loaded Hourly Rate', highlight: true },
+  ]}
+  formulaNote="Total Painting Hours represents the combined labor across every coat you plan to spray or roll—the calculator never multiplies your entered painting hours by coat count again."
+  exampleIntro="Illustrative 12 ft × 10 ft bedroom with 8 ft walls and ceiling included:"
+  exampleInputs={[
+    'Gross Walls = 2 × (12 + 10) × 8 = 352 sq ft; Ceiling = 120 sq ft',
+    'Openings: 2 doors (21 sq ft each) + 2 windows (15 sq ft each) = 72 sq ft deducted',
+    'Coats: 2 wall coats + 1 ceiling coat; Paint coverage 340 sq ft/gal; 0% waste; $50/gal',
+    'Labor: 2 hrs prep + 6 hrs total painting @ $50/hr; 20% target margin',
+  ]}
+  exampleOutputs={[
+    { text: 'Net Wall Area = 352 − 72 = 280 sq ft (+ 120 sq ft ceiling = 400 sq ft)' },
+    { text: 'Total Application Area = (280 × 2) + (120 × 1) = 680 sq ft → 2 gallons ($100)' },
+    { text: 'Total Labor Cost = (2 + 6) × $50 = $400.00 → Direct Cost = $500.00' },
+    { text: 'Recommended Price = $500.00 ÷ 0.80 = $625.00', tone: 'copper' },
+    { text: 'Expected Gross Profit = $125.00 (20.0% margin)', tone: 'profit' },
+  ]}
+  exampleDisclaimer="Starter values are illustrative examples only; specialty trim, cabinet enamel, and stain-blocking primers require separate material and labor allowances."
+  limitations={[
+    'Does not estimate baseboards, crown molding, shutters, or multi-color accent cut-ins automatically — add their hours and sundries manually.',
+    'Verify manufacturer spread rates on textured drywall, bare masonry, or porous exterior siding.',
+  ]}
+  related={[
+    { href: '/calculators/drywall-material-cost/', title: 'Drywall Material & Cost', description: 'Estimate drywall board, mud, and tape quantities prior to priming and painting.' },
+    { href: '/calculators/labor-cost/', title: 'Labor Cost Calculator', description: 'Compute loaded crew hourly rates with payroll burden and overtime.' },
+    { href: '/calculators/project-estimate/', title: 'Project Estimate Ledger', description: 'Combine multi-room interior and exterior painting scopes into one bid.' },
+  ]}
+>
+  <PaintingEstimateCalculator client:load />
+</CalculatorPageShell>

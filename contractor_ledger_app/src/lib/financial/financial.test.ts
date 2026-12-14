@@ -369,11 +369,13 @@ describe('Calculator 6: Project Estimate Calculator', () => {
 
 describe('Shared Capabilities: Price Scenario Comparison', () => {
   it('verifies standard shared settings schema and defaults', () => {
-    expect(DEFAULT_SHARED_SETTINGS.version).toBe(1);
+    expect(DEFAULT_SHARED_SETTINGS.version).toBe(2);
     expect(DEFAULT_SHARED_SETTINGS.defaultLaborRate).toBe(65);
     expect(DEFAULT_SHARED_SETTINGS.defaultBurdenPercent).toBe(22);
     expect(DEFAULT_SHARED_SETTINGS.defaultOverheadPercent).toBe(15);
     expect(DEFAULT_SHARED_SETTINGS.defaultTargetMarginPercent).toBe(25);
+    expect(DEFAULT_SHARED_SETTINGS.defaultVehicleCostPerMile).toBe(0.7);
+    expect(DEFAULT_SHARED_SETTINGS.defaultMaterialMarkupPercent).toBe(25);
   });
 
   it('generates three independent scenarios with valid mathematical results', () => {

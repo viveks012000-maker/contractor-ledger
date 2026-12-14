@@ -15,8 +15,11 @@ export function roundCurrency(value: number): number {
 export function roundPrecision(value: number, decimals: number = 2): number {
   if (!Number.isFinite(value)) return 0;
   const factor = Math.pow(10, decimals);
-  const rounded = Math.round((value + Number.EPSILON) * factor) / factor;
-  return Number.isFinite(rounded) ? rounded : 0;
+  const sign = value < 0 ? -1 : 1;
+  const scaled = Math.abs(value) * factor;
+  // Nudge only within IEEE-754 representation tolerance so exact half-way decimals round consistently
+  const rounded = Math.round(scaled + 1e-10) / factor;
+  return Number.isFinite(rounded) ? sign * rounded : 0;
 }
 
 export function safeDivide(numerator: number, denominator: number, fallback: number = 0): number {

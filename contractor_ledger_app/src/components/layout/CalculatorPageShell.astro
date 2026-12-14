@@ -1,0 +1,182 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { AdSlot } from '../ui/AdSlot';
+import { CALCULATOR_CATEGORIES, getCalculatorById } from '../../lib/calculators';
+
+interface RelatedLink {
+  href: string;
+  title: string;
+  description: string;
+}
+
+interface Props {
+  calculatorId: string;
+  title: string;
+  description: string;
+  h1: string;
+  lead: string;
+  instructions: string;
+  formulaHeading: string;
+  formulaIntro: string;
+  formulas: Array<{ text: string; highlight?: boolean }>;
+  formulaNote: string;
+  exampleHeading?: string;
+  exampleIntro: string;
+  exampleInputs: string[];
+  exampleOutputs: Array<{ text: string; tone?: 'normal' | 'copper' | 'profit' }>;
+  exampleDisclaimer: string;
+  limitations: string[];
+  sources?: Array<{ label: string; detail: string }>;
+  related: RelatedLink[];
+}
+
+const {
+  calculatorId,
+  title,
+  description,
+  h1,
+  lead,
+  instructions,
+  formulaHeading,
+  formulaIntro,
+  formulas,
+  formulaNote,
+  exampleHeading = 'Worked Example (Illustrative)',
+  exampleIntro,
+  exampleInputs,
+  exampleOutputs,
+  exampleDisclaimer,
+  limitations,
+  sources = [],
+  related,
+} = Astro.props;
+
+const meta = getCalculatorById(calculatorId);
+if (!meta) {
+  throw new Error(`Unknown calculatorId passed to CalculatorPageShell: ${calculatorId}`);
+}
+const category = CALCULATOR_CATEGORIES.find(c => c.id === meta.categoryId);
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath={meta.href}
+  breadcrumbLabel={meta.breadcrumbLabel}
+>
+  <div class="max-w-container mx-auto px-4 sm:px-6 py-10 lg:py-14 space-y-10">
+    <!-- Breadcrumbs -->
+    <nav class="flex flex-wrap items-center gap-2 text-xs text-text-muted" aria-label="Breadcrumbs">
+      <a href="/" class="hover:text-text-primary transition-colors">Home</a>
+      <span aria-hidden="true">/</span>
+      <a href={`/#cat-${meta.categoryId}`} class="hover:text-text-primary transition-colors">
+        {category ? category.shortTitle : 'Calculators'}
+      </a>
+      <span aria-hidden="true">/</span>
+      <span class="text-text-primary font-semibold" aria-current="page">{meta.breadcrumbLabel}</span>
+    </nav>
+
+    <!-- Page Heading -->
+    <div class="max-w-3xl space-y-2">
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-text-primary tracking-tight font-headline">
+        {h1}
+      </h1>
+      <p class="text-base text-text-secondary leading-relaxed">
+        {lead}
+      </p>
+      <p class="text-sm font-medium text-text-secondary">
+        {instructions}
+      </p>
+    </div>
+
+    <!-- Interactive Calculator Slot -->
+    <slot />
+
+    <!-- AdSense Non-Intrusive Slot -->
+    <AdSlot slotId={`${meta.id}-bottom-banner`} />
+
+    <!-- Technical Guide & Worked Example -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 pt-6 border-t border-border-default">
+      <!-- Left: Formulas and Definitions -->
+      <section class="bg-surface rounded-xl border border-border-default p-6 shadow-subtle space-y-4">
+        <h2 class="text-lg font-bold font-headline text-text-primary">
+          {formulaHeading}
+        </h2>
+        <div class="space-y-3 text-xs text-text-secondary leading-relaxed">
+          <p>{formulaIntro}</p>
+          <div class="p-3 rounded bg-canvas border border-border-default font-mono text-xs text-text-primary space-y-1 overflow-x-auto">
+            {formulas.map(line => (
+              <div class={line.highlight ? 'font-bold text-brand-copper' : ''}>{line.text}</div>
+            ))}
+          </div>
+          <p>{formulaNote}</p>
+        </div>
+      </section>
+
+      <!-- Right: Worked Example & Verification -->
+      <section class="bg-surface rounded-xl border border-border-default p-6 shadow-subtle space-y-4">
+        <h2 class="text-lg font-bold font-headline text-text-primary">
+          {exampleHeading}
+        </h2>
+        <div class="space-y-3 text-xs text-text-secondary leading-relaxed">
+          <p>{exampleIntro}</p>
+          <ul class="list-disc list-inside space-y-1 text-text-primary font-medium">
+            {exampleInputs.map(item => <li>{item}</li>)}
+          </ul>
+          <div class="p-3 rounded bg-brand-copper-light/50 border border-brand-copper-border text-xs space-y-1">
+            <div class="font-semibold text-text-primary">Calculated Outputs:</div>
+            {exampleOutputs.map(out => (
+              <div
+                class={
+                  out.tone === 'copper'
+                    ? 'font-bold text-brand-copper'
+                    : out.tone === 'profit'
+                      ? 'font-semibold text-profit-positive'
+                      : ''
+                }
+              >
+                {out.text}
+              </div>
+            ))}
+          </div>
+          <p class="text-xs text-text-secondary leading-relaxed">{exampleDisclaimer}</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- Limitations & Authoritative Sources -->
+    <section class="bg-surface rounded-xl border border-border-default p-6 shadow-subtle space-y-4">
+      <h2 class="text-base font-bold font-headline text-text-primary">
+        Scope Limitations &amp; Verification Notes
+      </h2>
+      <ul class="list-disc list-inside space-y-1.5 text-xs text-text-secondary leading-relaxed">
+        {limitations.map(lim => <li>{lim}</li>)}
+      </ul>
+      {sources.length > 0 && (
+        <div class="pt-3 border-t border-border-default space-y-1.5">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-text-primary">Reference Standards &amp; Authorities</h3>
+          <ul class="space-y-1 text-xs text-text-secondary">
+            {sources.map(src => (
+              <li><strong class="text-text-primary">{src.label}:</strong> {src.detail}</li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </section>
+
+    <!-- Related Calculators Directory -->
+    <section class="pt-8 border-t border-border-default">
+      <h2 class="text-sm font-bold uppercase tracking-wider text-text-primary font-headline mb-4">
+        Related Contractor &amp; Estimating Tools
+      </h2>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        {related.map(link => (
+          <a href={link.href} class="p-4 rounded-lg bg-surface border border-border-default hover:border-brand-copper transition-colors block">
+            <h3 class="text-sm font-bold text-text-primary mb-1">{link.title}</h3>
+            <p class="text-xs text-text-secondary">{link.description}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

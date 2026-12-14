@@ -224,3 +224,36 @@
 .profit-breakdown-track {
   background-color: var(--color-profit-breakdown-track);
 }
+
+@media print {
+  header,
+  footer,
+  .no-print,
+  nav[aria-label="Breadcrumbs"] {
+    display: none !important;
+  }
+
+  body {
+    background-color: #ffffff !important;
+    color: #17252D !important;
+  }
+
+  .calculator-workspace {
+    box-shadow: none !important;
+    border-color: #D9DFDC !important;
+  }
+
+  .print-only-sheet {
+    display: block !important;
+  }
+
+  body[data-print-mode="customer"] .internal-cost-only,
+  body[data-print-mode="customer"] .calculator-workspace > .grid,
+  body[data-print-mode="customer"] .scenario-comparison-card {
+    display: none !important;
+  }
+}
+
+.print-only-sheet {
+  display: none;
+}
