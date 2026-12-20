@@ -5,13 +5,13 @@ import { NecEngineeringIsland } from '../../components/calculators/domains/NecEn
 
 <CalculatorPageShell
   calculatorId={"nema-plug-receptacle-matcher"}
-  title={"NEMA Plug, Receptacle & Twist-Lock Configuration Matcher Calculator | Contractor Ledger"}
-  description={"Identify common U.S. straight-blade, EV, RV, and generator twist-lock receptacles and copper sizes. Transparent formula, worked example, and instant top-of-card results."}
+  title={"NEMA Plug, Receptacle & Twist-Lock Matcher"}
+  description={"Match straight-blade and twist-lock NEMA configurations (5-15 through 14-50 & L-series) by voltage, phase, amps, and grounding pole count."}
   h1={"NEMA Plug, Receptacle & Twist-Lock Configuration Matcher Calculator"}
   lead={"Identify common U.S. straight-blade, EV, RV, and generator twist-lock receptacles and copper sizes."}
   instructions="Adjust your project inputs below. On mobile and tablet, live results stay right at the top for instant comparison."
   formulaHeading="Calculation Methodology & Formula"
-  formulaIntro="This tool runs transparent client-side math using the equation below without hiding unit conversions or margins."
+  formulaIntro={"Looking up standardized NEMA designations avoids dangerous voltage/amperage mismatches between welders, EVSE cords, server PDUs, and generator inlets."}
   formulas={[
     { text: "Lookup table mapping voltage, ampacity, poles/wires, and typical minimum copper wire gauge.", highlight: true },
   ]}
@@ -19,8 +19,10 @@ import { NecEngineeringIsland } from '../../components/calculators/domains/NecEn
   exampleIntro={"Illustrative NEMA Plug Matcher scenario using editable starter values:"}
   exampleInputs={["125/250V / 50A Range / EV / RV receptacle"]}
   exampleOutputs={[{"text":"NEMA 14-50 — 3-pole 4-wire, typical 6 AWG Cu","tone":"copper"}]}
-  exampleDisclaimer="Illustrative example only — replace starter numbers with your own quotes, datasheets, utility bills, or local code values."
-  limitations={["Preliminary planning and educational estimate only — not a stamped engineering design, permit approval, tax return, or code-compliance certificate.","Verify applicable local code editions, manufacturer datasheets, and site-specific conditions with a licensed professional before acting."]}
+  exampleDisclaimer={"Reference screening inputs only — confirm adopted NEC edition, terminal temperature ratings, and local amendments with your AHJ."}
+  howToSteps={["Select your conductor gauge, insulation rating, equipment HP/kVA, or circuit count inside NEMA Plug, Receptacle & Twist-Lock.","Read the computed compliance margin, ampacity, or protective-device range in the result card.","Have a licensed electrician or PE verify local code edition, terminations, and listing limits prior to energizing."]}
+  faqs={[{"q":"What does the “L” prefix mean in a NEMA L14-30 plug?","a":"“L” indicates a locking (twist-lock) connector that resists accidental unplugging on generators, transfer inlets, and commercial equipment."},{"q":"Can a NEMA 14-50 receptacle serve a 120V/240V RV or EVSE?","a":"Yes—a 4-wire NEMA 14-50 provides two hot legs (240V), neutral (120V), and equipment ground rated for up to 50A (40A continuous EV draw)."}]}
+  limitations={["Preliminary NEC table lookup and engineering screening tool; not a stamped PE study, arc-flash label, or permit-ready electrical plan.","Field conditions including continuous loads, parallel conductors, harmonic currents, and local utility rules can alter minimum conductor or OCPD sizes."]}
   sources={[{"label":"NFPA 70 (NEC) & NFPA 70E","detail":"Tables 314.16(B), 250.66, 250.122, 310.16, 310.15(B)(1)/(C)(1), 430.248/250, 450.3(B), 705.12, and 70E PPE categories."}]}
   related={[{"href":"/calculators/electrical-panel-load/","title":"Electrical Panel Load Check","description":"Preliminary NEC Article 220 dwelling service demand check."},{"href":"/calculators/ac-voltage-drop-nec/","title":"AC Voltage Drop (NEC)","description":"Size conductors for 1-phase or 3-phase voltage drop limits."},{"href":"/calculators/conduit-fill-raceway-sizing/","title":"Conduit Fill Sizing","description":"Check THHN/THWN-2 wire fill inside EMT and PVC Sch 40."}]}
 >

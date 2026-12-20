@@ -5,13 +5,13 @@ import { HvacEnvelopeIsland } from '../../components/calculators/domains/HvacEnv
 
 <CalculatorPageShell
   calculatorId={"radiant-floor-heating-cost"}
-  title={"Radiant Floor Heating (Hydronic PEX vs. Electric Mat) Loop & Cost Calculator | Contractor Ledger"}
-  description={"Estimate PEX tubing length, max 300-ft loops, electric mat kW, and operating cost comparison. Transparent formula, worked example, and instant top-of-card results."}
+  title={"Radiant Floor Heating: PEX vs. Electric Mat Cost"}
+  description={"Compare hydronic PEX loop spacing, total tubing length, electric mat wattage, and seasonal operating costs side by side."}
   h1={"Radiant Floor Heating (Hydronic PEX vs. Electric Mat) Loop & Cost Calculator"}
   lead={"Estimate PEX tubing length, max 300-ft loops, electric mat kW, and operating cost comparison."}
   instructions="Adjust your project inputs below. On mobile and tablet, live results stay right at the top for instant comparison."
   formulaHeading="Calculation Methodology & Formula"
-  formulaIntro="This tool runs transparent client-side math using the equation below without hiding unit conversions or margins."
+  formulaIntro={"Separating heated area, W/sq ft output, and energy source efficiency compares upfront tubing/mat coverage directly against ongoing gas, heat pump, or electric bills."}
   formulas={[
     { text: "PEX LF = ceil(Area × LF/sq ft × 1.10 waste); Loops = ceil(PEX LF ÷ 300)", highlight: true },
   ]}
@@ -19,8 +19,10 @@ import { HvacEnvelopeIsland } from '../../components/calculators/domains/HvacEnv
   exampleIntro={"Illustrative Radiant Floor Heating scenario using editable starter values:"}
   exampleInputs={["600 sq ft @ 9\" O.C., 12 W/sq ft electric","6 hrs/day × 150 days, $0.16/kWh vs $1.50/therm"]}
   exampleOutputs={[{"text":"PEX = 878 LF (3 loops)","tone":"normal"},{"text":"Electric $1,036.80/yr vs Hydronic $220.11/yr","tone":"copper"}]}
-  exampleDisclaimer="Illustrative example only — replace starter numbers with your own quotes, datasheets, utility bills, or local code values."
-  limitations={["Results reflect only the assumptions and unit prices entered; local utility rates, market pricing, and material waste vary by region.","Starter values are illustrative examples only and do not represent universal U.S. prices or guaranteed financial returns."]}
+  exampleDisclaimer={"Example climate and home specs only — substitute your Manual J load report, fuel bills, equipment AHRI ratings, and blower-door data."}
+  howToSteps={["Provide your home area, utility prices, equipment ratings (SEER2/HSPF2/COP), or envelope R-values in Radiant Floor Heating: PEX vs. Electric Mat Cost.","Review the calculated load, balance point, or annual operating cost delta at the top of the card.","Validate sizing and refrigerant charge requirements against OEM submittals before installation."]}
+  faqs={[{"q":"When does electric radiant mat heat beat hydronic PEX?","a":"In small bathrooms, kitchens, or single-room remodels where running a boiler or manifold costs far more upfront than a plug-and-play thermostat mat."},{"q":"What PEX loop length should you stay under?","a":"Common 1/2\" oxygen-barrier PEX designs often cap individual loop runs around 250–300 ft to keep pump head loss balanced across zones."}]}
+  limitations={["Preliminary HVAC and building-envelope estimate; equipment tonnage, duct static pressure, and refrigerant charge must follow ACCA Manual J/D/S and OEM instructions.","Energy savings fluctuate with local heating/cooling degree days, thermostat schedules, utility rate escalations, and air infiltration."]}
   sources={[{"label":"ACCA, ASHRAE & DOE","detail":"ACCA Manual J/D concepts, ASHRAE 62.2 ventilation rate, and DOE/EIA thermal conversions (1 therm = 100,000 BTU)."}]}
   related={[{"href":"/calculators/heat-pump-induction-payback/","title":"Heat Pump Payback","description":"Compare gas vs. heat pump & induction annual energy costs."},{"href":"/calculators/hvac-manual-j-block-load/","title":"Manual J Block Load","description":"Run a preliminary tonnage check before full Manual J."},{"href":"/calculators/hvac-flat-rate-pricing/","title":"HVAC Flat Rate Pricing","description":"Price HVAC repairs and service quotes with target margin."}]}
 >

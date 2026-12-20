@@ -5,13 +5,13 @@ import { NecEngineeringIsland } from '../../components/calculators/domains/NecEn
 
 <CalculatorPageShell
   calculatorId={"nec-box-fill-calculator"}
-  title={"NEC 314.16 Box Fill Volume & Gang-Box Sizing Calculator | Contractor Ledger"}
-  description={"Verify junction and device box cubic inches per NEC Table 314.16(B) allowances. Transparent formula, worked example, and instant top-of-card results."}
+  title={"NEC 314.16 Box Fill Volume & Gang-Box Calculator"}
+  description={"Calculate required cubic inches under NEC Table 314.16(B) for conductors, device yokes (2×), clamps, and grounds vs. listed box volume."}
   h1={"NEC 314.16 Box Fill Volume & Gang-Box Sizing Calculator"}
   lead={"Verify junction and device box cubic inches per NEC Table 314.16(B) allowances."}
   instructions="Adjust your project inputs below. On mobile and tablet, live results stay right at the top for instant comparison."
   formulaHeading="Calculation Methodology & Formula"
-  formulaIntro="This tool runs transparent client-side math using the equation below without hiding unit conversions or margins."
+  formulaIntro={"Summing each conductor allowance by wire gauge prevents cramped terminations, heat buildup, and cracked insulation inside switches and junction boxes."}
   formulas={[
     { text: "Required cu in = (CCCs + 2 × Yokes + Clamps + EGC + Stud) × Volume per AWG", highlight: true },
   ]}
@@ -19,8 +19,11 @@ import { NecEngineeringIsland } from '../../components/calculators/domains/NecEn
   exampleIntro={"Illustrative NEC Box Fill (314.16) scenario using editable starter values:"}
   exampleInputs={["12 AWG (2.25 cu in), 4 CCCs, 1 yoke, clamps, EGC","21 cu in listed 4\" square box"]}
   exampleOutputs={[{"text":"Required = 18.00 cu in (PASS, +3.00 cu in spare)","tone":"copper"}]}
-  exampleDisclaimer="Illustrative example only — replace starter numbers with your own quotes, datasheets, utility bills, or local code values."
-  limitations={["Preliminary planning and educational estimate only — not a stamped engineering design, permit approval, tax return, or code-compliance certificate.","Verify applicable local code editions, manufacturer datasheets, and site-specific conditions with a licensed professional before acting."]}
+  exampleDisclaimer={"Reference screening inputs only — confirm adopted NEC edition, terminal temperature ratings, and local amendments with your AHJ."}
+  howToSteps={["Select your conductor gauge, insulation rating, equipment HP/kVA, or circuit count inside NEC 314.16 Box Fill Volume & Gang-Box.","Read the computed compliance margin, ampacity, or protective-device range in the result card.","Have a licensed electrician or PE verify local code edition, terminations, and listing limits prior to energizing."]}
+  referenceTable={{"heading":"NEC Table 314.16(B) Volume Allowance per Conductor","caption":"Standard cubic-inch volume required for each conductor, clamp, yoke (2×), or grounding allowance inside outlet and junction boxes.","columns":["Conductor Size","Free Space (cu in)"],"rows":[["18 AWG","1.50 cu in"],["16 AWG","1.75 cu in"],["14 AWG","2.00 cu in"],["12 AWG","2.25 cu in"],["10 AWG","2.50 cu in"],["8 AWG","3.00 cu in"],["6 AWG","5.00 cu in"]]}}
+  faqs={[{"q":"How many conductor allowances does a duplex outlet take?","a":"Under NEC 314.16(B)(4), each switch or receptacle yoke counts as 2 allowances sized to the largest conductor connected to that device."},{"q":"Do pigtails that stay completely inside the box count?","a":"No—conductors originating and terminating inside the same box without leaving it are excluded from box fill volume counts."}]}
+  limitations={["Preliminary NEC table lookup and engineering screening tool; not a stamped PE study, arc-flash label, or permit-ready electrical plan.","Field conditions including continuous loads, parallel conductors, harmonic currents, and local utility rules can alter minimum conductor or OCPD sizes."]}
   sources={[{"label":"NFPA 70 (NEC) & NFPA 70E","detail":"Tables 314.16(B), 250.66, 250.122, 310.16, 310.15(B)(1)/(C)(1), 430.248/250, 450.3(B), 705.12, and 70E PPE categories."}]}
   related={[{"href":"/calculators/electrical-panel-load/","title":"Electrical Panel Load Check","description":"Preliminary NEC Article 220 dwelling service demand check."},{"href":"/calculators/ac-voltage-drop-nec/","title":"AC Voltage Drop (NEC)","description":"Size conductors for 1-phase or 3-phase voltage drop limits."},{"href":"/calculators/conduit-fill-raceway-sizing/","title":"Conduit Fill Sizing","description":"Check THHN/THWN-2 wire fill inside EMT and PVC Sch 40."}]}
 >

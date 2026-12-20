@@ -5,13 +5,13 @@ import { EvChargingIsland } from '../../components/calculators/domains/EvChargin
 
 <CalculatorPageShell
   calculatorId={"ev-continuous-load-breaker-wire"}
-  title={"EV Continuous Load (80% Rule) Breaker & Wire Derating Calculator | Contractor Ledger"}
-  description={"Apply NEC 625.41 125% continuous sizing plus ambient and conduit bundle derating to EVSE circuits. Transparent formula, worked example, and instant top-of-card results."}
+  title={"EV Breaker & Wire Derating Calculator (NEC 625.41)"}
+  description={"Calculate minimum EVSE breaker size under the NEC 125% continuous load rule plus ambient temperature and conduit bundle ampacity derating."}
   h1={"EV Continuous Load (80% Rule) Breaker & Wire Derating Calculator"}
   lead={"Apply NEC 625.41 125% continuous sizing plus ambient and conduit bundle derating to EVSE circuits."}
   instructions="Adjust your project inputs below. On mobile and tablet, live results stay right at the top for instant comparison."
   formulaHeading="Calculation Methodology & Formula"
-  formulaIntro="This tool runs transparent client-side math using the equation below without hiding unit conversions or margins."
+  formulaIntro={"NEC 625.41 requires multiplying EVSE rated amps by 1.25 for continuous sizing, and then dividing by temperature and bundling correction factors to check base wire tables."}
   formulas={[
     { text: "Required Amps = EVSE Continuous Amps × 1.25; Base Table Amps = Required ÷ (Temp × Bundle)", highlight: true },
   ]}
@@ -19,8 +19,10 @@ import { EvChargingIsland } from '../../components/calculators/domains/EvChargin
   exampleIntro={"Illustrative EV Breaker & Wire Derating scenario using editable starter values:"}
   exampleInputs={["48A continuous EVSE @ 240V","THHN 75°C copper, 1.00 temp & bundle factors"]}
   exampleOutputs={[{"text":"125% min = 60 A breaker","tone":"normal"},{"text":"Preliminary copper size: 6 AWG Cu","tone":"copper"}]}
-  exampleDisclaimer="Illustrative example only — replace starter numbers with your own quotes, datasheets, utility bills, or local code values."
-  limitations={["Preliminary planning and educational estimate only — not a stamped engineering design, permit approval, tax return, or code-compliance certificate.","Verify applicable local code editions, manufacturer datasheets, and site-specific conditions with a licensed professional before acting."]}
+  exampleDisclaimer={"Values shown are starter EV assumptions — substitute your utility tariff, vehicle EPA/winter efficiency, and electrician quote."}
+  howToSteps={["Enter your actual vehicle battery capacity, daily energy or mileage target, and local utility rate into EV Breaker & Wire Derating Calculator (NEC 625.41).","Review the top-of-card summary metrics for charging feasibility, energy draw, or lifecycle savings.","Compare scenarios by adjusting efficiency, breaker rating, or TOU window assumptions before scheduling installation."]}
+  faqs={[{"q":"What breaker size does a 48A hardwired EV charger need?","a":"48A × 1.25 = 60A minimum breaker and conductor rating under NEC 625.41, assuming 75°C terminations and no ambient or bundle derating."},{"q":"Why can conduit bundling force a larger copper gauge?","a":"More than three current-carrying conductors in one raceway require NEC 310.15(C)(1) derating, lowering each conductor’s allowable ampacity."}]}
+  limitations={["Preliminary EV planning estimate only; final circuit protection, load-management listing, and permit drawings require a licensed electrician.","Cold-weather efficiency, charging curves, and EMS compatibility vary by vehicle make, charger firmware, and ambient conditions."]}
   sources={[{"label":"NFPA 70 (NEC)","detail":"Article 625 (EVSE continuous loads & EMS 625.42), Table 310.16, and Article 220."}]}
   related={[{"href":"/calculators/electrical-panel-load/","title":"Electrical Panel Load Check","description":"Check dwelling 240V service capacity under NEC 220.82/220.83."},{"href":"/calculators/tou-ev-charging-window/","title":"TOU EV Charging Window","description":"See if EV charging fits inside off-peak utility rates."},{"href":"/calculators/job-pricing/","title":"Job Pricing Calculator","description":"Price contractor bids using cost-divided gross margin math."}]}
 >

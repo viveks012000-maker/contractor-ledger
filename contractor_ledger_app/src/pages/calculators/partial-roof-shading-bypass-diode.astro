@@ -5,13 +5,13 @@ import { SolarBatteryIsland } from '../../components/calculators/domains/SolarBa
 
 <CalculatorPageShell
   calculatorId={"partial-roof-shading-bypass-diode"}
-  title={"Partial Roof Shading & Bypass-Diode Loss Calculator | Contractor Ledger"}
-  description={"Compare estimated shading loss on string inverters vs. microinverters/optimizers. Transparent formula, worked example, and instant top-of-card results."}
+  title={"Solar Roof Shading & Bypass-Diode Loss Calculator"}
+  description={"Estimate string and panel output drops when chimneys, vents, or trees shade module cell substrings compared with MLPE microinverter setups."}
   h1={"Partial Roof Shading & Bypass-Diode Loss Calculator"}
   lead={"Compare estimated shading loss on string inverters vs. microinverters/optimizers."}
   instructions="Adjust your project inputs below. On mobile and tablet, live results stay right at the top for instant comparison."
   formulaHeading="Calculation Methodology & Formula"
-  formulaIntro="This tool runs transparent client-side math using the equation below without hiding unit conversions or margins."
+  formulaIntro={"Standard modules divide cells into three bypassed substrings; shading even one cell trips that diode and drops roughly one-third of panel output unless mitigated."}
   formulas={[
     { text: "Estimated Loss % = Panel Fraction × Shaded Substring Fraction × Shaded Hours × Topology Factor", highlight: true },
   ]}
@@ -19,8 +19,10 @@ import { SolarBatteryIsland } from '../../components/calculators/domains/SolarBa
   exampleIntro={"Illustrative Shading & Bypass Diode scenario using editable starter values:"}
   exampleInputs={["8 kW system, 20 panels, 4 panels shaded 25% of sun day","1 of 3 bypass-diode substrings shaded"]}
   exampleOutputs={[{"text":"String inverter loss ≈ 2.8% (~308 kWh/yr)","tone":"normal"},{"text":"Microinverter/optimizer isolates unshaded panels","tone":"copper"}]}
-  exampleDisclaimer="Illustrative example only — replace starter numbers with your own quotes, datasheets, utility bills, or local code values."
-  limitations={["Results reflect only the assumptions and unit prices entered; local utility rates, market pricing, and material waste vary by region.","Starter values are illustrative examples only and do not represent universal U.S. prices or guaranteed financial returns."]}
+  exampleDisclaimer={"Starter array and tariff inputs are illustrative — replace them with your module datasheet, utility export rate, and local ASHRAE design temperature."}
+  howToSteps={["Input panel specs, battery usable capacity, inverter limits, or utility rates into Solar Roof Shading & Bypass-Diode Loss.","Inspect the primary output card for voltage margins, annual yield impact, or net payback.","Cross-check against manufacturer datasheets and your utility interconnection tariff before buying hardware."]}
+  faqs={[{"q":"How much output does shading one corner of a solar panel lose?","a":"Depending on diode orientation, shading even a single cell can bypass an entire third of the module—or pull down a whole unoptimized series string."},{"q":"Do microinverters or optimizers eliminate shade loss?","a":"They limit shade impact to the affected module so unshaded panels keep producing normally, though the shaded panel itself still loses direct sun energy."}]}
+  limitations={["Preliminary solar and storage model; site shade analysis, utility interconnection rules, and NEC 690/705/706 compliance require qualified design review.","Actual annual output and battery cycle life depend on inverter clipping, ambient temperature, depth-of-discharge policy, and utility rate changes."]}
   sources={[{"label":"NFPA 70 (NEC) & DOE/NREL","detail":"NEC 690.7 cold-weather Voc limits, Chapter 9 Tables 8/9, and utility tariff structures."}]}
   related={[{"href":"/calculators/nem-3-solar-battery-payback/","title":"NEM 3.0 Solar + Battery","description":"Compare solar-only vs. battery self-consumption payback."},{"href":"/calculators/solar-string-voc-sizing/","title":"Cold-Weather String Voc","description":"Check maximum series modules against inverter DC limits."},{"href":"/calculators/off-grid-wire-battery/","title":"Off-Grid Wire & Battery","description":"Plan DC battery capacity and NEC Table 8 voltage drop."}]}
 >

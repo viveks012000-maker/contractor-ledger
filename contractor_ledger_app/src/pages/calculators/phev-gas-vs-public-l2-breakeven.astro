@@ -5,13 +5,13 @@ import { EvChargingIsland } from '../../components/calculators/domains/EvChargin
 
 <CalculatorPageShell
   calculatorId={"phev-gas-vs-public-l2-breakeven"}
-  title={"PHEV Gas vs. Public Level 2 Charging Breakeven Calculator | Contractor Ledger"}
-  description={"Find the exact $/kWh and $/hr breakeven rate where public Level 2 charging beats gasoline for a PHEV. Transparent formula, worked example, and instant top-of-card results."}
+  title={"PHEV Gas vs. Public Level 2 Charging Breakeven Calc"}
+  description={"Compare cost per mile on gasoline vs. paid public Level 2 EV charging to find the exact $/kWh breakeven price for any plug-in hybrid."}
   h1={"PHEV Gas vs. Public Level 2 Charging Breakeven Calculator"}
   lead={"Find the exact $/kWh and $/hr breakeven rate where public Level 2 charging beats gasoline for a PHEV."}
   instructions="Adjust your project inputs below. On mobile and tablet, live results stay right at the top for instant comparison."
   formulaHeading="Calculation Methodology & Formula"
-  formulaIntro="This tool runs transparent client-side math using the equation below without hiding unit conversions or margins."
+  formulaIntro={"Equating electric cost per mile ($/kWh ÷ [mi/kWh × efficiency]) with gas cost per mile ($/gal ÷ MPG) solves directly for the maximum profitable charging rate."}
   formulas={[
     { text: "Breakeven $/kWh = (Gas $/gal ÷ MPG) × EV mi/kWh × Charge Efficiency", highlight: true },
   ]}
@@ -19,8 +19,10 @@ import { EvChargingIsland } from '../../components/calculators/domains/EvChargin
   exampleIntro={"Illustrative PHEV Gas vs Public L2 scenario using editable starter values:"}
   exampleInputs={["$3.60/gal gas, 42 MPG hybrid, 3.3 mi/kWh EV","Public L2 @ $0.35/kWh, 88% charge eff."]}
   exampleOutputs={[{"text":"Gas = $0.086/mi vs Public L2 = $0.120/mi","tone":"normal"},{"text":"Breakeven rate = $0.25/kWh ($0.92/hr @ 3.7 kW)","tone":"copper"}]}
-  exampleDisclaimer="Illustrative example only — replace starter numbers with your own quotes, datasheets, utility bills, or local code values."
-  limitations={["Results reflect only the assumptions and unit prices entered; local utility rates, market pricing, and material waste vary by region.","Starter values are illustrative examples only and do not represent universal U.S. prices or guaranteed financial returns."]}
+  exampleDisclaimer={"Values shown are starter EV assumptions — substitute your utility tariff, vehicle EPA/winter efficiency, and electrician quote."}
+  howToSteps={["Enter your actual vehicle battery capacity, daily energy or mileage target, and local utility rate into PHEV Gas vs. Public Level 2 Charging Breakeven.","Review the top-of-card summary metrics for charging feasibility, energy draw, or lifecycle savings.","Compare scenarios by adjusting efficiency, breaker rating, or TOU window assumptions before scheduling installation."]}
+  faqs={[{"q":"Can public Level 2 charging cost more than gas for a PHEV?","a":"Yes—at $0.45–$0.60/kWh plus session fees, an efficient 40+ MPG hybrid can cost less per mile running on gasoline than charging at a pricey commercial station."},{"q":"Should idle fees be factored into public charging costs?","a":"Always include parking or idle fees when comparing $/kWh rates because a small PHEV battery hits full charge quickly."}]}
+  limitations={["Preliminary EV planning estimate only; final circuit protection, load-management listing, and permit drawings require a licensed electrician.","Cold-weather efficiency, charging curves, and EMS compatibility vary by vehicle make, charger firmware, and ambient conditions."]}
   sources={[{"label":"NFPA 70 (NEC)","detail":"Article 625 (EVSE continuous loads & EMS 625.42), Table 310.16, and Article 220."}]}
   related={[{"href":"/calculators/electrical-panel-load/","title":"Electrical Panel Load Check","description":"Check dwelling 240V service capacity under NEC 220.82/220.83."},{"href":"/calculators/ev-continuous-load-breaker-wire/","title":"EV Breaker & Wire Derating","description":"Verify 125% continuous load breaker and wire sizing."},{"href":"/calculators/tou-ev-charging-window/","title":"TOU EV Charging Window","description":"See if EV charging fits inside off-peak utility rates."}]}
 >

@@ -5,13 +5,13 @@ import { RealEstateIncentivesIsland } from '../../components/calculators/domains
 
 <CalculatorPageShell
   calculatorId={"commercial-cre-dscr-debt-yield"}
-  title={"Commercial Real Estate DSCR & Debt Yield Calculator | Contractor Ledger"}
-  description={"Evaluate commercial loan coverage (1.25× lender benchmark) and NOI debt yield percentage. Transparent formula, worked example, and instant top-of-card results."}
+  title={"Commercial Real Estate DSCR & Debt Yield Calc"}
+  description={"Calculate Net Operating Income (NOI), annual debt service, DSCR, debt yield, cap rate, and maximum loan proceeds for commercial properties."}
   h1={"Commercial Real Estate DSCR & Debt Yield Calculator"}
   lead={"Evaluate commercial loan coverage (1.25× lender benchmark) and NOI debt yield percentage."}
   instructions="Adjust your project inputs below. On mobile and tablet, live results stay right at the top for instant comparison."
   formulaHeading="Calculation Methodology & Formula"
-  formulaIntro="This tool runs transparent client-side math using the equation below without hiding unit conversions or margins."
+  formulaIntro={"Lenders test both cash-flow coverage (NOI ÷ debt service) and unlevered downside cushion (NOI ÷ loan amount) to cap maximum proceeds independently."}
   formulas={[
     { text: "DSCR = NOI ÷ Annual Debt Service; Debt Yield = (NOI ÷ Loan Amount) × 100", highlight: true },
   ]}
@@ -19,8 +19,10 @@ import { RealEstateIncentivesIsland } from '../../components/calculators/domains
   exampleIntro={"Illustrative CRE DSCR & Debt Yield scenario using editable starter values:"}
   exampleInputs={["$260k GPI, 7% vac., $82k OpEx, $1.4M loan @ 6.85% / 25 yr"]}
   exampleOutputs={[{"text":"NOI = $159,800 → DSCR = 1.36× (Debt Yield 11.41%)","tone":"copper"}]}
-  exampleDisclaimer="Illustrative example only — replace starter numbers with your own quotes, datasheets, utility bills, or local code values."
-  limitations={["Results reflect only the assumptions and unit prices entered; local utility rates, market pricing, and material waste vary by region.","Starter values are illustrative examples only and do not represent universal U.S. prices or guaranteed financial returns."]}
+  exampleDisclaimer={"Illustrative underwriting inputs — replace with actual lender quotes, tax bracket, CPA schedules, and active state rebate portal caps."}
+  howToSteps={["Plug in your deal purchase price, financing terms, utility spend, or subcontractor bids inside Commercial Real Estate DSCR & Debt Yield.","Compare net cash flow, DSCR, tax shield, or stacked rebate totals right in the summary card.","Verify lender covenants, tax filings, and state rebate reservations before closing or purchasing equipment."]}
+  faqs={[{"q":"What minimum DSCR do commercial lenders commonly require?","a":"Many conventional and agency multifamily loans target 1.20× to 1.35× DSCR, though actual thresholds vary by asset class, LTV, and rate environment."},{"q":"Why do lenders track debt yield alongside DSCR?","a":"Debt yield ignores interest rate and amortization, giving lenders a clean rate-independent measure of property income relative to loan risk."}]}
+  limitations={["Financial screening estimate only; not tax, legal, appraisal, or investment advice.","Tax rules (including IRC § 168(k) bonus depreciation) and state-administered HOMES/HEAR incentives depend on acquisition dates, income tiers, and active program funding."]}
   sources={[{"label":"IRS OBBBA / DOE (2026)","detail":"IRC § 168(k) 100% bonus depreciation (post-Jan 19, 2025; Notice 2026-11) and DOE state-administered HOMES/HEAR caps."}]}
   related={[{"href":"/calculators/project-estimate/","title":"Project Estimate Ledger","description":"Build itemized rehab and contractor project bids."},{"href":"/calculators/construction-cash-flow/","title":"Construction Cash Flow","description":"Project inflows, draw delays, and working capital gaps."},{"href":"/calculators/profit-margin/","title":"Profit Margin Calculator","description":"Verify gross margin vs. markup on project pricing."}]}
 >

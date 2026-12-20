@@ -5,13 +5,13 @@ import { HvacEnvelopeIsland } from '../../components/calculators/domains/HvacEnv
 
 <CalculatorPageShell
   calculatorId={"erv-hrv-ventilation-cfm"}
-  title={"ERV / HRV Whole-Home Fresh Air CFM & Latent Moisture Load Calculator | Contractor Ledger"}
-  description={"Compute ASHRAE 62.2 total ventilation CFM plus sensible and latent heat recovery. Transparent formula, worked example, and instant top-of-card results."}
+  title={"ERV / HRV Whole-Home Fresh Air CFM Calculator"}
+  description={"Calculate ASHRAE 62.2 preliminary ventilation CFM targets plus sensible and latent moisture loads for balanced ERV or HRV systems."}
   h1={"ERV / HRV Whole-Home Fresh Air CFM & Latent Moisture Load Calculator"}
   lead={"Compute ASHRAE 62.2 total ventilation CFM plus sensible and latent heat recovery."}
   instructions="Adjust your project inputs below. On mobile and tablet, live results stay right at the top for instant comparison."
   formulaHeading="Calculation Methodology & Formula"
-  formulaIntro="This tool runs transparent client-side math using the equation below without hiding unit conversions or margins."
+  formulaIntro={"Combining floor-area base airflow with occupant count yields target CFM; comparing sensible vs. latent heat recovery helps match ERVs to humid climates."}
   formulas={[
     { text: "Q = 0.03 × SqFt + 7.5 × (Bedrooms + 1); Sensible = 1.08 × CFM × ΔT; Latent = 0.68 × CFM × Δgr", highlight: true },
   ]}
@@ -19,8 +19,10 @@ import { HvacEnvelopeIsland } from '../../components/calculators/domains/HvacEnv
   exampleIntro={"Illustrative ERV / HRV CFM Sizing scenario using editable starter values:"}
   exampleInputs={["2,200 sq ft, 3 bedrooms, 78% SRE / 55% LRE","25°F ΔT, 35 gr/lb humidity delta"]}
   exampleOutputs={[{"text":"ASHRAE 62.2 flow = 96 CFM","tone":"normal"},{"text":"Recovered ≈ 3,280 BTU/hr total","tone":"copper"}]}
-  exampleDisclaimer="Illustrative example only — replace starter numbers with your own quotes, datasheets, utility bills, or local code values."
-  limitations={["Results reflect only the assumptions and unit prices entered; local utility rates, market pricing, and material waste vary by region.","Starter values are illustrative examples only and do not represent universal U.S. prices or guaranteed financial returns."]}
+  exampleDisclaimer={"Example climate and home specs only — substitute your Manual J load report, fuel bills, equipment AHRI ratings, and blower-door data."}
+  howToSteps={["Provide your home area, utility prices, equipment ratings (SEER2/HSPF2/COP), or envelope R-values in ERV / HRV Whole-Home Fresh Air CFM.","Review the calculated load, balance point, or annual operating cost delta at the top of the card.","Validate sizing and refrigerant charge requirements against OEM submittals before installation."]}
+  faqs={[{"q":"Should I pick an ERV or an HRV for my climate?","a":"ERVs transfer both heat and moisture—often favored in humid or mixed climates—while HRVs transfer sensible heat only and excel in very cold dry homes."},{"q":"Is airtightness factored into ventilation sizing?","a":"Yes—leaky older homes experience more natural infiltration, while tight new builds rely heavily on dedicated mechanical ventilation for indoor air quality."}]}
+  limitations={["Preliminary HVAC and building-envelope estimate; equipment tonnage, duct static pressure, and refrigerant charge must follow ACCA Manual J/D/S and OEM instructions.","Energy savings fluctuate with local heating/cooling degree days, thermostat schedules, utility rate escalations, and air infiltration."]}
   sources={[{"label":"ACCA, ASHRAE & DOE","detail":"ACCA Manual J/D concepts, ASHRAE 62.2 ventilation rate, and DOE/EIA thermal conversions (1 therm = 100,000 BTU)."}]}
   related={[{"href":"/calculators/heat-pump-induction-payback/","title":"Heat Pump Payback","description":"Compare gas vs. heat pump & induction annual energy costs."},{"href":"/calculators/hvac-manual-j-block-load/","title":"Manual J Block Load","description":"Run a preliminary tonnage check before full Manual J."},{"href":"/calculators/hvac-flat-rate-pricing/","title":"HVAC Flat Rate Pricing","description":"Price HVAC repairs and service quotes with target margin."}]}
 >

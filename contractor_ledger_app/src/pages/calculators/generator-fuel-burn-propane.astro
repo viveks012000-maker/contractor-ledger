@@ -5,13 +5,13 @@ import { GeneratorsBackupIsland } from '../../components/calculators/domains/Gen
 
 <CalculatorPageShell
   calculatorId={"generator-fuel-burn-propane"}
-  title={"Generator Fuel Burn, Propane Runtime & Cold Vaporization Calculator | Contractor Ledger"}
-  description={"Estimate backup fuel runtime days and check cold-weather LP tank vaporization limits. Transparent formula, worked example, and instant top-of-card results."}
+  title={"Generator Fuel Burn & Propane Tank Runtime Calc"}
+  description={"Estimate gasoline or propane gallon consumption, runtime hours, and cold-weather LP vaporization capacity limits for standby generators."}
   h1={"Generator Fuel Burn, Propane Runtime & Cold Vaporization Calculator"}
   lead={"Estimate backup fuel runtime days and check cold-weather LP tank vaporization limits."}
   instructions="Adjust your project inputs below. On mobile and tablet, live results stay right at the top for instant comparison."
   formulaHeading="Calculation Methodology & Formula"
-  formulaIntro="This tool runs transparent client-side math using the equation below without hiding unit conversions or margins."
+  formulaIntro={"Propane vaporization rate falls steeply below freezing, so a tank with plenty of liquid gallons may still freeze off and starve a large generator during cold snaps."}
   formulas={[
     { text: "Runtime (hrs) = Usable Gallons ÷ Burn Rate (gal/hr); LP Heat ≈ 91,500 BTU/gal", highlight: true },
   ]}
@@ -19,8 +19,10 @@ import { GeneratorsBackupIsland } from '../../components/calculators/domains/Gen
   exampleIntro={"Illustrative Generator Fuel & Propane scenario using editable starter values:"}
   exampleInputs={["100 gal usable LP in 250-gal tank @ 25°F","1.6 gal/hr burn rate, $3.10/gal"]}
   exampleOutputs={[{"text":"Runtime = 62.5 hrs (2.6 days)","tone":"normal"},{"text":"Cold LP vaporization check: 171k vs 146k BTU/hr","tone":"copper"}]}
-  exampleDisclaimer="Illustrative example only — replace starter numbers with your own quotes, datasheets, utility bills, or local code values."
-  limitations={["Preliminary planning and educational estimate only — not a stamped engineering design, permit approval, tax return, or code-compliance certificate.","Verify applicable local code editions, manufacturer datasheets, and site-specific conditions with a licensed professional before acting."]}
+  exampleDisclaimer={"Illustrative equipment load inputs — confirm running watts, starting LRA, fuel supply pressure, and transfer-switch bonding from nameplates."}
+  howToSteps={["Enter nameplate electrical ratings, runtimes, pipe/conduit runs, or fuel reserves into Generator Fuel Burn & Propane Tank Runtime.","Check the highlighted pass/fail or sizing metric in the dark result panel.","Verify final transfer-switch configuration, grounding/neutral bond, and fuel clearance with a licensed pro."]}
+  faqs={[{"q":"Why does a propane generator stall when the tank is half full in winter?","a":"Liquid LP needs heat to boil into vapor; cold weather and low tank wetted surface area limit BTU/hr vaporization below engine demand."},{"q":"How usable is a 20 lb or 500 gal propane tank?","a":"Refill caps hold propane tanks to roughly 80% liquid fill for expansion safety, reducing effective runtime gallons vs. nominal water capacity."}]}
+  limitations={["Educational backup-power screening only; portable generators must run outdoors at least 20 ft from openings (CPSC CO guidance) and connect via listed transfer gear to prevent backfeeding.","Gas piping, raceway fill, and surge protection selections must be verified against adopted NFPA 54/70 codes and local inspector requirements."]}
   sources={[{"label":"CPSC, NFPA 54 & NEC","detail":"CPSC 20-ft CO clearance & anti-backfeed rules, NFPA 54 gas piping, Chapter 9 Tables 1/4/5, and UL 1449."}]}
   related={[{"href":"/calculators/generator-surge-sizing/","title":"Generator Surge Sizing","description":"Compare running watts, VA, and motor starting inrush."},{"href":"/calculators/backup-battery-runtime/","title":"Backup Battery Runtime","description":"Estimate battery runtime for outage essentials and medical loads."},{"href":"/calculators/bonded-vs-floating-neutral-matcher/","title":"Neutral Bond Matcher","description":"Match bonded vs. floating generator neutral to your switch."}]}
 >

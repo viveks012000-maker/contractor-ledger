@@ -5,13 +5,13 @@ import { GeneratorsBackupIsland } from '../../components/calculators/domains/Gen
 
 <CalculatorPageShell
   calculatorId={"generator-natural-gas-pipe-sizing"}
-  title={"Standby Generator Natural Gas Pipe Sizing & Pressure Drop Calculator | Contractor Ledger"}
-  description={"Screen Schedule 40 natural gas pipe diameter against 0.5 in. WC pressure drop across generator and home loads. Transparent formula, worked example, and instant top-of-card results."}
+  title={"Standby Generator Natural Gas Pipe Sizing Calc"}
+  description={"Screen Schedule 40 black iron gas pipe diameter against 0.5 in. WC pressure drop across standby generator and household appliance BTU loads."}
   h1={"Standby Generator Natural Gas Pipe Sizing & Pressure Drop Calculator"}
   lead={"Screen Schedule 40 natural gas pipe diameter against 0.5 in. WC pressure drop across generator and home loads."}
   instructions="Adjust your project inputs below. On mobile and tablet, live results stay right at the top for instant comparison."
   formulaHeading="Calculation Methodology & Formula"
-  formulaIntro="This tool runs transparent client-side math using the equation below without hiding unit conversions or margins."
+  formulaIntro={"Combined peak BTU/hr demand and longest equivalent pipe length (including elbows and tees) determine whether an existing meter line can supply full-load startup."}
   formulas={[
     { text: "CFH = Total BTU/hr ÷ 1,000; Spitzglass ΔP check against 0.5 in. WC limit", highlight: true },
   ]}
@@ -19,8 +19,10 @@ import { GeneratorsBackupIsland } from '../../components/calculators/domains/Gen
   exampleIntro={"Illustrative Gas Pipe Sizing scenario using editable starter values:"}
   exampleInputs={["250k BTU generator + 100k other appliances","60 ft equivalent length, 1-1/4\" Sch 40"]}
   exampleOutputs={[{"text":"Total = 350 CFH → ΔP check reported","tone":"normal"},{"text":"Minimum pipe meeting ≤0.5 in. WC displayed","tone":"copper"}]}
-  exampleDisclaimer="Illustrative example only — replace starter numbers with your own quotes, datasheets, utility bills, or local code values."
-  limitations={["Preliminary planning and educational estimate only — not a stamped engineering design, permit approval, tax return, or code-compliance certificate.","Verify applicable local code editions, manufacturer datasheets, and site-specific conditions with a licensed professional before acting."]}
+  exampleDisclaimer={"Illustrative equipment load inputs — confirm running watts, starting LRA, fuel supply pressure, and transfer-switch bonding from nameplates."}
+  howToSteps={["Enter nameplate electrical ratings, runtimes, pipe/conduit runs, or fuel reserves into Standby Generator Natural Gas Pipe Sizing.","Check the highlighted pass/fail or sizing metric in the dark result panel.","Verify final transfer-switch configuration, grounding/neutral bond, and fuel clearance with a licensed pro."]}
+  faqs={[{"q":"Why do standby generators fail under load on undersized gas lines?","a":"When a generator ramps up, excessive pressure drop starves the regulator, causing hunting, low frequency, or nuisance shutdown alarms."},{"q":"Should elbows and tees be added to pipe length?","a":"Yes—use NFPA 54 equivalent lengths for fittings and valves, because bends add friction loss comparable to extra straight feet of pipe."}]}
+  limitations={["Educational backup-power screening only; portable generators must run outdoors at least 20 ft from openings (CPSC CO guidance) and connect via listed transfer gear to prevent backfeeding.","Gas piping, raceway fill, and surge protection selections must be verified against adopted NFPA 54/70 codes and local inspector requirements."]}
   sources={[{"label":"CPSC, NFPA 54 & NEC","detail":"CPSC 20-ft CO clearance & anti-backfeed rules, NFPA 54 gas piping, Chapter 9 Tables 1/4/5, and UL 1449."}]}
   related={[{"href":"/calculators/generator-surge-sizing/","title":"Generator Surge Sizing","description":"Compare running watts, VA, and motor starting inrush."},{"href":"/calculators/backup-battery-runtime/","title":"Backup Battery Runtime","description":"Estimate battery runtime for outage essentials and medical loads."},{"href":"/calculators/bonded-vs-floating-neutral-matcher/","title":"Neutral Bond Matcher","description":"Match bonded vs. floating generator neutral to your switch."}]}
 >

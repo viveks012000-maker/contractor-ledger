@@ -5,13 +5,13 @@ import { SolarBatteryIsland } from '../../components/calculators/domains/SolarBa
 
 <CalculatorPageShell
   calculatorId={"battery-dod-cycle-cost-kwh"}
-  title={"Home Battery Depth-of-Discharge & Cycle-Life Cost-Per-kWh Calculator | Contractor Ledger"}
-  description={"Calculate true levelized storage cost per delivered kWh across DoD, cycle life, and round-trip loss. Transparent formula, worked example, and instant top-of-card results."}
+  title={"Battery DoD & Cycle-Life Cost-per-kWh Calculator"}
+  description={"Calculate true levelized storage cost per usable kWh throughput factoring battery price, round-trip efficiency, depth of discharge, and cycle life."}
   h1={"Home Battery Depth-of-Discharge & Cycle-Life Cost-Per-kWh Calculator"}
   lead={"Calculate true levelized storage cost per delivered kWh across DoD, cycle life, and round-trip loss."}
   instructions="Adjust your project inputs below. On mobile and tablet, live results stay right at the top for instant comparison."
   formulaHeading="Calculation Methodology & Formula"
-  formulaIntro="This tool runs transparent client-side math using the equation below without hiding unit conversions or margins."
+  formulaIntro={"Dividing installed battery cost by total lifetime kWh throughput (nameplate × DoD × cycles × efficiency) reveals whether arbitrage or TOU shifting actually pays off."}
   formulas={[
     { text: "Hardware $/kWh = Installed Cost ÷ (Nameplate kWh × DoD % × Cycles × Round-Trip Eff.)", highlight: true },
   ]}
@@ -19,8 +19,10 @@ import { SolarBatteryIsland } from '../../components/calculators/domains/SolarBa
   exampleIntro={"Illustrative Battery Cost per kWh scenario using editable starter values:"}
   exampleInputs={["$11,000 net cost, 13.5 kWh, 90% DoD","4,000 cycles, 90% efficiency, $0.08/kWh input"]}
   exampleOutputs={[{"text":"Lifetime delivered = 43,740 kWh","tone":"normal"},{"text":"Amortized hardware = $0.25/kWh (all-in $0.34/kWh)","tone":"copper"}]}
-  exampleDisclaimer="Illustrative example only — replace starter numbers with your own quotes, datasheets, utility bills, or local code values."
-  limitations={["Results reflect only the assumptions and unit prices entered; local utility rates, market pricing, and material waste vary by region.","Starter values are illustrative examples only and do not represent universal U.S. prices or guaranteed financial returns."]}
+  exampleDisclaimer={"Starter array and tariff inputs are illustrative — replace them with your module datasheet, utility export rate, and local ASHRAE design temperature."}
+  howToSteps={["Input panel specs, battery usable capacity, inverter limits, or utility rates into Battery DoD & Cycle-Life Cost-per-kWh.","Inspect the primary output card for voltage margins, annual yield impact, or net payback.","Cross-check against manufacturer datasheets and your utility interconnection tariff before buying hardware."]}
+  faqs={[{"q":"When does a home battery make sense purely for TOU arbitrage?","a":"Only when the spread between peak and off-peak electricity rates exceeds the battery’s true cost per kWh throughput plus conversion losses."},{"q":"Does shallow depth of discharge extend lithium battery life?","a":"Yes—cycling LFP or NMC packs over narrower SOC bands typically increases cycle count, though each cycle delivers fewer kWh."}]}
+  limitations={["Preliminary solar and storage model; site shade analysis, utility interconnection rules, and NEC 690/705/706 compliance require qualified design review.","Actual annual output and battery cycle life depend on inverter clipping, ambient temperature, depth-of-discharge policy, and utility rate changes."]}
   sources={[{"label":"NFPA 70 (NEC) & DOE/NREL","detail":"NEC 690.7 cold-weather Voc limits, Chapter 9 Tables 8/9, and utility tariff structures."}]}
   related={[{"href":"/calculators/nem-3-solar-battery-payback/","title":"NEM 3.0 Solar + Battery","description":"Compare solar-only vs. battery self-consumption payback."},{"href":"/calculators/solar-string-voc-sizing/","title":"Cold-Weather String Voc","description":"Check maximum series modules against inverter DC limits."},{"href":"/calculators/off-grid-wire-battery/","title":"Off-Grid Wire & Battery","description":"Plan DC battery capacity and NEC Table 8 voltage drop."}]}
 >

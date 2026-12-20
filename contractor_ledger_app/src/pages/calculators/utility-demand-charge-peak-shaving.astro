@@ -5,13 +5,13 @@ import { SolarBatteryIsland } from '../../components/calculators/domains/SolarBa
 
 <CalculatorPageShell
   calculatorId={"utility-demand-charge-peak-shaving"}
-  title={"Utility Demand-Charge Peak Shaving Battery Calculator | Contractor Ledger"}
-  description={"Estimate monthly kW shaved, demand-charge bill reduction, and simple battery payback. Transparent formula, worked example, and instant top-of-card results."}
+  title={"Utility Demand-Charge Peak Shaving Battery Calc"}
+  description={"Estimate monthly kW demand-charge savings, annual payback, and required battery kWh duration for commercial peak-shaving applications."}
   h1={"Utility Demand-Charge Peak Shaving Battery Calculator"}
   lead={"Estimate monthly kW shaved, demand-charge bill reduction, and simple battery payback."}
   instructions="Adjust your project inputs below. On mobile and tablet, live results stay right at the top for instant comparison."
   formulaHeading="Calculation Methodology & Formula"
-  formulaIntro="This tool runs transparent client-side math using the equation below without hiding unit conversions or margins."
+  formulaIntro={"Commercial bills often charge $/kW on the single highest 15-minute spike each month, meaning short targeted battery discharges can trim outsized demand fees."}
   formulas={[
     { text: "Max Shaved kW = min(Peak kW, Inverter kW, Usable kWh × Eff. ÷ Spike Hours)", highlight: true },
   ]}
@@ -19,8 +19,10 @@ import { SolarBatteryIsland } from '../../components/calculators/domains/SolarBa
   exampleIntro={"Illustrative Peak Shaving Battery scenario using editable starter values:"}
   exampleInputs={["65 kW peak, 25 kW / 60 kWh battery, 2-hr spike","$22/kW-mo demand rate, $48,000 net cost"]}
   exampleOutputs={[{"text":"Shaved = 25 kW → $6,600/yr saved","tone":"normal"},{"text":"Simple payback = 7.3 yrs","tone":"copper"}]}
-  exampleDisclaimer="Illustrative example only — replace starter numbers with your own quotes, datasheets, utility bills, or local code values."
-  limitations={["Results reflect only the assumptions and unit prices entered; local utility rates, market pricing, and material waste vary by region.","Starter values are illustrative examples only and do not represent universal U.S. prices or guaranteed financial returns."]}
+  exampleDisclaimer={"Starter array and tariff inputs are illustrative — replace them with your module datasheet, utility export rate, and local ASHRAE design temperature."}
+  howToSteps={["Input panel specs, battery usable capacity, inverter limits, or utility rates into Utility Demand-Charge Peak Shaving Battery.","Inspect the primary output card for voltage margins, annual yield impact, or net payback.","Cross-check against manufacturer datasheets and your utility interconnection tariff before buying hardware."]}
+  faqs={[{"q":"How are commercial utility demand charges billed?","a":"Most commercial tariffs measure the highest average kW draw over any 15-minute interval in the billing cycle and multiply it by a monthly $/kW rate."},{"q":"How many hours of battery duration does peak shaving need?","a":"Peak duration depends on your facility’s load profile—sharp spikes may need only 1–2 hours, whereas broad afternoon plateaus need 3–4+ hours."}]}
+  limitations={["Preliminary solar and storage model; site shade analysis, utility interconnection rules, and NEC 690/705/706 compliance require qualified design review.","Actual annual output and battery cycle life depend on inverter clipping, ambient temperature, depth-of-discharge policy, and utility rate changes."]}
   sources={[{"label":"NFPA 70 (NEC) & DOE/NREL","detail":"NEC 690.7 cold-weather Voc limits, Chapter 9 Tables 8/9, and utility tariff structures."}]}
   related={[{"href":"/calculators/nem-3-solar-battery-payback/","title":"NEM 3.0 Solar + Battery","description":"Compare solar-only vs. battery self-consumption payback."},{"href":"/calculators/solar-string-voc-sizing/","title":"Cold-Weather String Voc","description":"Check maximum series modules against inverter DC limits."},{"href":"/calculators/off-grid-wire-battery/","title":"Off-Grid Wire & Battery","description":"Plan DC battery capacity and NEC Table 8 voltage drop."}]}
 >

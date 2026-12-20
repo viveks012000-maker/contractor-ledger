@@ -5,13 +5,13 @@ import { HvacEnvelopeIsland } from '../../components/calculators/domains/HvacEnv
 
 <CalculatorPageShell
   calculatorId={"attic-insulation-bags-savings"}
-  title={"Attic Insulation Upgrade Bags, R-Value & Energy Savings Calculator | Contractor Ledger"}
-  description={"Count blown-in insulation bags, material cost, annual MMBtu saved, and payback. Transparent formula, worked example, and instant top-of-card results."}
+  title={"Attic Insulation Bags, R-Value & Savings Calculator"}
+  description={"Calculate blown-in cellulose or fiberglass bag counts from attic area, target depth, and manufacturer coverage plus rough heating/cooling savings."}
   h1={"Attic Insulation Upgrade Bags, R-Value & Energy Savings Calculator"}
   lead={"Count blown-in insulation bags, material cost, annual MMBtu saved, and payback."}
   instructions="Adjust your project inputs below. On mobile and tablet, live results stay right at the top for instant comparison."
   formulaHeading="Calculation Methodology & Formula"
-  formulaIntro="This tool runs transparent client-side math using the equation below without hiding unit conversions or margins."
+  formulaIntro={"Finding total target cubic feet or sq-ft-per-bag coverage converts existing-to-target R-value upgrades directly into purchase bags and simple material payback."}
   formulas={[
     { text: "Bags = ceil(Area ÷ SqFt per Bag); ΔMMBtu = (1/R_old − 1/R_new) × Area × HDD × 24 ÷ 1,000,000", highlight: true },
   ]}
@@ -19,8 +19,10 @@ import { HvacEnvelopeIsland } from '../../components/calculators/domains/HvacEnv
   exampleIntro={"Illustrative Attic Insulation Bags scenario using editable starter values:"}
   exampleInputs={["1,600 sq ft, R-11 → R-49, 22 sq ft/bag @ $18.50","4,800 HDD, $22/MMBtu heat cost"]}
   exampleOutputs={[{"text":"Buy 73 bags ($1,350.50)","tone":"normal"},{"text":"Est. savings ≈ $286.65/yr (4.7 yr payback)","tone":"copper"}]}
-  exampleDisclaimer="Illustrative example only — replace starter numbers with your own quotes, datasheets, utility bills, or local code values."
-  limitations={["Results reflect only the assumptions and unit prices entered; local utility rates, market pricing, and material waste vary by region.","Starter values are illustrative examples only and do not represent universal U.S. prices or guaranteed financial returns."]}
+  exampleDisclaimer={"Example climate and home specs only — substitute your Manual J load report, fuel bills, equipment AHRI ratings, and blower-door data."}
+  howToSteps={["Provide your home area, utility prices, equipment ratings (SEER2/HSPF2/COP), or envelope R-values in Attic Insulation Bags, R-Value & Savings.","Review the calculated load, balance point, or annual operating cost delta at the top of the card.","Validate sizing and refrigerant charge requirements against OEM submittals before installation."]}
+  faqs={[{"q":"Should you air-seal the attic before blowing extra insulation?","a":"Yes—sealing top plates, recessed lights, and chaseways stops convective air leaks so new blown-in insulation delivers its full rated R-value."},{"q":"Why does blown-in insulation coverage vary between brands?","a":"Settled density differs by product and blowing machine settings; always verify sq ft per bag at your target R-value printed on the manufacturer’s coverage chart."}]}
+  limitations={["Preliminary HVAC and building-envelope estimate; equipment tonnage, duct static pressure, and refrigerant charge must follow ACCA Manual J/D/S and OEM instructions.","Energy savings fluctuate with local heating/cooling degree days, thermostat schedules, utility rate escalations, and air infiltration."]}
   sources={[{"label":"ACCA, ASHRAE & DOE","detail":"ACCA Manual J/D concepts, ASHRAE 62.2 ventilation rate, and DOE/EIA thermal conversions (1 therm = 100,000 BTU)."}]}
   related={[{"href":"/calculators/heat-pump-induction-payback/","title":"Heat Pump Payback","description":"Compare gas vs. heat pump & induction annual energy costs."},{"href":"/calculators/hvac-manual-j-block-load/","title":"Manual J Block Load","description":"Run a preliminary tonnage check before full Manual J."},{"href":"/calculators/hvac-flat-rate-pricing/","title":"HVAC Flat Rate Pricing","description":"Price HVAC repairs and service quotes with target margin."}]}
 >

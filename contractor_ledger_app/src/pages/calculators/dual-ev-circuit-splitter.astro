@@ -5,13 +5,13 @@ import { EvChargingIsland } from '../../components/calculators/domains/EvChargin
 
 <CalculatorPageShell
   calculatorId={"dual-ev-circuit-splitter"}
-  title={"Dual-EV Charger Circuit Splitter & Queue Time Calculator | Contractor Ledger"}
-  description={"Compare dynamic 50/50 load sharing vs. sequential queuing on a single shared 240V EV circuit. Transparent formula, worked example, and instant top-of-card results."}
+  title={"Dual-EV Charger Circuit Splitter & Queue Calculator"}
+  description={"Compare 50/50 dynamic power sharing vs. sequential charging on a single shared 240V EV circuit to verify both cars finish overnight."}
   h1={"Dual-EV Charger Circuit Splitter & Queue Time Calculator"}
   lead={"Compare dynamic 50/50 load sharing vs. sequential queuing on a single shared 240V EV circuit."}
   instructions="Adjust your project inputs below. On mobile and tablet, live results stay right at the top for instant comparison."
   formulaHeading="Calculation Methodology & Formula"
-  formulaIntro="This tool runs transparent client-side math using the equation below without hiding unit conversions or margins."
+  formulaIntro={"Under the 80% continuous load rule, one shared breaker delivers a fixed kW budget split across two vehicles or queued one after the other."}
   formulas={[
     { text: "Continuous Capacity = Breaker Amps × 0.80 × Volts ÷ 1,000", highlight: true },
   ]}
@@ -19,8 +19,10 @@ import { EvChargingIsland } from '../../components/calculators/domains/EvChargin
   exampleIntro={"Illustrative Dual-EV Circuit Splitter scenario using editable starter values:"}
   exampleInputs={["EV1 20 kWh + EV2 25 kWh, 90% eff.","Shared 50A breaker (40A / 9.6 kW cont.), 10-hr window"]}
   exampleOutputs={[{"text":"Total wall energy = 50 kWh","tone":"normal"},{"text":"Both EVs finish in 5.21 hrs (fits window)","tone":"copper"}]}
-  exampleDisclaimer="Illustrative example only — replace starter numbers with your own quotes, datasheets, utility bills, or local code values."
-  limitations={["Preliminary planning and educational estimate only — not a stamped engineering design, permit approval, tax return, or code-compliance certificate.","Verify applicable local code editions, manufacturer datasheets, and site-specific conditions with a licensed professional before acting."]}
+  exampleDisclaimer={"Values shown are starter EV assumptions — substitute your utility tariff, vehicle EPA/winter efficiency, and electrician quote."}
+  howToSteps={["Enter your actual vehicle battery capacity, daily energy or mileage target, and local utility rate into Dual-EV Charger Circuit Splitter & Queue.","Review the top-of-card summary metrics for charging feasibility, energy draw, or lifecycle savings.","Compare scenarios by adjusting efficiency, breaker rating, or TOU window assumptions before scheduling installation."]}
+  faqs={[{"q":"Is dynamic power sharing faster than sequential EV charging?","a":"Total energy delivered is identical when both cars are plugged in; dynamic sharing prevents one stalled car from delaying the second, while sequential minimizes simultaneous conversion overhead."},{"q":"What breaker size is common for two shared EVs?","a":"A 40A–60A dedicated 240V circuit (32A–48A continuous) commonly serves two commuting EVs overnight when combined daily mileage is modest."}]}
+  limitations={["Preliminary EV planning estimate only; final circuit protection, load-management listing, and permit drawings require a licensed electrician.","Cold-weather efficiency, charging curves, and EMS compatibility vary by vehicle make, charger firmware, and ambient conditions."]}
   sources={[{"label":"NFPA 70 (NEC)","detail":"Article 625 (EVSE continuous loads & EMS 625.42), Table 310.16, and Article 220."}]}
   related={[{"href":"/calculators/electrical-panel-load/","title":"Electrical Panel Load Check","description":"Check dwelling 240V service capacity under NEC 220.82/220.83."},{"href":"/calculators/ev-continuous-load-breaker-wire/","title":"EV Breaker & Wire Derating","description":"Verify 125% continuous load breaker and wire sizing."},{"href":"/calculators/tou-ev-charging-window/","title":"TOU EV Charging Window","description":"See if EV charging fits inside off-peak utility rates."}]}
 >

@@ -5,13 +5,13 @@ import { RealEstateIncentivesIsland } from '../../components/calculators/domains
 
 <CalculatorPageShell
   calculatorId={"homes-hear-rebate-stacker"}
-  title={"HOMES / HEAR Home Electrification Rebate & Utility Stacker Calculator | Contractor Ledger"}
-  description={"Estimate statutory HEAR appliance caps ($14k max) stacked with HOMES performance tier and utility rebates. Transparent formula, worked example, and instant top-of-card results."}
+  title={"HOMES / HEAR Electrification Rebate Stacker Calc"}
+  description={"Estimate statutory HEAR appliance caps ($14,000 max), HOMES performance rebates, and local utility incentives based on active state rollout."}
   h1={"HOMES / HEAR Home Electrification Rebate & Utility Stacker Calculator"}
   lead={"Estimate statutory HEAR appliance caps ($14k max) stacked with HOMES performance tier and utility rebates."}
   instructions="Adjust your project inputs below. On mobile and tablet, live results stay right at the top for instant comparison."
   formulaHeading="Calculation Methodology & Formula"
-  formulaIntro="This tool runs transparent client-side math using the equation below without hiding unit conversions or margins."
+  formulaIntro={"Stacking measure-by-measure HEAR caps with verified utility rebates and applying statutory aggregate limits keeps project budgeting realistic before applying."}
   formulas={[
     { text: "Net Out-of-Pocket = Gross Cost − min(Gross Cost, HEAR Cap + HOMES + Utility Rebate)", highlight: true },
   ]}
@@ -19,8 +19,11 @@ import { RealEstateIncentivesIsland } from '../../components/calculators/domains
   exampleIntro={"Illustrative HOMES / HEAR Rebates scenario using editable starter values:"}
   exampleInputs={["$26k project, 80–150% AMI (50% share), $1.5k utility rebate"]}
   exampleOutputs={[{"text":"Check live State Energy Office launch status & income rules","tone":"copper"}]}
-  exampleDisclaimer="Illustrative example only — replace starter numbers with your own quotes, datasheets, utility bills, or local code values."
-  limitations={["Preliminary planning and educational estimate only — not a stamped engineering design, permit approval, tax return, or code-compliance certificate.","Verify applicable local code editions, manufacturer datasheets, and site-specific conditions with a licensed professional before acting."]}
+  exampleDisclaimer={"Illustrative underwriting inputs — replace with actual lender quotes, tax bracket, CPA schedules, and active state rebate portal caps."}
+  howToSteps={["Plug in your deal purchase price, financing terms, utility spend, or subcontractor bids inside HOMES / HEAR Electrification Rebate Stacker.","Compare net cash flow, DSCR, tax shield, or stacked rebate totals right in the summary card.","Verify lender covenants, tax filings, and state rebate reservations before closing or purchasing equipment."]}
+  referenceTable={{"heading":"Statutory HEAR Electrification Rebate Caps (State Rollout)","caption":"Maximum statutory per-measure caps under federal Home Electrification and Appliance Rebates — active only once launched by your State Energy Office and subject to AMI eligibility.","columns":["Eligible Measure","Statutory Cap"],"rows":[["Heat Pump (Space Conditioning)","Up to $8,000"],["Heat Pump Water Heater","Up to $1,750"],["Electrical Panel Upgrade","Up to $4,000"],["Electric Wiring Upgrade","Up to $2,500"],["Insulation, Air Sealing & Ventilation","Up to $1,600"],["Electric Stove / Induction Range / HP Dryer","Up to $840"],["Aggregate Household Maximum","$14,000 total"]]}}
+  faqs={[{"q":"Are HOMES and HEAR rebates available in every U.S. state?","a":"No—they roll out state by state via DOE-approved State Energy Offices. Confirm active zip-code portal availability before purchasing equipment."},{"q":"What household income tiers qualify for HEAR rebates?","a":"Low-income households (<80% AMI) may receive up to 100% of qualifying costs up to statutory caps; moderate-income (80%–150% AMI) receive up to 50%."}]}
+  limitations={["Financial screening estimate only; not tax, legal, appraisal, or investment advice.","Tax rules (including IRC § 168(k) bonus depreciation) and state-administered HOMES/HEAR incentives depend on acquisition dates, income tiers, and active program funding."]}
   sources={[{"label":"IRS OBBBA / DOE (2026)","detail":"IRC § 168(k) 100% bonus depreciation (post-Jan 19, 2025; Notice 2026-11) and DOE state-administered HOMES/HEAR caps."}]}
   related={[{"href":"/calculators/project-estimate/","title":"Project Estimate Ledger","description":"Build itemized rehab and contractor project bids."},{"href":"/calculators/construction-cash-flow/","title":"Construction Cash Flow","description":"Project inflows, draw delays, and working capital gaps."},{"href":"/calculators/profit-margin/","title":"Profit Margin Calculator","description":"Verify gross margin vs. markup on project pricing."}]}
 >

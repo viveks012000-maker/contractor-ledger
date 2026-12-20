@@ -5,13 +5,13 @@ import { SolarBatteryIsland } from '../../components/calculators/domains/SolarBa
 
 <CalculatorPageShell
   calculatorId={"off-grid-winter-array-oversizing"}
-  title={"Off-Grid Winter Autonomy & Cloudy-Day Array Oversizing Calculator | Contractor Ledger"}
-  description={"Size battery bank autonomy days and winter solar recovery wattage after cloudy stretches. Transparent formula, worked example, and instant top-of-card results."}
+  title={"Off-Grid Winter Autonomy & Solar Array Oversizing"}
+  description={"Size battery bank capacity for multi-day cloudy autonomy and calculate the winter solar array wattage needed to recover on low-sun days."}
   h1={"Off-Grid Winter Autonomy & Cloudy-Day Array Oversizing Calculator"}
   lead={"Size battery bank autonomy days and winter solar recovery wattage after cloudy stretches."}
   instructions="Adjust your project inputs below. On mobile and tablet, live results stay right at the top for instant comparison."
   formulaHeading="Calculation Methodology & Formula"
-  formulaIntro="This tool runs transparent client-side math using the equation below without hiding unit conversions or margins."
+  formulaIntro={"Winter autonomy splits into two separate checks: enough usable battery kWh to bridge cloudy days, and enough array watts to replace daily draw during minimal sun hours."}
   formulas={[
     { text: "Array W = (Daily Load ÷ Derate + Recovery Wh/day) ÷ Worst-Month Peak Sun Hours", highlight: true },
   ]}
@@ -19,8 +19,10 @@ import { SolarBatteryIsland } from '../../components/calculators/domains/SolarBa
   exampleIntro={"Illustrative Winter Array Oversizing scenario using editable starter values:"}
   exampleInputs={["4,000 Wh/day, 2.2 PSH winter, 3 autonomy days","78% derate, 80% DoD, 2 days to recover"]}
   exampleOutputs={[{"text":"Battery bank = 15,000 Wh (313 Ah @ 48V)","tone":"normal"},{"text":"Array with recovery = 5.83 kW DC","tone":"copper"}]}
-  exampleDisclaimer="Illustrative example only — replace starter numbers with your own quotes, datasheets, utility bills, or local code values."
-  limitations={["Preliminary planning and educational estimate only — not a stamped engineering design, permit approval, tax return, or code-compliance certificate.","Verify applicable local code editions, manufacturer datasheets, and site-specific conditions with a licensed professional before acting."]}
+  exampleDisclaimer={"Starter array and tariff inputs are illustrative — replace them with your module datasheet, utility export rate, and local ASHRAE design temperature."}
+  howToSteps={["Input panel specs, battery usable capacity, inverter limits, or utility rates into Off-Grid Winter Autonomy & Solar Array Oversizing.","Inspect the primary output card for voltage margins, annual yield impact, or net payback.","Cross-check against manufacturer datasheets and your utility interconnection tariff before buying hardware."]}
+  faqs={[{"q":"Why is winter peak sun-hours so much lower than annual averages?","a":"Shorter daylight, lower sun angle, and frequent overcast skies can cut winter daily solar harvest to one-third or less of summer production."},{"q":"Should you oversize the array or buy a bigger battery first?","a":"Beyond 2–3 days of battery autonomy, adding solar panels or a backup generator is usually far more cost-effective than massive rarely-cycled batteries."}]}
+  limitations={["Preliminary solar and storage model; site shade analysis, utility interconnection rules, and NEC 690/705/706 compliance require qualified design review.","Actual annual output and battery cycle life depend on inverter clipping, ambient temperature, depth-of-discharge policy, and utility rate changes."]}
   sources={[{"label":"NFPA 70 (NEC) & DOE/NREL","detail":"NEC 690.7 cold-weather Voc limits, Chapter 9 Tables 8/9, and utility tariff structures."}]}
   related={[{"href":"/calculators/nem-3-solar-battery-payback/","title":"NEM 3.0 Solar + Battery","description":"Compare solar-only vs. battery self-consumption payback."},{"href":"/calculators/solar-string-voc-sizing/","title":"Cold-Weather String Voc","description":"Check maximum series modules against inverter DC limits."},{"href":"/calculators/off-grid-wire-battery/","title":"Off-Grid Wire & Battery","description":"Plan DC battery capacity and NEC Table 8 voltage drop."}]}
 >

@@ -5,13 +5,13 @@ import { HvacEnvelopeIsland } from '../../components/calculators/domains/HvacEnv
 
 <CalculatorPageShell
   calculatorId={"envelope-insulation-u-factor-heat-loss"}
-  title={"Envelope Insulation & Window U-Factor Heat-Loss Impact Calculator | Contractor Ledger"}
-  description={"Calculate peak BTU/hr drop and annual MMBtu heating savings from insulation or window upgrades. Transparent formula, worked example, and instant top-of-card results."}
+  title={"Insulation R-Value & Window U-Factor Heat Loss Calc"}
+  description={"Compare conductive heat loss (BTU/hr) and seasonal fuel cost across wall, ceiling, and window upgrades using exact UA arithmetic."}
   h1={"Envelope Insulation & Window U-Factor Heat-Loss Impact Calculator"}
   lead={"Calculate peak BTU/hr drop and annual MMBtu heating savings from insulation or window upgrades."}
   instructions="Adjust your project inputs below. On mobile and tablet, live results stay right at the top for instant comparison."
   formulaHeading="Calculation Methodology & Formula"
-  formulaIntro="This tool runs transparent client-side math using the equation below without hiding unit conversions or margins."
+  formulaIntro={"Heat loss equals surface area × U-factor × ΔT, where U = 1/R—showing clearly why upgrading low-R glass or uninsulated attics saves far more than doubling already thick foam."}
   formulas={[
     { text: "Design ΔBTU/hr = (U_old − U_new) × Area × ΔT  (U = 1 ÷ R)", highlight: true },
   ]}
@@ -19,8 +19,10 @@ import { HvacEnvelopeIsland } from '../../components/calculators/domains/HvacEnv
   exampleIntro={"Illustrative U-Factor / R-Value Heat Loss scenario using editable starter values:"}
   exampleInputs={["300 sq ft windows, U 0.48 → 0.25","55°F ΔT, 4,800 HDD, $22/MMBtu"]}
   exampleOutputs={[{"text":"Peak drop = 3,795 BTU/hr (-47.9%)","tone":"normal"},{"text":"Annual savings ≈ 7.95 MMBtu ($174.87/yr)","tone":"copper"}]}
-  exampleDisclaimer="Illustrative example only — replace starter numbers with your own quotes, datasheets, utility bills, or local code values."
-  limitations={["Results reflect only the assumptions and unit prices entered; local utility rates, market pricing, and material waste vary by region.","Starter values are illustrative examples only and do not represent universal U.S. prices or guaranteed financial returns."]}
+  exampleDisclaimer={"Example climate and home specs only — substitute your Manual J load report, fuel bills, equipment AHRI ratings, and blower-door data."}
+  howToSteps={["Provide your home area, utility prices, equipment ratings (SEER2/HSPF2/COP), or envelope R-values in Insulation R-Value & Window U-Factor Heat Loss.","Review the calculated load, balance point, or annual operating cost delta at the top of the card.","Validate sizing and refrigerant charge requirements against OEM submittals before installation."]}
+  faqs={[{"q":"Why do the first few inches of insulation save the most energy?","a":"Because heat loss scales with 1/R, jumping from R-5 to R-15 eliminates two-thirds of conduction, whereas doubling R-30 to R-60 cuts only half of the smaller remainder."},{"q":"How do window U-factor and SHGC work together?","a":"U-factor measures conductive heat loss (lower is better everywhere), while SHGC measures solar heat gain (important for cooling vs. passive winter warmth)."}]}
+  limitations={["Preliminary HVAC and building-envelope estimate; equipment tonnage, duct static pressure, and refrigerant charge must follow ACCA Manual J/D/S and OEM instructions.","Energy savings fluctuate with local heating/cooling degree days, thermostat schedules, utility rate escalations, and air infiltration."]}
   sources={[{"label":"ACCA, ASHRAE & DOE","detail":"ACCA Manual J/D concepts, ASHRAE 62.2 ventilation rate, and DOE/EIA thermal conversions (1 therm = 100,000 BTU)."}]}
   related={[{"href":"/calculators/heat-pump-induction-payback/","title":"Heat Pump Payback","description":"Compare gas vs. heat pump & induction annual energy costs."},{"href":"/calculators/hvac-manual-j-block-load/","title":"Manual J Block Load","description":"Run a preliminary tonnage check before full Manual J."},{"href":"/calculators/hvac-flat-rate-pricing/","title":"HVAC Flat Rate Pricing","description":"Price HVAC repairs and service quotes with target margin."}]}
 >

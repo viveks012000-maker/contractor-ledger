@@ -5,13 +5,13 @@ import { HvacEnvelopeIsland } from '../../components/calculators/domains/HvacEnv
 
 <CalculatorPageShell
   calculatorId={"hvac-manual-j-block-load"}
-  title={"HVAC Manual J Block Load & Tonnage Estimator Calculator | Contractor Ledger"}
-  description={"Preliminary cooling/heating tonnage estimate prior to a formal room-by-room Manual J calculation. Transparent formula, worked example, and instant top-of-card results."}
+  title={"HVAC Manual J Block Load & Tonnage Estimator"}
+  description={"Estimate preliminary cooling/heating BTU load and nominal equipment tonnage by floor area, envelope tightness, and climate profile."}
   h1={"HVAC Manual J Block Load & Tonnage Estimator Calculator"}
   lead={"Preliminary cooling/heating tonnage estimate prior to a formal room-by-room Manual J calculation."}
   instructions="Adjust your project inputs below. On mobile and tablet, live results stay right at the top for instant comparison."
   formulaHeading="Calculation Methodology & Formula"
-  formulaIntro="This tool runs transparent client-side math using the equation below without hiding unit conversions or margins."
+  formulaIntro={"Multiplying conditioned square footage by climate-adjusted load density provides a fast screening benchmark to catch wildly oversized rule-of-thumb contractor quotes."}
   formulas={[
     { text: "Cooling BTU ≈ SqFt × Climate Factor × Tightness × Window Factor + Occupants × 400", highlight: true },
   ]}
@@ -19,8 +19,10 @@ import { HvacEnvelopeIsland } from '../../components/calculators/domains/HvacEnv
   exampleIntro={"Illustrative Manual J Block Load scenario using editable starter values:"}
   exampleInputs={["2,200 sq ft, mixed climate, average tightness, 4 occupants"]}
   exampleOutputs={[{"text":"Est. ~47,580 BTU/hr → 4.0 nominal tons","tone":"copper"}]}
-  exampleDisclaimer="Illustrative example only — replace starter numbers with your own quotes, datasheets, utility bills, or local code values."
-  limitations={["Preliminary planning and educational estimate only — not a stamped engineering design, permit approval, tax return, or code-compliance certificate.","Verify applicable local code editions, manufacturer datasheets, and site-specific conditions with a licensed professional before acting."]}
+  exampleDisclaimer={"Example climate and home specs only — substitute your Manual J load report, fuel bills, equipment AHRI ratings, and blower-door data."}
+  howToSteps={["Provide your home area, utility prices, equipment ratings (SEER2/HSPF2/COP), or envelope R-values in HVAC Manual J Block Load & Tonnage.","Review the calculated load, balance point, or annual operating cost delta at the top of the card.","Validate sizing and refrigerant charge requirements against OEM submittals before installation."]}
+  faqs={[{"q":"Why is 1 ton per 500 sq ft often oversized on newer homes?","a":"Tight building envelopes, low-E windows, and better attic insulation dramatically lower peak BTU/hr loads compared with older uninsulated homes."},{"q":"Is a block load estimator a substitute for room-by-room Manual J?","a":"No—block loads screen total tonnage only; permit submissions and duct design require a full ACCA Manual J calculation including windows, shading, and orientation."}]}
+  limitations={["Preliminary HVAC and building-envelope estimate; equipment tonnage, duct static pressure, and refrigerant charge must follow ACCA Manual J/D/S and OEM instructions.","Energy savings fluctuate with local heating/cooling degree days, thermostat schedules, utility rate escalations, and air infiltration."]}
   sources={[{"label":"ACCA, ASHRAE & DOE","detail":"ACCA Manual J/D concepts, ASHRAE 62.2 ventilation rate, and DOE/EIA thermal conversions (1 therm = 100,000 BTU)."}]}
   related={[{"href":"/calculators/heat-pump-induction-payback/","title":"Heat Pump Payback","description":"Compare gas vs. heat pump & induction annual energy costs."},{"href":"/calculators/hvac-flat-rate-pricing/","title":"HVAC Flat Rate Pricing","description":"Price HVAC repairs and service quotes with target margin."},{"href":"/calculators/job-pricing/","title":"Job Pricing Calculator","description":"Price contractor bids using cost-divided gross margin math."}]}
 >

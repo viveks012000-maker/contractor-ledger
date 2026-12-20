@@ -5,13 +5,13 @@ import { RealEstateIncentivesIsland } from '../../components/calculators/domains
 
 <CalculatorPageShell
   calculatorId={"garage-conversion-vs-detached-adu"}
-  title={"Garage Conversion vs. Detached ADU Cost-Per-Sq-Ft & Payback Calculator | Contractor Ledger"}
-  description={"Compare build $/sq ft, annual net rental NOI, and simple payback period for ADU strategies. Transparent formula, worked example, and instant top-of-card results."}
+  title={"Garage Conversion vs. Detached ADU Cost & Payback"}
+  description={"Compare cost per square foot, net monthly rent, utility hookup expenses, and simple payback period for garage conversions vs. new detached ADUs."}
   h1={"Garage Conversion vs. Detached ADU Cost-Per-Sq-Ft & Payback Calculator"}
   lead={"Compare build $/sq ft, annual net rental NOI, and simple payback period for ADU strategies."}
   instructions="Adjust your project inputs below. On mobile and tablet, live results stay right at the top for instant comparison."
   formulaHeading="Calculation Methodology & Formula"
-  formulaIntro="This tool runs transparent client-side math using the equation below without hiding unit conversions or margins."
+  formulaIntro={"Reusing an existing slab, framing, and utility run lowers upfront capex drastically, while new detached units often command higher rents and property resale value."}
   formulas={[
     { text: "Simple Payback (yrs) = Build Cost ÷ (Monthly Rent × 12 × (1 − OpEx %))", highlight: true },
   ]}
@@ -19,8 +19,10 @@ import { RealEstateIncentivesIsland } from '../../components/calculators/domains
   exampleIntro={"Illustrative Garage Conv. vs ADU scenario using editable starter values:"}
   exampleInputs={["Garage $95k / 450 sf @ $1,850 vs Detached $245k / 750 sf @ $2,800"]}
   exampleOutputs={[{"text":"Garage $211/sf vs Detached $327/sf (25% OpEx)","tone":"copper"}]}
-  exampleDisclaimer="Illustrative example only — replace starter numbers with your own quotes, datasheets, utility bills, or local code values."
-  limitations={["Results reflect only the assumptions and unit prices entered; local utility rates, market pricing, and material waste vary by region.","Starter values are illustrative examples only and do not represent universal U.S. prices or guaranteed financial returns."]}
+  exampleDisclaimer={"Illustrative underwriting inputs — replace with actual lender quotes, tax bracket, CPA schedules, and active state rebate portal caps."}
+  howToSteps={["Plug in your deal purchase price, financing terms, utility spend, or subcontractor bids inside Garage Conversion vs. Detached ADU Cost & Payback.","Compare net cash flow, DSCR, tax shield, or stacked rebate totals right in the summary card.","Verify lender covenants, tax filings, and state rebate reservations before closing or purchasing equipment."]}
+  faqs={[{"q":"Which ADU option typically pays back faster from rental income?","a":"Garage conversions generally achieve faster simple payback because existing foundation and shell costs drop total build expense, though site constraints vary."},{"q":"Don’t forget impact fees and utility separate metering?","a":"Always include city school/impact fees, sewer laterals, electrical service upgrades, and fire-sprinkler triggers in your all-in ADU budget."}]}
+  limitations={["Financial screening estimate only; not tax, legal, appraisal, or investment advice.","Tax rules (including IRC § 168(k) bonus depreciation) and state-administered HOMES/HEAR incentives depend on acquisition dates, income tiers, and active program funding."]}
   sources={[{"label":"IRS OBBBA / DOE (2026)","detail":"IRC § 168(k) 100% bonus depreciation (post-Jan 19, 2025; Notice 2026-11) and DOE state-administered HOMES/HEAR caps."}]}
   related={[{"href":"/calculators/project-estimate/","title":"Project Estimate Ledger","description":"Build itemized rehab and contractor project bids."},{"href":"/calculators/construction-cash-flow/","title":"Construction Cash Flow","description":"Project inflows, draw delays, and working capital gaps."},{"href":"/calculators/profit-margin/","title":"Profit Margin Calculator","description":"Verify gross margin vs. markup on project pricing."}]}
 >

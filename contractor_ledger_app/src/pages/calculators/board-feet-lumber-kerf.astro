@@ -5,13 +5,13 @@ import { FramingSiteworkIsland } from '../../components/calculators/domains/Fram
 
 <CalculatorPageShell
   calculatorId={"board-feet-lumber-kerf"}
-  title={"Board Feet, Nominal-to-Actual Lumber & Saw-Kerf Waste Calculator | Contractor Ledger"}
-  description={"Calculate true dressed lumber dimensions, board feet (BF), cumulative kerf waste, and lumber cost. Transparent formula, worked example, and instant top-of-card results."}
+  title={"Board Feet & Nominal-to-Actual Lumber Calculator"}
+  description={"Convert nominal softwood dimensions (2x4–2x12) into board feet, actual cross-section sizes, saw-kerf waste, and hardwood/lumber totals."}
   h1={"Board Feet, Nominal-to-Actual Lumber & Saw-Kerf Waste Calculator"}
   lead={"Calculate true dressed lumber dimensions, board feet (BF), cumulative kerf waste, and lumber cost."}
   instructions="Adjust your project inputs below. On mobile and tablet, live results stay right at the top for instant comparison."
   formulaHeading="Calculation Methodology & Formula"
-  formulaIntro="This tool runs transparent client-side math using the equation below without hiding unit conversions or margins."
+  formulaIntro={"One board foot equals 144 cubic inches (1\" × 12\" × 12\"), calculated strictly from nominal pricing dimensions plus optional cut-kerf and defect waste allowances."}
   formulas={[
     { text: "Board Feet = (Nominal Thickness in × Nominal Width in × Length ft) ÷ 12", highlight: true },
   ]}
@@ -19,8 +19,10 @@ import { FramingSiteworkIsland } from '../../components/calculators/domains/Fram
   exampleIntro={"Illustrative Board Feet & Kerf scenario using editable starter values:"}
   exampleInputs={["20 pcs of 2×6 × 12 ft, 3 cuts/pc @ 0.125\" kerf"]}
   exampleOutputs={[{"text":"Actual = 1.5\" × 5.5\", 240 BF total, 0.63 LF kerf","tone":"copper"}]}
-  exampleDisclaimer="Illustrative example only — replace starter numbers with your own quotes, datasheets, utility bills, or local code values."
-  limitations={["Results reflect only the assumptions and unit prices entered; local utility rates, market pricing, and material waste vary by region.","Starter values are illustrative examples only and do not represent universal U.S. prices or guaranteed financial returns."]}
+  exampleDisclaimer={"Editable takeoff dimensions — verify spans, lumber grades, soil bearing capacity, drainage slope, and local snow/wind loads before ordering."}
+  howToSteps={["Enter field-measured dimensions, spacing, depth, or slope parameters in Board Feet & Nominal-to-Actual Lumber.","Check the headline quantity, span status, or tonnage estimate inside the result panel.","Confirm cutting layout, soil/footing depth, and structural connections with local building code officials."]}
+  faqs={[{"q":"How do you calculate board feet manually?","a":"Multiply (Thickness in inches × Width in inches × Length in feet) ÷ 12. For example, a 2×6×12 board equals (2 × 6 × 12) ÷ 12 = 12 board feet."},{"q":"Why is a 2x4 actually 1.5\" × 3.5\"?","a":"Nominal sizes refer to rough green sawn dimensions before kiln drying and planing smooth to standardized S4S finished sizes."}]}
+  limitations={["Material quantity and preliminary IRC table screening only; not stamped structural engineering or site civil design.","Actual waste, fastener counts, frost depth, and compaction requirements depend on cutting layout, species grade, and county building amendments."]}
   sources={[{"label":"IRC (2021 / 2024)","detail":"IRC Table R507.6 deck joist spans, Section R311.7 stair geometry, Section R806.2 attic ventilation, and ASTM rebar weights."}]}
   related={[{"href":"/calculators/deck-material-cost/","title":"Deck Material & Cost","description":"Estimate deck boards, fasteners, and contractor bid price."},{"href":"/calculators/concrete-quantity-cost/","title":"Concrete Quantity & Cost","description":"Calculate cubic yards, bags, and ready-mix pricing."},{"href":"/calculators/roofing-estimate/","title":"Roofing Estimate","description":"Compute sloped roof area, squares, and installation bid."}]}
 >

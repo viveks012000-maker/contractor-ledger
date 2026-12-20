@@ -5,13 +5,13 @@ import { SolarBatteryIsland } from '../../components/calculators/domains/SolarBa
 
 <CalculatorPageShell
   calculatorId={"ac-voltage-drop-nec"}
-  title={"AC Voltage Drop & Wire Gauge Sizing (NEC Chapter 9) Calculator | Contractor Ledger"}
-  description={"Size copper or aluminum single-phase and three-phase AC runs for voltage-drop targets. Transparent formula, worked example, and instant top-of-card results."}
+  title={"AC Voltage Drop & Wire Gauge Calc (NEC Chapter 9)"}
+  description={"Compute single-phase and three-phase AC voltage drop, percentage drop, and minimum conductor size against 3% branch or 5% feeder targets."}
   h1={"AC Voltage Drop & Wire Gauge Sizing (NEC Chapter 9) Calculator"}
   lead={"Size copper or aluminum single-phase and three-phase AC runs for voltage-drop targets."}
   instructions="Adjust your project inputs below. On mobile and tablet, live results stay right at the top for instant comparison."
   formulaHeading="Calculation Methodology & Formula"
-  formulaIntro="This tool runs transparent client-side math using the equation below without hiding unit conversions or margins."
+  formulaIntro={"One-way run length multiplies round-trip impedance (×2 for 1-phase, ×√3 for 3-phase) times load current, determining voltage lost along the conductor."}
   formulas={[
     { text: "VD = (K × I × L × R) ÷ 1,000  (K = 2 for 1-phase, √3 for 3-phase)", highlight: true },
   ]}
@@ -19,8 +19,10 @@ import { SolarBatteryIsland } from '../../components/calculators/domains/SolarBa
   exampleIntro={"Illustrative AC Voltage Drop scenario using editable starter values:"}
   exampleInputs={["1-phase 240V, 40A, 120 ft one-way","6 AWG copper, 3% max target"]}
   exampleOutputs={[{"text":"VD = 4.71 V (1.96% — meets 3% target)","tone":"normal"},{"text":"Load end voltage = 235.3 V","tone":"copper"}]}
-  exampleDisclaimer="Illustrative example only — replace starter numbers with your own quotes, datasheets, utility bills, or local code values."
-  limitations={["Preliminary planning and educational estimate only — not a stamped engineering design, permit approval, tax return, or code-compliance certificate.","Verify applicable local code editions, manufacturer datasheets, and site-specific conditions with a licensed professional before acting."]}
+  exampleDisclaimer={"Starter array and tariff inputs are illustrative — replace them with your module datasheet, utility export rate, and local ASHRAE design temperature."}
+  howToSteps={["Input panel specs, battery usable capacity, inverter limits, or utility rates into AC Voltage Drop & Wire Gauge Calc (NEC Chapter 9).","Inspect the primary output card for voltage margins, annual yield impact, or net payback.","Cross-check against manufacturer datasheets and your utility interconnection tariff before buying hardware."]}
+  faqs={[{"q":"What is the NEC recommended voltage drop limit?","a":"NEC 210.19(A) Informational Note suggests no more than 3% drop on branch circuits and 5% combined across feeders and branch circuits."},{"q":"Does voltage drop sizing override minimum ampacity?","a":"Both must pass: start with ampacity/OCPD rules, then upsize further if long circuit length pushes voltage drop above target limits."}]}
+  limitations={["Preliminary solar and storage model; site shade analysis, utility interconnection rules, and NEC 690/705/706 compliance require qualified design review.","Actual annual output and battery cycle life depend on inverter clipping, ambient temperature, depth-of-discharge policy, and utility rate changes."]}
   sources={[{"label":"NFPA 70 (NEC) & DOE/NREL","detail":"NEC 690.7 cold-weather Voc limits, Chapter 9 Tables 8/9, and utility tariff structures."}]}
   related={[{"href":"/calculators/nem-3-solar-battery-payback/","title":"NEM 3.0 Solar + Battery","description":"Compare solar-only vs. battery self-consumption payback."},{"href":"/calculators/solar-string-voc-sizing/","title":"Cold-Weather String Voc","description":"Check maximum series modules against inverter DC limits."},{"href":"/calculators/off-grid-wire-battery/","title":"Off-Grid Wire & Battery","description":"Plan DC battery capacity and NEC Table 8 voltage drop."}]}
 >

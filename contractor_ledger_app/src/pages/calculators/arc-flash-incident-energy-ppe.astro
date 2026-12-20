@@ -5,13 +5,13 @@ import { NecEngineeringIsland } from '../../components/calculators/domains/NecEn
 
 <CalculatorPageShell
   calculatorId={"arc-flash-incident-energy-ppe"}
-  title={"Simplified Arc-Flash Incident Energy & PPE Screening Calculator | Contractor Ledger"}
-  description={"Educational preliminary incident energy screening mapped to NFPA 70E PPE Categories 1–4. Transparent formula, worked example, and instant top-of-card results."}
+  title={"Arc-Flash Incident Energy & PPE Category Estimator"}
+  description={"Screen preliminary IEEE 1584 incident energy (cal/cm²), arc-flash boundary, and NFPA 70E PPE Category 1–4 guidance from fault current and time."}
   h1={"Simplified Arc-Flash Incident Energy & PPE Screening Calculator"}
   lead={"Educational preliminary incident energy screening mapped to NFPA 70E PPE Categories 1–4."}
   instructions="Adjust your project inputs below. On mobile and tablet, live results stay right at the top for instant comparison."
   formulaHeading="Calculation Methodology & Formula"
-  formulaIntro="This tool runs transparent client-side math using the equation below without hiding unit conversions or margins."
+  formulaIntro={"Incident energy scales steeply with bolted fault current and clearing time—making fast-acting upstream breakers and proper working distance critical risk levers."}
   formulas={[
     { text: "Screening energy scaled by voltage, fault kA, clearing time, enclosure, and working distance.", highlight: true },
   ]}
@@ -19,8 +19,11 @@ import { NecEngineeringIsland } from '../../components/calculators/domains/NecEn
   exampleIntro={"Illustrative Arc-Flash Screening scenario using editable starter values:"}
   exampleInputs={["0.48 kV enclosed panel, 18 kA fault, 0.05 s, 18\" distance"]}
   exampleOutputs={[{"text":"Always de-energize/LOTO and obtain PE IEEE 1584 study","tone":"copper"}]}
-  exampleDisclaimer="Illustrative example only — replace starter numbers with your own quotes, datasheets, utility bills, or local code values."
-  limitations={["Preliminary planning and educational estimate only — not a stamped engineering design, permit approval, tax return, or code-compliance certificate.","Verify applicable local code editions, manufacturer datasheets, and site-specific conditions with a licensed professional before acting."]}
+  exampleDisclaimer={"Reference screening inputs only — confirm adopted NEC edition, terminal temperature ratings, and local amendments with your AHJ."}
+  howToSteps={["Select your conductor gauge, insulation rating, equipment HP/kVA, or circuit count inside Arc-Flash Incident Energy & PPE Category.","Read the computed compliance margin, ampacity, or protective-device range in the result card.","Have a licensed electrician or PE verify local code edition, terminations, and listing limits prior to energizing."]}
+  referenceTable={{"heading":"NFPA 70E Table 130.7(C)(15)(c) Arc-Flash PPE Categories","caption":"Minimum arc-rated (AR) clothing thermal performance rating (ATPV) by PPE category when using the PPE category method.","columns":["PPE Category","Min Arc Rating (cal/cm²)","Typical Screening Scope"],"rows":[["Category 1","4 cal/cm²","Lower-energy panels within table fault/clearing limits"],["Category 2","8 cal/cm²","Moderate 208V/480V branch panels & disconnects"],["Category 3","25 cal/cm²","Higher-energy switchgear & motor control centers"],["Category 4","40 cal/cm²","Large feeders & high fault-current equipment"]]}}
+  faqs={[{"q":"Is a simplified arc-flash estimate legal for equipment labeling?","a":"No—NFPA 70E equipment labels require a formal, site-specific incident-energy study or verified table-method compliance completed by a qualified engineer."},{"q":"What energy level separates PPE Category 2 from Category 3?","a":"Category 2 covers up to 8 cal/cm², Category 3 covers up to 25 cal/cm², and Category 4 covers up to 40 cal/cm²."}]}
+  limitations={["Preliminary NEC table lookup and engineering screening tool; not a stamped PE study, arc-flash label, or permit-ready electrical plan.","Field conditions including continuous loads, parallel conductors, harmonic currents, and local utility rules can alter minimum conductor or OCPD sizes."]}
   sources={[{"label":"NFPA 70 (NEC) & NFPA 70E","detail":"Tables 314.16(B), 250.66, 250.122, 310.16, 310.15(B)(1)/(C)(1), 430.248/250, 450.3(B), 705.12, and 70E PPE categories."}]}
   related={[{"href":"/calculators/electrical-panel-load/","title":"Electrical Panel Load Check","description":"Preliminary NEC Article 220 dwelling service demand check."},{"href":"/calculators/ac-voltage-drop-nec/","title":"AC Voltage Drop (NEC)","description":"Size conductors for 1-phase or 3-phase voltage drop limits."},{"href":"/calculators/conduit-fill-raceway-sizing/","title":"Conduit Fill Sizing","description":"Check THHN/THWN-2 wire fill inside EMT and PVC Sch 40."}]}
 >

@@ -5,13 +5,13 @@ import { HvacEnvelopeIsland } from '../../components/calculators/domains/HvacEnv
 
 <CalculatorPageShell
   calculatorId={"seer2-hspf2-upgrade-savings"}
-  title={"SEER2 / HSPF2 Upgrade Savings Calculator | Contractor Ledger"}
-  description={"Quantify annual electricity savings and simple payback when upgrading HVAC efficiency ratings. Transparent formula, worked example, and instant top-of-card results."}
+  title={"SEER2 & HSPF2 HVAC Upgrade Savings Calculator"}
+  description={"Estimate annual cooling and heating kWh reductions, utility dollar savings, and simple payback when replacing older HVAC equipment."}
   h1={"SEER2 / HSPF2 Upgrade Savings Calculator"}
   lead={"Quantify annual electricity savings and simple payback when upgrading HVAC efficiency ratings."}
   instructions="Adjust your project inputs below. On mobile and tablet, live results stay right at the top for instant comparison."
   formulaHeading="Calculation Methodology & Formula"
-  formulaIntro="This tool runs transparent client-side math using the equation below without hiding unit conversions or margins."
+  formulaIntro={"Scaling annual cooling BTU by (1/old SEER2 − 1/new SEER2) and heating BTU by HSPF2 efficiency ratios separates cooling vs. heating upgrade returns."}
   formulas={[
     { text: "Saved kWh = Cooling BTU ÷ (Old SEER2 × 1k) − Cooling BTU ÷ (New SEER2 × 1k) + Heating ΔkWh", highlight: true },
   ]}
@@ -19,8 +19,10 @@ import { HvacEnvelopeIsland } from '../../components/calculators/domains/HvacEnv
   exampleIntro={"Illustrative SEER2 / HSPF2 Savings scenario using editable starter values:"}
   exampleInputs={["3 tons × 1,100 hrs, 13.4 → 18.0 SEER2; 35k kBTU 7.5 → 9.5 HSPF2","$0.16/kWh, $3,200 upgrade price diff."]}
   exampleOutputs={[{"text":"Total saved = 1,738 kWh/yr ($278.08/yr)","tone":"normal"},{"text":"Simple payback = 11.5 yrs","tone":"copper"}]}
-  exampleDisclaimer="Illustrative example only — replace starter numbers with your own quotes, datasheets, utility bills, or local code values."
-  limitations={["Results reflect only the assumptions and unit prices entered; local utility rates, market pricing, and material waste vary by region.","Starter values are illustrative examples only and do not represent universal U.S. prices or guaranteed financial returns."]}
+  exampleDisclaimer={"Example climate and home specs only — substitute your Manual J load report, fuel bills, equipment AHRI ratings, and blower-door data."}
+  howToSteps={["Provide your home area, utility prices, equipment ratings (SEER2/HSPF2/COP), or envelope R-values in SEER2 & HSPF2 HVAC Upgrade Savings.","Review the calculated load, balance point, or annual operating cost delta at the top of the card.","Validate sizing and refrigerant charge requirements against OEM submittals before installation."]}
+  faqs={[{"q":"How do SEER2 and HSPF2 differ from legacy SEER/HSPF?","a":"Updated 2023 DOE M1 test procedures use higher external static pressure, giving SEER2/HSPF2 ratings that reflect real-world duct resistance more closely."},{"q":"Does jumping from 15 to 20 SEER2 always pay back quickly?","a":"Payback depends heavily on local cooling hours and $/kWh rates—mild climates often recover high-tier premiums much more slowly than hot regions."}]}
+  limitations={["Preliminary HVAC and building-envelope estimate; equipment tonnage, duct static pressure, and refrigerant charge must follow ACCA Manual J/D/S and OEM instructions.","Energy savings fluctuate with local heating/cooling degree days, thermostat schedules, utility rate escalations, and air infiltration."]}
   sources={[{"label":"ACCA, ASHRAE & DOE","detail":"ACCA Manual J/D concepts, ASHRAE 62.2 ventilation rate, and DOE/EIA thermal conversions (1 therm = 100,000 BTU)."}]}
   related={[{"href":"/calculators/heat-pump-induction-payback/","title":"Heat Pump Payback","description":"Compare gas vs. heat pump & induction annual energy costs."},{"href":"/calculators/hvac-manual-j-block-load/","title":"Manual J Block Load","description":"Run a preliminary tonnage check before full Manual J."},{"href":"/calculators/hvac-flat-rate-pricing/","title":"HVAC Flat Rate Pricing","description":"Price HVAC repairs and service quotes with target margin."}]}
 >

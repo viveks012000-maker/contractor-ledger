@@ -9,6 +9,18 @@ interface RelatedLink {
   description: string;
 }
 
+interface ReferenceTable {
+  heading: string;
+  caption?: string;
+  columns: string[];
+  rows: string[][];
+}
+
+interface FaqItem {
+  q: string;
+  a: string;
+}
+
 interface Props {
   calculatorId: string;
   title: string;
@@ -25,6 +37,9 @@ interface Props {
   exampleInputs: string[];
   exampleOutputs: Array<{ text: string; tone?: 'normal' | 'copper' | 'profit' }>;
   exampleDisclaimer: string;
+  howToSteps?: string[];
+  referenceTable?: ReferenceTable;
+  faqs?: FaqItem[];
   limitations: string[];
   sources?: Array<{ label: string; detail: string }>;
   related: RelatedLink[];
@@ -46,6 +61,9 @@ const {
   exampleInputs,
   exampleOutputs,
   exampleDisclaimer,
+  howToSteps = [],
+  referenceTable,
+  faqs = [],
   limitations,
   sources = [],
   related,
@@ -63,6 +81,7 @@ const category = CALCULATOR_CATEGORIES.find(c => c.id === meta.categoryId);
   description={description}
   canonicalPath={meta.href}
   breadcrumbLabel={meta.breadcrumbLabel}
+  faqs={faqs}
 >
   <div class="max-w-container mx-auto px-4 sm:px-6 py-10 lg:py-14 space-y-10">
     <!-- Breadcrumbs -->
@@ -144,11 +163,81 @@ const category = CALCULATOR_CATEGORIES.find(c => c.id === meta.categoryId);
       </section>
     </div>
 
+    <!-- How to Use + Reference Table -->
+    {howToSteps.length > 0 && (
+      <section class="bg-surface rounded-xl border border-border-default p-6 shadow-subtle space-y-4">
+        <h2 class="text-lg font-bold font-headline text-text-primary">
+          How to Use This Calculator
+        </h2>
+        <ol class="list-decimal list-inside space-y-2 text-sm text-text-secondary leading-relaxed">
+          {howToSteps.map(step => <li>{step}</li>)}
+        </ol>
+      </section>
+    )}
+
+    {referenceTable && (
+      <section class="bg-surface rounded-xl border border-border-default p-6 shadow-subtle space-y-4">
+        <h2 class="text-lg font-bold font-headline text-text-primary">
+          {referenceTable.heading}
+        </h2>
+        {referenceTable.caption && (
+          <p class="text-xs text-text-secondary leading-relaxed">{referenceTable.caption}</p>
+        )}
+        <div class="overflow-x-auto" tabindex="0" role="region" aria-label={referenceTable.heading}>
+          <table class="w-full text-xs md:text-sm text-left">
+            <thead class="bg-canvas border-b border-border-default text-text-primary font-bold">
+              <tr>
+                {referenceTable.columns.map(col => (
+                  <th class="py-2.5 px-3 whitespace-nowrap">{col}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-border-default text-text-secondary tabular-nums">
+              {referenceTable.rows.map(row => (
+                <tr>
+                  {row.map((cell, idx) => (
+                    <td class={idx === 0 ? 'py-2.5 px-3 font-semibold text-text-primary whitespace-nowrap' : 'py-2.5 px-3'}>
+                      {cell}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    )}
+
+    <!-- Frequently Asked Questions -->
+    {faqs.length > 0 && (
+      <section class="bg-surface rounded-xl border border-border-default p-6 shadow-subtle space-y-4">
+        <h2 class="text-lg font-bold font-headline text-text-primary">
+          Frequently Asked Questions
+        </h2>
+        <div class="divide-y divide-border-default">
+          {faqs.map(item => (
+            <details class="py-3 first:pt-0 last:pb-0 group">
+              <summary class="cursor-pointer list-none flex items-center justify-between gap-4 text-sm font-semibold text-text-primary hover:text-brand-copper transition-colors">
+                <span>{item.q}</span>
+                <span class="text-text-muted group-open:rotate-45 transition-transform shrink-0 text-lg leading-none" aria-hidden="true">+</span>
+              </summary>
+              <p class="pt-2 text-sm text-text-secondary leading-relaxed">{item.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+    )}
+
     <!-- Limitations & Authoritative Sources -->
     <section class="bg-surface rounded-xl border border-border-default p-6 shadow-subtle space-y-4">
-      <h2 class="text-base font-bold font-headline text-text-primary">
-        Scope Limitations &amp; Verification Notes
-      </h2>
+      <div class="flex flex-wrap items-baseline justify-between gap-2">
+        <h2 class="text-base font-bold font-headline text-text-primary">
+          Scope Limitations &amp; Verification Notes
+        </h2>
+        <span class="text-[11px] font-medium text-text-muted">
+          Standards reviewed: Dec 2026 · U.S. customary units
+        </span>
+      </div>
       <ul class="list-disc list-inside space-y-1.5 text-xs text-text-secondary leading-relaxed">
         {limitations.map(lim => <li>{lim}</li>)}
       </ul>

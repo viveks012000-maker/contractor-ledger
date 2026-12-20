@@ -5,13 +5,13 @@ import { SolarBatteryIsland } from '../../components/calculators/domains/SolarBa
 
 <CalculatorPageShell
   calculatorId={"solar-inverter-clipping-loss"}
-  title={"Solar Inverter Clipping Loss (DC-to-AC Ratio) Calculator | Contractor Ledger"}
-  description={"Estimate annual clipping percentage and dollar loss when oversizing a DC array on an AC inverter. Transparent formula, worked example, and instant top-of-card results."}
+  title={"Solar Inverter Clipping Loss Calculator (DC/AC Ratio)"}
+  description={"Evaluate DC-to-AC oversizing ratios, peak watts clipped above inverter nameplate, and net annual energy impact for rooftop solar arrays."}
   h1={"Solar Inverter Clipping Loss (DC-to-AC Ratio) Calculator"}
   lead={"Estimate annual clipping percentage and dollar loss when oversizing a DC array on an AC inverter."}
   instructions="Adjust your project inputs below. On mobile and tablet, live results stay right at the top for instant comparison."
   formulaHeading="Calculation Methodology & Formula"
-  formulaIntro="This tool runs transparent client-side math using the equation below without hiding unit conversions or margins."
+  formulaIntro={"Solar arrays rarely hit peak STC watts outdoors due to heat and sun angle, so modest DC oversizing often increases morning/evening yield more than peak clipping loses."}
   formulas={[
     { text: "ILR = Array DC kW ÷ Inverter AC kW; Clipped kWh = Unclipped Annual kWh × Clipping Loss %", highlight: true },
   ]}
@@ -19,8 +19,10 @@ import { SolarBatteryIsland } from '../../components/calculators/domains/SolarBa
   exampleIntro={"Illustrative Solar Clipping Loss scenario using editable starter values:"}
   exampleInputs={["10 kW DC array on 7.6 kW AC inverter (ILR 1.32)","1,450 kWh/kW yield, moderate climate, $0.16/kWh"]}
   exampleOutputs={[{"text":"Estimated clipping ≈ 0.7%–1.3% (150–200 kWh/yr)","tone":"normal"},{"text":"Value of clipped kWh ≈ $24–$32/yr","tone":"copper"}]}
-  exampleDisclaimer="Illustrative example only — replace starter numbers with your own quotes, datasheets, utility bills, or local code values."
-  limitations={["Results reflect only the assumptions and unit prices entered; local utility rates, market pricing, and material waste vary by region.","Starter values are illustrative examples only and do not represent universal U.S. prices or guaranteed financial returns."]}
+  exampleDisclaimer={"Starter array and tariff inputs are illustrative — replace them with your module datasheet, utility export rate, and local ASHRAE design temperature."}
+  howToSteps={["Input panel specs, battery usable capacity, inverter limits, or utility rates into Solar Inverter Clipping Loss Calculator (DC/AC Ratio).","Inspect the primary output card for voltage margins, annual yield impact, or net payback.","Cross-check against manufacturer datasheets and your utility interconnection tariff before buying hardware."]}
+  faqs={[{"q":"Is a 1.2 to 1.35 DC-to-AC ratio normal for solar?","a":"Yes—moderate oversizing keeps inverters working closer to peak efficiency during shoulder hours and cloudy skies with minimal annual clipping loss."},{"q":"Does inverter clipping damage solar panels or inverters?","a":"No—grid-tie inverters simply shift the operating point along the module IV curve to hold output at their continuous AC rating safely."}]}
+  limitations={["Preliminary solar and storage model; site shade analysis, utility interconnection rules, and NEC 690/705/706 compliance require qualified design review.","Actual annual output and battery cycle life depend on inverter clipping, ambient temperature, depth-of-discharge policy, and utility rate changes."]}
   sources={[{"label":"NFPA 70 (NEC) & DOE/NREL","detail":"NEC 690.7 cold-weather Voc limits, Chapter 9 Tables 8/9, and utility tariff structures."}]}
   related={[{"href":"/calculators/nem-3-solar-battery-payback/","title":"NEM 3.0 Solar + Battery","description":"Compare solar-only vs. battery self-consumption payback."},{"href":"/calculators/solar-string-voc-sizing/","title":"Cold-Weather String Voc","description":"Check maximum series modules against inverter DC limits."},{"href":"/calculators/off-grid-wire-battery/","title":"Off-Grid Wire & Battery","description":"Plan DC battery capacity and NEC Table 8 voltage drop."}]}
 >

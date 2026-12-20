@@ -5,13 +5,13 @@ import { FramingSiteworkIsland } from '../../components/calculators/domains/Fram
 
 <CalculatorPageShell
   calculatorId={"rebar-weight-lap-splice"}
-  title={"Rebar Weight, Lap Splice & Stirrup Spacing Calculator | Contractor Ledger"}
-  description={"Estimate stock bar counts including lap splice overlap, total tonnage, cost, and beam stirrups. Transparent formula, worked example, and instant top-of-card results."}
+  title={"Rebar Weight, Lap Splice & Stirrup Spacing Calc"}
+  description={"Calculate total rebar linear feet, tonnage/pounds for #3–#8 bars, bar counts from spacing, and rough lap-splice overlap allowances."}
   h1={"Rebar Weight, Lap Splice & Stirrup Spacing Calculator"}
   lead={"Estimate stock bar counts including lap splice overlap, total tonnage, cost, and beam stirrups."}
   instructions="Adjust your project inputs below. On mobile and tablet, live results stay right at the top for instant comparison."
   formulaHeading="Calculation Methodology & Formula"
-  formulaIntro="This tool runs transparent client-side math using the equation below without hiding unit conversions or margins."
+  formulaIntro={"Adding bar-diameter lap multiples (e.g., 40× bar diameter) ensures quotes account for splice overlaps and bends instead of net span length alone."}
   formulas={[
     { text: "Effective Bar Gain = Stock ft − (Dia. × Multiplier ÷ 12); Bars = ceil(Run ft ÷ Gain)", highlight: true },
   ]}
@@ -19,8 +19,10 @@ import { FramingSiteworkIsland } from '../../components/calculators/domains/Fram
   exampleIntro={"Illustrative Rebar & Lap Splice scenario using editable starter values:"}
   exampleInputs={["#4 rebar, 240 LF net, 20 ft stock, 40d lap (20\")"]}
   exampleOutputs={[{"text":"14 bars needed, 187 lbs (0.094 tons)","tone":"copper"}]}
-  exampleDisclaimer="Illustrative example only — replace starter numbers with your own quotes, datasheets, utility bills, or local code values."
-  limitations={["Preliminary planning and educational estimate only — not a stamped engineering design, permit approval, tax return, or code-compliance certificate.","Verify applicable local code editions, manufacturer datasheets, and site-specific conditions with a licensed professional before acting."]}
+  exampleDisclaimer={"Editable takeoff dimensions — verify spans, lumber grades, soil bearing capacity, drainage slope, and local snow/wind loads before ordering."}
+  howToSteps={["Enter field-measured dimensions, spacing, depth, or slope parameters in Rebar Weight, Lap Splice & Stirrup Spacing.","Check the headline quantity, span status, or tonnage estimate inside the result panel.","Confirm cutting layout, soil/footing depth, and structural connections with local building code officials."]}
+  faqs={[{"q":"How many pounds per foot is #4 rebar?","a":"Standard ASTM #4 (1/2\") deformed rebar weighs approximately 0.668 lb per linear foot; #5 (5/8\") weighs about 1.043 lb/ft."},{"q":"Does a standard lap-splice rule fit every concrete footing?","a":"No—required splice length depends on concrete psi, epoxy coating, bar spacing, and seismic design category; follow structural engineer drawings."}]}
+  limitations={["Material quantity and preliminary IRC table screening only; not stamped structural engineering or site civil design.","Actual waste, fastener counts, frost depth, and compaction requirements depend on cutting layout, species grade, and county building amendments."]}
   sources={[{"label":"IRC (2021 / 2024)","detail":"IRC Table R507.6 deck joist spans, Section R311.7 stair geometry, Section R806.2 attic ventilation, and ASTM rebar weights."}]}
   related={[{"href":"/calculators/deck-material-cost/","title":"Deck Material & Cost","description":"Estimate deck boards, fasteners, and contractor bid price."},{"href":"/calculators/concrete-quantity-cost/","title":"Concrete Quantity & Cost","description":"Calculate cubic yards, bags, and ready-mix pricing."},{"href":"/calculators/roofing-estimate/","title":"Roofing Estimate","description":"Compute sloped roof area, squares, and installation bid."}]}
 >

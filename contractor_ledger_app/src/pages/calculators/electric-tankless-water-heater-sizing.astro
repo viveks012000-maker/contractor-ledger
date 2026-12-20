@@ -5,13 +5,13 @@ import { HvacEnvelopeIsland } from '../../components/calculators/domains/HvacEnv
 
 <CalculatorPageShell
   calculatorId={"electric-tankless-water-heater-sizing"}
-  title={"Electric Tankless Water Heater GPM, Temp Rise & Breaker Load Calculator | Contractor Ledger"}
-  description={"Calculate required kW, total amps, and 40A double-pole breaker count from GPM and temperature rise. Transparent formula, worked example, and instant top-of-card results."}
+  title={"Electric Tankless Water Heater GPM & Breaker Calc"}
+  description={"Calculate required kW, peak 240V amperes, and number of dedicated double-pole breakers for electric tankless water heaters by temp rise."}
   h1={"Electric Tankless Water Heater GPM, Temp Rise & Breaker Load Calculator"}
   lead={"Calculate required kW, total amps, and 40A double-pole breaker count from GPM and temperature rise."}
   instructions="Adjust your project inputs below. On mobile and tablet, live results stay right at the top for instant comparison."
   formulaHeading="Calculation Methodology & Formula"
-  formulaIntro="This tool runs transparent client-side math using the equation below without hiding unit conversions or margins."
+  formulaIntro={"Heating water uses exact physics: Required kW = (GPM × ΔT°F × 500) ÷ (3,412 × efficiency), revealing why cold northern inlet water drives huge breaker counts."}
   formulas={[
     { text: "kW = (500 × GPM × ΔT) ÷ (3,412.14 × Efficiency); Amps = (kW × 1,000) ÷ Volts", highlight: true },
   ]}
@@ -19,8 +19,10 @@ import { HvacEnvelopeIsland } from '../../components/calculators/domains/HvacEnv
   exampleIntro={"Illustrative Electric Tankless Sizing scenario using editable starter values:"}
   exampleInputs={["3.5 GPM, 50°F inlet → 115°F outlet (65°F ΔT)","240V, 99% element efficiency"]}
   exampleOutputs={[{"text":"Power = 33.7 kW (140.3 A → four 40A circuits)","tone":"copper"}]}
-  exampleDisclaimer="Illustrative example only — replace starter numbers with your own quotes, datasheets, utility bills, or local code values."
-  limitations={["Preliminary planning and educational estimate only — not a stamped engineering design, permit approval, tax return, or code-compliance certificate.","Verify applicable local code editions, manufacturer datasheets, and site-specific conditions with a licensed professional before acting."]}
+  exampleDisclaimer={"Example climate and home specs only — substitute your Manual J load report, fuel bills, equipment AHRI ratings, and blower-door data."}
+  howToSteps={["Provide your home area, utility prices, equipment ratings (SEER2/HSPF2/COP), or envelope R-values in Electric Tankless Water Heater GPM & Breaker.","Review the calculated load, balance point, or annual operating cost delta at the top of the card.","Validate sizing and refrigerant charge requirements against OEM submittals before installation."]}
+  faqs={[{"q":"Why do whole-house electric tankless units often need 200A–320A service?","a":"Instantaneously raising 4+ GPM from 45°F groundwater to 120°F demands ~27–36 kW (112–150A at 240V), often forcing a panel or service upgrade."},{"q":"What is a typical shower temperature rise in winter?","a":"With 50°F incoming cold water and a 120°F setpoint, temperature rise is 70°F—cutting achievable GPM sharply compared with mild-climate inlet water."}]}
+  limitations={["Preliminary HVAC and building-envelope estimate; equipment tonnage, duct static pressure, and refrigerant charge must follow ACCA Manual J/D/S and OEM instructions.","Energy savings fluctuate with local heating/cooling degree days, thermostat schedules, utility rate escalations, and air infiltration."]}
   sources={[{"label":"ACCA, ASHRAE & DOE","detail":"ACCA Manual J/D concepts, ASHRAE 62.2 ventilation rate, and DOE/EIA thermal conversions (1 therm = 100,000 BTU)."}]}
   related={[{"href":"/calculators/heat-pump-induction-payback/","title":"Heat Pump Payback","description":"Compare gas vs. heat pump & induction annual energy costs."},{"href":"/calculators/hvac-manual-j-block-load/","title":"Manual J Block Load","description":"Run a preliminary tonnage check before full Manual J."},{"href":"/calculators/hvac-flat-rate-pricing/","title":"HVAC Flat Rate Pricing","description":"Price HVAC repairs and service quotes with target margin."}]}
 >

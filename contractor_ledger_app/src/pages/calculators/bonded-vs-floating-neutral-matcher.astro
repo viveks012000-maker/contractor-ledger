@@ -5,13 +5,13 @@ import { GeneratorsBackupIsland } from '../../components/calculators/domains/Gen
 
 <CalculatorPageShell
   calculatorId={"bonded-vs-floating-neutral-matcher"}
-  title={"Bonded vs. Floating Neutral Generator & Transfer Switch Matcher Calculator | Contractor Ledger"}
-  description={"Avoid duplicate ground-neutral bonds and GFCI nuisance trips by matching generator neutral to switch type. Transparent formula, worked example, and instant top-of-card results."}
+  title={"Bonded vs. Floating Neutral Generator Matcher"}
+  description={"Match portable generator neutral-ground bonding against 2-pole or 3-pole transfer switches and interlock kits to avoid GFCI nuisance trips."}
   h1={"Bonded vs. Floating Neutral Generator & Transfer Switch Matcher Calculator"}
   lead={"Avoid duplicate ground-neutral bonds and GFCI nuisance trips by matching generator neutral to switch type."}
   instructions="Adjust your project inputs below. On mobile and tablet, live results stay right at the top for instant comparison."
   formulaHeading="Calculation Methodology & Formula"
-  formulaIntro="This tool runs transparent client-side math using the equation below without hiding unit conversions or margins."
+  formulaIntro={"A separately derived system (3-pole switched neutral) needs a bonded generator neutral, whereas standard panel interlocks require a floating neutral to avoid parallel ground paths."}
   formulas={[
     { text: "Non-switching 2-pole / interlock → Floating neutral; 3-pole SDS / standalone cords → Bonded neutral", highlight: true },
   ]}
@@ -19,8 +19,10 @@ import { GeneratorsBackupIsland } from '../../components/calculators/domains/Gen
   exampleIntro={"Illustrative Neutral Bond Matcher scenario using editable starter values:"}
   exampleInputs={["Floating neutral generator + Interlock kit"]}
   exampleOutputs={[{"text":"Status: MATCH — keeps single bond at main panel","tone":"copper"}]}
-  exampleDisclaimer="Illustrative example only — replace starter numbers with your own quotes, datasheets, utility bills, or local code values."
-  limitations={["Preliminary planning and educational estimate only — not a stamped engineering design, permit approval, tax return, or code-compliance certificate.","Verify applicable local code editions, manufacturer datasheets, and site-specific conditions with a licensed professional before acting."]}
+  exampleDisclaimer={"Illustrative equipment load inputs — confirm running watts, starting LRA, fuel supply pressure, and transfer-switch bonding from nameplates."}
+  howToSteps={["Enter nameplate electrical ratings, runtimes, pipe/conduit runs, or fuel reserves into Bonded vs. Floating Neutral Generator.","Check the highlighted pass/fail or sizing metric in the dark result panel.","Verify final transfer-switch configuration, grounding/neutral bond, and fuel clearance with a licensed pro."]}
+  faqs={[{"q":"Why does my generator GFCI trip immediately when plugged into my house?","a":"A double neutral-ground bond—one in the main panel and one in the generator—splits return current onto the ground wire and trips GFCI protection."},{"q":"Should you ever lift a ground pin to stop a GFCI trip?","a":"Never remove or bypass equipment grounding pins; match the generator neutral bonding configuration correctly per OEM instructions and a licensed electrician."}]}
+  limitations={["Educational backup-power screening only; portable generators must run outdoors at least 20 ft from openings (CPSC CO guidance) and connect via listed transfer gear to prevent backfeeding.","Gas piping, raceway fill, and surge protection selections must be verified against adopted NFPA 54/70 codes and local inspector requirements."]}
   sources={[{"label":"CPSC, NFPA 54 & NEC","detail":"CPSC 20-ft CO clearance & anti-backfeed rules, NFPA 54 gas piping, Chapter 9 Tables 1/4/5, and UL 1449."}]}
   related={[{"href":"/calculators/generator-surge-sizing/","title":"Generator Surge Sizing","description":"Compare running watts, VA, and motor starting inrush."},{"href":"/calculators/backup-battery-runtime/","title":"Backup Battery Runtime","description":"Estimate battery runtime for outage essentials and medical loads."},{"href":"/calculators/job-pricing/","title":"Job Pricing Calculator","description":"Price contractor bids using cost-divided gross margin math."}]}
 >

@@ -5,13 +5,13 @@ import { SolarBatteryIsland } from '../../components/calculators/domains/SolarBa
 
 <CalculatorPageShell
   calculatorId={"solar-battery-rebates-srec-net-cost"}
-  title={"Solar + Battery Net Cost After State Rebates, Incentives & SRECs Calculator | Contractor Ledger"}
-  description={"Model net solar cost with state rebates, utility battery incentives, confirmed tax credits, and SRECs. Transparent formula, worked example, and instant top-of-card results."}
+  title={"Solar + Battery Net Cost After Rebates & SRECs"}
+  description={"Model net installed solar and storage cost after verified state rebates, utility upfront incentives, SREC revenue, and optional tax credits."}
   h1={"Solar + Battery Net Cost After State Rebates, Incentives & SRECs Calculator"}
   lead={"Model net solar cost with state rebates, utility battery incentives, confirmed tax credits, and SRECs."}
   instructions="Adjust your project inputs below. On mobile and tablet, live results stay right at the top for instant comparison."
   formulaHeading="Calculation Methodology & Formula"
-  formulaIntro="This tool runs transparent client-side math using the equation below without hiding unit conversions or margins."
+  formulaIntro={"Deducting verified point-of-sale rebates first reduces the remaining cost basis before applying ongoing performance payments or eligible incentives."}
   formulas={[
     { text: "Net After SRECs = (Gross Cost − Rebates − Confirmed Credit) − (MWh/yr × SREC Price × Years)", highlight: true },
   ]}
@@ -19,8 +19,10 @@ import { SolarBatteryIsland } from '../../components/calculators/domains/SolarBa
   exampleIntro={"Illustrative Solar Net Cost & SRECs scenario using editable starter values:"}
   exampleInputs={["$34k gross, $2k state, $3k utility, 0% federal credit","10.5 MWh/yr × $40 SREC × 10 yrs"]}
   exampleOutputs={[{"text":"Net upfront = $29,000","tone":"normal"},{"text":"Effective net after SRECs = $24,800","tone":"copper"}]}
-  exampleDisclaimer="Illustrative example only — replace starter numbers with your own quotes, datasheets, utility bills, or local code values."
-  limitations={["Results reflect only the assumptions and unit prices entered; local utility rates, market pricing, and material waste vary by region.","Starter values are illustrative examples only and do not represent universal U.S. prices or guaranteed financial returns."]}
+  exampleDisclaimer={"Starter array and tariff inputs are illustrative — replace them with your module datasheet, utility export rate, and local ASHRAE design temperature."}
+  howToSteps={["Input panel specs, battery usable capacity, inverter limits, or utility rates into Solar + Battery Net Cost After Rebates & SRECs.","Inspect the primary output card for voltage margins, annual yield impact, or net payback.","Cross-check against manufacturer datasheets and your utility interconnection tariff before buying hardware."]}
+  faqs={[{"q":"Are SREC prices guaranteed over 10–15 years?","a":"No—Solar Renewable Energy Credit prices fluctuate based on state RPS supply, demand, and legislative changes unless locked into a fixed contract."},{"q":"Do utility rebates reduce federal or state tax-credit basis?","a":"Direct price reductions and certain rebates typically lower the eligible installed basis—confirm exact treatment with a qualified tax advisor."}]}
+  limitations={["Preliminary solar and storage model; site shade analysis, utility interconnection rules, and NEC 690/705/706 compliance require qualified design review.","Actual annual output and battery cycle life depend on inverter clipping, ambient temperature, depth-of-discharge policy, and utility rate changes."]}
   sources={[{"label":"NFPA 70 (NEC) & DOE/NREL","detail":"NEC 690.7 cold-weather Voc limits, Chapter 9 Tables 8/9, and utility tariff structures."}]}
   related={[{"href":"/calculators/nem-3-solar-battery-payback/","title":"NEM 3.0 Solar + Battery","description":"Compare solar-only vs. battery self-consumption payback."},{"href":"/calculators/solar-string-voc-sizing/","title":"Cold-Weather String Voc","description":"Check maximum series modules against inverter DC limits."},{"href":"/calculators/off-grid-wire-battery/","title":"Off-Grid Wire & Battery","description":"Plan DC battery capacity and NEC Table 8 voltage drop."}]}
 >

@@ -5,13 +5,13 @@ import { GeneratorsBackupIsland } from '../../components/calculators/domains/Gen
 
 <CalculatorPageShell
   calculatorId={"sump-pump-battery-backup-runtime"}
-  title={"Sump Pump Battery Backup Runtime Calculator | Contractor Ledger"}
-  description={"Estimate pump cycles and storm-outage runtime hours from deep-cycle Ah and duty frequency. Transparent formula, worked example, and instant top-of-card results."}
+  title={"Sump Pump Battery Backup Runtime Calculator"}
+  description={"Estimate backup battery hours and total storm cycles for DC or inverter-fed AC sump pumps using duty cycle, cycle length, and usable amp-hours."}
   h1={"Sump Pump Battery Backup Runtime Calculator"}
   lead={"Estimate pump cycles and storm-outage runtime hours from deep-cycle Ah and duty frequency."}
   instructions="Adjust your project inputs below. On mobile and tablet, live results stay right at the top for instant comparison."
   formulaHeading="Calculation Methodology & Formula"
-  formulaIntro="This tool runs transparent client-side math using the equation below without hiding unit conversions or margins."
+  formulaIntro={"Pumps draw far more power per hour during continuous storms than idle standbys, so modeling cycles per hour and pump wattage gives realistic flood-protection windows."}
   formulas={[
     { text: "Wh/Cycle = Watts × (Seconds ÷ 3,600); Total Cycles = floor(Effective Wh ÷ Wh/Cycle)", highlight: true },
   ]}
@@ -19,8 +19,10 @@ import { GeneratorsBackupIsland } from '../../components/calculators/domains/Gen
   exampleIntro={"Illustrative Sump Pump Backup scenario using editable starter values:"}
   exampleInputs={["100Ah @ 12V AGM (50% DoD), 85% inverter eff.","400W pump, 20 sec/cycle, 12 cycles/hr"]}
   exampleOutputs={[{"text":"Effective energy = 510 Wh (2.22 Wh/cycle)","tone":"normal"},{"text":"Runtime ≈ 19.1 hrs (229 cycles)","tone":"copper"}]}
-  exampleDisclaimer="Illustrative example only — replace starter numbers with your own quotes, datasheets, utility bills, or local code values."
-  limitations={["Results reflect only the assumptions and unit prices entered; local utility rates, market pricing, and material waste vary by region.","Starter values are illustrative examples only and do not represent universal U.S. prices or guaranteed financial returns."]}
+  exampleDisclaimer={"Illustrative equipment load inputs — confirm running watts, starting LRA, fuel supply pressure, and transfer-switch bonding from nameplates."}
+  howToSteps={["Enter nameplate electrical ratings, runtimes, pipe/conduit runs, or fuel reserves into Sump Pump Battery Backup Runtime.","Check the highlighted pass/fail or sizing metric in the dark result panel.","Verify final transfer-switch configuration, grounding/neutral bond, and fuel clearance with a licensed pro."]}
+  faqs={[{"q":"How long does a marine deep-cycle battery run a sump pump?","a":"Runtime varies heavily with storm cycle frequency and head height—a typical 100Ah 12V lead-acid battery provides roughly 50Ah usable energy (~600 Wh)."},{"q":"Why add a water-powered backup alongside batteries?","a":"Multi-day storm outages can drain batteries during constant cycling; combining DC backup with municipal water backup eliminates battery runtime limits where permitted."}]}
+  limitations={["Educational backup-power screening only; portable generators must run outdoors at least 20 ft from openings (CPSC CO guidance) and connect via listed transfer gear to prevent backfeeding.","Gas piping, raceway fill, and surge protection selections must be verified against adopted NFPA 54/70 codes and local inspector requirements."]}
   sources={[{"label":"CPSC, NFPA 54 & NEC","detail":"CPSC 20-ft CO clearance & anti-backfeed rules, NFPA 54 gas piping, Chapter 9 Tables 1/4/5, and UL 1449."}]}
   related={[{"href":"/calculators/generator-surge-sizing/","title":"Generator Surge Sizing","description":"Compare running watts, VA, and motor starting inrush."},{"href":"/calculators/backup-battery-runtime/","title":"Backup Battery Runtime","description":"Estimate battery runtime for outage essentials and medical loads."},{"href":"/calculators/bonded-vs-floating-neutral-matcher/","title":"Neutral Bond Matcher","description":"Match bonded vs. floating generator neutral to your switch."}]}
 >

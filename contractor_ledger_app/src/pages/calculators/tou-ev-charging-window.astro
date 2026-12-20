@@ -5,13 +5,13 @@ import { EvChargingIsland } from '../../components/calculators/domains/EvChargin
 
 <CalculatorPageShell
   calculatorId={"tou-ev-charging-window"}
-  title={"Time-of-Use (TOU) Super-Off-Peak EV Charging Window Calculator | Contractor Ledger"}
-  description={"See if overnight EV charging fits inside your off-peak utility window and measure peak spillover costs. Transparent formula, worked example, and instant top-of-card results."}
+  title={"TOU Off-Peak EV Charging Window & Savings Calculator"}
+  description={"Check if daily EV charging finishes inside your utility super-off-peak Time-of-Use window and quantify expensive peak spillover kWh."}
   h1={"Time-of-Use (TOU) Super-Off-Peak EV Charging Window Calculator"}
   lead={"See if overnight EV charging fits inside your off-peak utility window and measure peak spillover costs."}
   instructions="Adjust your project inputs below. On mobile and tablet, live results stay right at the top for instant comparison."
   formulaHeading="Calculation Methodology & Formula"
-  formulaIntro="This tool runs transparent client-side math using the equation below without hiding unit conversions or margins."
+  formulaIntro={"By comparing total wall kWh needed against the maximum kWh deliverable during off-peak hours, the calculator isolates spilled energy billed at peak rates."}
   formulas={[
     { text: "Annual Savings = (All-Peak Cost − [Off-Peak kWh × Off-Peak Rate + Spillover × Peak Rate]) × Days", highlight: true },
   ]}
@@ -19,8 +19,10 @@ import { EvChargingIsland } from '../../components/calculators/domains/EvChargin
   exampleIntro={"Illustrative TOU EV Window scenario using editable starter values:"}
   exampleInputs={["18 kWh/day battery, 7.7 kW EVSE, 90% eff.","6-hour window, $0.08 off-peak vs $0.34 peak"]}
   exampleOutputs={[{"text":"Wall kWh = 20 kWh (fits 100% in 46.2 kWh window)","tone":"normal"},{"text":"Annual savings (260 days) = $1,352.00","tone":"copper"}]}
-  exampleDisclaimer="Illustrative example only — replace starter numbers with your own quotes, datasheets, utility bills, or local code values."
-  limitations={["Results reflect only the assumptions and unit prices entered; local utility rates, market pricing, and material waste vary by region.","Starter values are illustrative examples only and do not represent universal U.S. prices or guaranteed financial returns."]}
+  exampleDisclaimer={"Values shown are starter EV assumptions — substitute your utility tariff, vehicle EPA/winter efficiency, and electrician quote."}
+  howToSteps={["Enter your actual vehicle battery capacity, daily energy or mileage target, and local utility rate into TOU Off-Peak EV Charging Window & Savings.","Review the top-of-card summary metrics for charging feasibility, energy draw, or lifecycle savings.","Compare scenarios by adjusting efficiency, breaker rating, or TOU window assumptions before scheduling installation."]}
+  faqs={[{"q":"What happens if my EV does not finish during the off-peak window?","a":"Any remaining kWh charged after the window closes is billed at shoulder or peak rates unless you cap charge amperage or schedule stops on your EVSE."},{"q":"Should I include charging efficiency losses in TOU math?","a":"Yes—utilities bill wall kWh drawn from the meter, so dividing battery kWh needed by ~90% Level 2 efficiency avoids underestimating charging time."}]}
+  limitations={["Preliminary EV planning estimate only; final circuit protection, load-management listing, and permit drawings require a licensed electrician.","Cold-weather efficiency, charging curves, and EMS compatibility vary by vehicle make, charger firmware, and ambient conditions."]}
   sources={[{"label":"NFPA 70 (NEC)","detail":"Article 625 (EVSE continuous loads & EMS 625.42), Table 310.16, and Article 220."}]}
   related={[{"href":"/calculators/electrical-panel-load/","title":"Electrical Panel Load Check","description":"Check dwelling 240V service capacity under NEC 220.82/220.83."},{"href":"/calculators/ev-continuous-load-breaker-wire/","title":"EV Breaker & Wire Derating","description":"Verify 125% continuous load breaker and wire sizing."},{"href":"/calculators/job-pricing/","title":"Job Pricing Calculator","description":"Price contractor bids using cost-divided gross margin math."}]}
 >

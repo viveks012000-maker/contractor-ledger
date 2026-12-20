@@ -5,13 +5,13 @@ import { NecEngineeringIsland } from '../../components/calculators/domains/NecEn
 
 <CalculatorPageShell
   calculatorId={"nec-ampacity-derating"}
-  title={"NEC Ambient Temperature & Bundled Conductor Ampacity Derating Calculator | Contractor Ledger"}
-  description={"Apply Table 310.15(B)(1) ambient and (C)(1) bundle factors to Table 310.16 copper conductors. Transparent formula, worked example, and instant top-of-card results."}
+  title={"NEC 310.15 Ambient Temp & Bundle Derating Calc"}
+  description={"Apply NEC Table 310.15(B)(1) ambient temperature and Table 310.15(C)(1) bundling adjustment factors to 60°C, 75°C, and 90°C copper wire."}
   h1={"NEC Ambient Temperature & Bundled Conductor Ampacity Derating Calculator"}
   lead={"Apply Table 310.15(B)(1) ambient and (C)(1) bundle factors to Table 310.16 copper conductors."}
   instructions="Adjust your project inputs below. On mobile and tablet, live results stay right at the top for instant comparison."
   formulaHeading="Calculation Methodology & Formula"
-  formulaIntro="This tool runs transparent client-side math using the equation below without hiding unit conversions or margins."
+  formulaIntro={"Starting from the 90°C THHN column lets conductors absorb high rooftop heat or conduit bundling before verifying termination limits at 75°C lugs."}
   formulas={[
     { text: "Allowable A = min(Base Table A × Temp Factor × Bundle Factor, Terminal Limit A)", highlight: true },
   ]}
@@ -19,8 +19,10 @@ import { NecEngineeringIsland } from '../../components/calculators/domains/NecEn
   exampleIntro={"Illustrative NEC Ampacity Derating scenario using editable starter values:"}
   exampleInputs={["8 AWG Cu THHN (90°C = 55A), 75°C terminal (50A)","45°C ambient (0.87×), 6 CCCs (0.80×)"]}
   exampleOutputs={[{"text":"Derated = 38.28 A (under 50A terminal cap)","tone":"copper"}]}
-  exampleDisclaimer="Illustrative example only — replace starter numbers with your own quotes, datasheets, utility bills, or local code values."
-  limitations={["Preliminary planning and educational estimate only — not a stamped engineering design, permit approval, tax return, or code-compliance certificate.","Verify applicable local code editions, manufacturer datasheets, and site-specific conditions with a licensed professional before acting."]}
+  exampleDisclaimer={"Reference screening inputs only — confirm adopted NEC edition, terminal temperature ratings, and local amendments with your AHJ."}
+  howToSteps={["Select your conductor gauge, insulation rating, equipment HP/kVA, or circuit count inside NEC 310.15 Ambient Temp & Bundle Derating.","Read the computed compliance margin, ampacity, or protective-device range in the result card.","Have a licensed electrician or PE verify local code edition, terminations, and listing limits prior to energizing."]}
+  faqs={[{"q":"Can I use the 90°C column for ampacity derating with 75°C breakers?","a":"Yes—you may derate from 90°C for THHN/THWN-2 insulation, provided the final adjusted ampacity does not exceed the 75°C terminal rating."},{"q":"Do equipment grounding conductors count toward conduit bundling?","a":"No—under NEC 310.15(C)(1), equipment grounds and neutral conductors carrying only unbalanced current normally do not count as current-carrying conductors."}]}
+  limitations={["Preliminary NEC table lookup and engineering screening tool; not a stamped PE study, arc-flash label, or permit-ready electrical plan.","Field conditions including continuous loads, parallel conductors, harmonic currents, and local utility rules can alter minimum conductor or OCPD sizes."]}
   sources={[{"label":"NFPA 70 (NEC) & NFPA 70E","detail":"Tables 314.16(B), 250.66, 250.122, 310.16, 310.15(B)(1)/(C)(1), 430.248/250, 450.3(B), 705.12, and 70E PPE categories."}]}
   related={[{"href":"/calculators/electrical-panel-load/","title":"Electrical Panel Load Check","description":"Preliminary NEC Article 220 dwelling service demand check."},{"href":"/calculators/ac-voltage-drop-nec/","title":"AC Voltage Drop (NEC)","description":"Size conductors for 1-phase or 3-phase voltage drop limits."},{"href":"/calculators/conduit-fill-raceway-sizing/","title":"Conduit Fill Sizing","description":"Check THHN/THWN-2 wire fill inside EMT and PVC Sch 40."}]}
 >

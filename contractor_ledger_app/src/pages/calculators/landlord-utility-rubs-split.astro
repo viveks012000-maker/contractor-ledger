@@ -5,13 +5,13 @@ import { RealEstateIncentivesIsland } from '../../components/calculators/domains
 
 <CalculatorPageShell
   calculatorId={"landlord-utility-rubs-split"}
-  title={"Landlord Utility Sub-Metering & RUBS Split Calculator | Contractor Ledger"}
-  description={"Allocate master-metered multifamily utility bills by weighted square footage and occupancy. Transparent formula, worked example, and instant top-of-card results."}
+  title={"Landlord Utility Sub-Metering & RUBS Split Calc"}
+  description={"Allocate master-metered water, trash, or gas bills across tenants using square footage, occupant count, or equal unit-ratio RUBS formulas."}
   h1={"Landlord Utility Sub-Metering & RUBS Split Calculator"}
   lead={"Allocate master-metered multifamily utility bills by weighted square footage and occupancy."}
   instructions="Adjust your project inputs below. On mobile and tablet, live results stay right at the top for instant comparison."
   formulaHeading="Calculation Methodology & Formula"
-  formulaIntro="This tool runs transparent client-side math using the equation below without hiding unit conversions or margins."
+  formulaIntro={"Subtracting an optional common-area landlord share before dividing remaining costs proportionally reduces billing disputes and verifies local RUBS compliance."}
   formulas={[
     { text: "Unit Share = w_sqft × (Unit SqFt ÷ Total SqFt) + (1 − w_sqft) × (Unit Occ ÷ Total Occ)", highlight: true },
   ]}
@@ -19,8 +19,10 @@ import { RealEstateIncentivesIsland } from '../../components/calculators/domains
   exampleIntro={"Illustrative RUBS Utility Split scenario using editable starter values:"}
   exampleInputs={["$1,850 bill, 10% common deduction, 50/50 weight, 1,050/8,400 sq ft"]}
   exampleOutputs={[{"text":"Billable pool = $1,665 → Unit share 11.81% ($196.56/mo)","tone":"copper"}]}
-  exampleDisclaimer="Illustrative example only — replace starter numbers with your own quotes, datasheets, utility bills, or local code values."
-  limitations={["Results reflect only the assumptions and unit prices entered; local utility rates, market pricing, and material waste vary by region.","Starter values are illustrative examples only and do not represent universal U.S. prices or guaranteed financial returns."]}
+  exampleDisclaimer={"Illustrative underwriting inputs — replace with actual lender quotes, tax bracket, CPA schedules, and active state rebate portal caps."}
+  howToSteps={["Plug in your deal purchase price, financing terms, utility spend, or subcontractor bids inside Landlord Utility Sub-Metering & RUBS Split.","Compare net cash flow, DSCR, tax shield, or stacked rebate totals right in the summary card.","Verify lender covenants, tax filings, and state rebate reservations before closing or purchasing equipment."]}
+  faqs={[{"q":"Is RUBS utility billing legal in every U.S. state?","a":"No—some cities and states restrict ratio utility billing or require written lease disclosures, caps, or direct sub-metering; check local landlord-tenant statutes."},{"q":"Which RUBS allocation factor is fairest for water?","a":"Occupant count often correlates more closely with water/sewer usage than floor area, while square footage tends to reflect space-heating loads better."}]}
+  limitations={["Financial screening estimate only; not tax, legal, appraisal, or investment advice.","Tax rules (including IRC § 168(k) bonus depreciation) and state-administered HOMES/HEAR incentives depend on acquisition dates, income tiers, and active program funding."]}
   sources={[{"label":"IRS OBBBA / DOE (2026)","detail":"IRC § 168(k) 100% bonus depreciation (post-Jan 19, 2025; Notice 2026-11) and DOE state-administered HOMES/HEAR caps."}]}
   related={[{"href":"/calculators/project-estimate/","title":"Project Estimate Ledger","description":"Build itemized rehab and contractor project bids."},{"href":"/calculators/construction-cash-flow/","title":"Construction Cash Flow","description":"Project inflows, draw delays, and working capital gaps."},{"href":"/calculators/profit-margin/","title":"Profit Margin Calculator","description":"Verify gross margin vs. markup on project pricing."}]}
 >

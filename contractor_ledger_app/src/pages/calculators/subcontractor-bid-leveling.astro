@@ -5,13 +5,13 @@ import { RealEstateIncentivesIsland } from '../../components/calculators/domains
 
 <CalculatorPageShell
   calculatorId={"subcontractor-bid-leveling"}
-  title={"Subcontractor Bid Leveling & Scope-Gap Comparison Calculator | Contractor Ledger"}
-  description={"Normalize up to 3 subcontractor quotes by adding missing scope exclusions and contingency evenly. Transparent formula, worked example, and instant top-of-card results."}
+  title={"Subcontractor Bid Leveling & Scope-Gap Calculator"}
+  description={"Normalize up to three subcontractor bids by adding missing scope allowances, exclusions, and schedule adjustments for apples-to-apples comparison."}
   h1={"Subcontractor Bid Leveling & Scope-Gap Comparison Calculator"}
   lead={"Normalize up to 3 subcontractor quotes by adding missing scope exclusions and contingency evenly."}
   instructions="Adjust your project inputs below. On mobile and tablet, live results stay right at the top for instant comparison."
   formulaHeading="Calculation Methodology & Formula"
-  formulaIntro="This tool runs transparent client-side math using the equation below without hiding unit conversions or margins."
+  formulaIntro={"The lowest raw bid frequently omits permits, disposal, or mobilization—adding dollarized scope gaps reveals the true adjusted total before award."}
   formulas={[
     { text: "Adjusted Bid = (Base Price + Missing Scope Exclusions) × (1 + Contingency %)", highlight: true },
   ]}
@@ -19,8 +19,10 @@ import { RealEstateIncentivesIsland } from '../../components/calculators/domains
   exampleIntro={"Illustrative Sub Bid Leveling scenario using editable starter values:"}
   exampleInputs={["Bid A $42k + $5.5k excl., Bid B $45.5k + $800 excl., Bid C $48.2k"]}
   exampleOutputs={[{"text":"Lowest leveled bid: Bid B ($48,615 w/ 5% contingency)","tone":"copper"}]}
-  exampleDisclaimer="Illustrative example only — replace starter numbers with your own quotes, datasheets, utility bills, or local code values."
-  limitations={["Results reflect only the assumptions and unit prices entered; local utility rates, market pricing, and material waste vary by region.","Starter values are illustrative examples only and do not represent universal U.S. prices or guaranteed financial returns."]}
+  exampleDisclaimer={"Illustrative underwriting inputs — replace with actual lender quotes, tax bracket, CPA schedules, and active state rebate portal caps."}
+  howToSteps={["Plug in your deal purchase price, financing terms, utility spend, or subcontractor bids inside Subcontractor Bid Leveling & Scope-Gap.","Compare net cash flow, DSCR, tax shield, or stacked rebate totals right in the summary card.","Verify lender covenants, tax filings, and state rebate reservations before closing or purchasing equipment."]}
+  faqs={[{"q":"Why is bid leveling critical before signing a sub contract?","a":"Comparing base numbers without pricing exclusions causes painful change orders mid-project when omitted work inevitably becomes required."},{"q":"How should you price an unquantified exclusion?","a":"Insert a realistic contingency allowance based on prior jobs or request a written addendum quote from the bidder before finalizing award."}]}
+  limitations={["Financial screening estimate only; not tax, legal, appraisal, or investment advice.","Tax rules (including IRC § 168(k) bonus depreciation) and state-administered HOMES/HEAR incentives depend on acquisition dates, income tiers, and active program funding."]}
   sources={[{"label":"IRS OBBBA / DOE (2026)","detail":"IRC § 168(k) 100% bonus depreciation (post-Jan 19, 2025; Notice 2026-11) and DOE state-administered HOMES/HEAR caps."}]}
   related={[{"href":"/calculators/project-estimate/","title":"Project Estimate Ledger","description":"Build itemized rehab and contractor project bids."},{"href":"/calculators/construction-cash-flow/","title":"Construction Cash Flow","description":"Project inflows, draw delays, and working capital gaps."},{"href":"/calculators/profit-margin/","title":"Profit Margin Calculator","description":"Verify gross margin vs. markup on project pricing."}]}
 >

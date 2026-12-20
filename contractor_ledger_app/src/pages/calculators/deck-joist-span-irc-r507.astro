@@ -5,13 +5,13 @@ import { FramingSiteworkIsland } from '../../components/calculators/domains/Fram
 
 <CalculatorPageShell
   calculatorId={"deck-joist-span-irc-r507"}
-  title={"Deck Joist Span, Beam Size & Footing Load (IRC Table R507) Calculator | Contractor Ledger"}
-  description={"Check No. 2 PT lumber spans (40 psf LL / 10 psf DL) and minimum round concrete footing diameter. Transparent formula, worked example, and instant top-of-card results."}
+  title={"Deck Joist Span & Footing Load Calc (IRC R507)"}
+  description={"Screen deck joist spans against IRC Table R507.6 (Southern Pine & DF/HF/SPF) and estimate post tributary footing area by soil bearing."}
   h1={"Deck Joist Span, Beam Size & Footing Load (IRC Table R507) Calculator"}
   lead={"Check No. 2 PT lumber spans (40 psf LL / 10 psf DL) and minimum round concrete footing diameter."}
   instructions="Adjust your project inputs below. On mobile and tablet, live results stay right at the top for instant comparison."
   formulaHeading="Calculation Methodology & Formula"
-  formulaIntro="This tool runs transparent client-side math using the equation below without hiding unit conversions or margins."
+  formulaIntro={"Table R507.6 bounds joist span by species, lumber size, and OC spacing at 40 psf live / 10 psf dead load, while soil bearing determines minimum footing diameter."}
   formulas={[
     { text: "Footing Dia. = ceil(√((Tributary Area × PSF ÷ Soil Bearing) × 144 × 4 ÷ π))", highlight: true },
   ]}
@@ -19,8 +19,11 @@ import { FramingSiteworkIsland } from '../../components/calculators/domains/Fram
   exampleIntro={"Illustrative Deck Joist Span (IRC) scenario using editable starter values:"}
   exampleInputs={["Southern Pine 2×8 @ 16\" O.C., 11 ft span, 48 sq ft/post"]}
   exampleOutputs={[{"text":"Max span = 11' 10\" (PASS); 2,400 lb post → 18\" dia","tone":"copper"}]}
-  exampleDisclaimer="Illustrative example only — replace starter numbers with your own quotes, datasheets, utility bills, or local code values."
-  limitations={["Preliminary planning and educational estimate only — not a stamped engineering design, permit approval, tax return, or code-compliance certificate.","Verify applicable local code editions, manufacturer datasheets, and site-specific conditions with a licensed professional before acting."]}
+  exampleDisclaimer={"Editable takeoff dimensions — verify spans, lumber grades, soil bearing capacity, drainage slope, and local snow/wind loads before ordering."}
+  howToSteps={["Enter field-measured dimensions, spacing, depth, or slope parameters in Deck Joist Span & Footing Load Calc (IRC R507).","Check the headline quantity, span status, or tonnage estimate inside the result panel.","Confirm cutting layout, soil/footing depth, and structural connections with local building code officials."]}
+  referenceTable={{"heading":"IRC Table R507.6 Max Deck Joist Spans (40 psf LL / 10 psf DL)","caption":"No. 2 grade wet-service incising assumptions vary locally. Spans shown in inches for common joists without overhang.","columns":["Species & Size","12\" OC","16\" OC","24\" OC"],"rows":[["Southern Pine 2x6","119 in.","108 in.","91 in."],["Southern Pine 2x8","157 in.","142 in.","116 in."],["Southern Pine 2x10","194 in.","168 in.","137 in."],["Southern Pine 2x12","216 in.","198 in.","162 in."],["DF / HF / SPF 2x6","114 in.","104 in.","86 in."],["DF / HF / SPF 2x8","150 in.","133 in.","109 in."],["DF / HF / SPF 2x10","188 in.","163 in.","133 in."],["DF / HF / SPF 2x12","216 in.","189 in.","154 in."]]}}
+  faqs={[{"q":"Do higher snow loads reduce maximum deck joist span?","a":"Yes—regions exceeding 40 psf ground snow load must use the higher snow-load columns in IRC Table R507.6 or engineered framing plans."},{"q":"How do you calculate required concrete footing diameter?","a":"Divide post tributary load (area × total psf) by soil bearing capacity (psf) to get required sq ft, then convert area into circular footing diameter."}]}
+  limitations={["Material quantity and preliminary IRC table screening only; not stamped structural engineering or site civil design.","Actual waste, fastener counts, frost depth, and compaction requirements depend on cutting layout, species grade, and county building amendments."]}
   sources={[{"label":"IRC (2021 / 2024)","detail":"IRC Table R507.6 deck joist spans, Section R311.7 stair geometry, Section R806.2 attic ventilation, and ASTM rebar weights."}]}
   related={[{"href":"/calculators/deck-material-cost/","title":"Deck Material & Cost","description":"Estimate deck boards, fasteners, and contractor bid price."},{"href":"/calculators/concrete-quantity-cost/","title":"Concrete Quantity & Cost","description":"Calculate cubic yards, bags, and ready-mix pricing."},{"href":"/calculators/roofing-estimate/","title":"Roofing Estimate","description":"Compute sloped roof area, squares, and installation bid."}]}
 >

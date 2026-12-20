@@ -2,7 +2,18 @@
 import Header from '../components/layout/Header.astro';
 import Footer from '../components/layout/Footer.astro';
 import { CostSettingsModal } from '../components/ui/CostSettingsModal';
-import { createBrandJsonLd, createBreadcrumbJsonLd, createCanonicalUrl } from '../lib/site';
+import {
+  DEFAULT_OG_IMAGE_PATH,
+  createBrandJsonLd,
+  createBreadcrumbJsonLd,
+  createCanonicalUrl,
+  createFaqJsonLd,
+  createHomeItemListJsonLd,
+  createWebApplicationJsonLd,
+  getCalculatorByHref,
+  type FaqItem,
+} from '../lib/site';
+import { CALCULATOR_CATEGORIES } from '../lib/calculators';
 import '../styles/global.css';
 
 interface Props {
@@ -10,9 +21,11 @@ interface Props {
   description: string;
   canonicalPath?: string;
   ogType?: string;
+  ogImagePath?: string;
   robots?: string;
   includeBrandSchema?: boolean;
   breadcrumbLabel?: string;
+  faqs?: FaqItem[];
 }
 
 const {
@@ -20,18 +33,38 @@ const {
   description,
   canonicalPath = '',
   ogType = 'website',
-  robots = 'index, follow',
+  ogImagePath = DEFAULT_OG_IMAGE_PATH,
+  robots = 'index, follow, max-image-preview:large, max-snippet:-1',
   includeBrandSchema = false,
   breadcrumbLabel,
+  faqs,
 } = Astro.props;
 
 const currentPath = Astro.url.pathname;
-const siteTitle = title.includes('Contractor Ledger') ? title : `${title} | Contractor Ledger`;
+const cleanBaseTitle = title.replace(/\s*\|\s*Contractor Ledger\s*$/i, '').trim();
+const siteTitle = title.includes('Contractor Ledger')
+  ? title
+  : cleanBaseTitle.length + 20 <= 62
+    ? `${cleanBaseTitle} | Contractor Ledger`
+    : cleanBaseTitle;
 const canonicalUrl = createCanonicalUrl(Astro.site, canonicalPath);
+const ogImageUrl = Astro.site ? new URL(ogImagePath, `${Astro.site.origin}/`).toString() : undefined;
 const brandJsonLd = includeBrandSchema ? createBrandJsonLd(Astro.site) : undefined;
+const homeCollectionJsonLd = includeBrandSchema && canonicalPath === '/' ? createHomeItemListJsonLd(Astro.site) : undefined;
+const calcMeta = getCalculatorByHref(canonicalPath);
+const calcCategory = calcMeta ? CALCULATOR_CATEGORIES.find(c => c.id === calcMeta.categoryId) : undefined;
 const breadcrumbJsonLd = breadcrumbLabel
-  ? createBreadcrumbJsonLd(Astro.site, canonicalPath, breadcrumbLabel)
+  ? createBreadcrumbJsonLd(
+      Astro.site,
+      canonicalPath,
+      breadcrumbLabel,
+      calcCategory ? { id: calcCategory.id, label: calcCategory.shortTitle } : undefined
+    )
   : undefined;
+const webAppJsonLd = calcMeta
+  ? createWebApplicationJsonLd(Astro.site, calcMeta, cleanBaseTitle, description)
+  : undefined;
+const faqJsonLd = createFaqJsonLd(faqs);
 ---
 
 <!DOCTYPE html>
@@ -57,11 +90,17 @@ const breadcrumbJsonLd = breadcrumbLabel
     <meta property="og:type" content={ogType} />
     <meta property="og:locale" content="en_US" />
     {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
+    {ogImageUrl && <meta property="og:image" content={ogImageUrl} />}
+    {ogImageUrl && <meta property="og:image:width" content="1200" />}
+    {ogImageUrl && <meta property="og:image:height" content="630" />}
+    {ogImageUrl && <meta property="og:image:alt" content={siteTitle} />}
 
     <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={siteTitle} />
     <meta name="twitter:description" content={description} />
+    {ogImageUrl && <meta name="twitter:image" content={ogImageUrl} />}
+    {ogImageUrl && <meta name="twitter:image:alt" content={siteTitle} />}
 
     <!-- Typography: Inter and Manrope -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -74,8 +113,17 @@ const breadcrumbJsonLd = breadcrumbLabel
     {brandJsonLd && (
       <script type="application/ld+json" set:html={JSON.stringify(brandJsonLd)} />
     )}
+    {homeCollectionJsonLd && (
+      <script type="application/ld+json" set:html={JSON.stringify(homeCollectionJsonLd)} />
+    )}
     {breadcrumbJsonLd && (
       <script type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd)} />
+    )}
+    {webAppJsonLd && (
+      <script type="application/ld+json" set:html={JSON.stringify(webAppJsonLd)} />
+    )}
+    {faqJsonLd && (
+      <script type="application/ld+json" set:html={JSON.stringify(faqJsonLd)} />
     )}
   </head>
 

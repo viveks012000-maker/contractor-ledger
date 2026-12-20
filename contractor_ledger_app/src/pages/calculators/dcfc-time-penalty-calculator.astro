@@ -5,13 +5,13 @@ import { EvChargingIsland } from '../../components/calculators/domains/EvChargin
 
 <CalculatorPageShell
   calculatorId={"dcfc-time-penalty-calculator"}
-  title={"DC Fast Charging 10%–80% vs. 80%–100% Time Penalty Calculator | Contractor Ledger"}
-  description={"Quantify charging-curve slowdown above 80% SOC to optimize road-trip fast-charging stops. Transparent formula, worked example, and instant top-of-card results."}
+  title={"DC Fast Charging 10–80% vs. 80–100% Time Calculator"}
+  description={"Compare road-trip charging minutes, average kW taper, and cost per mile for stopping at 80% SOC vs. topping an EV all the way to 100%."}
   h1={"DC Fast Charging 10%–80% vs. 80%–100% Time Penalty Calculator"}
   lead={"Quantify charging-curve slowdown above 80% SOC to optimize road-trip fast-charging stops."}
   instructions="Adjust your project inputs below. On mobile and tablet, live results stay right at the top for instant comparison."
   formulaHeading="Calculation Methodology & Formula"
-  formulaIntro="This tool runs transparent client-side math using the equation below without hiding unit conversions or margins."
+  formulaIntro={"Lithium-ion DC fast charging tapers sharply above 80% state of charge to protect cells, driving much lower average kW and steep minutes-per-mile penalties."}
   formulas={[
     { text: "Segment Minutes = (Pack kWh × SOC Span ÷ Avg Segment kW) × 60", highlight: true },
   ]}
@@ -19,8 +19,10 @@ import { EvChargingIsland } from '../../components/calculators/domains/EvChargin
   exampleIntro={"Illustrative DCFC 80–100% Penalty scenario using editable starter values:"}
   exampleInputs={["80 kWh pack, 300 mi EPA, 85% hwy factor","130 kW avg (10–80%) vs 32 kW avg (80–100%)"]}
   exampleOutputs={[{"text":"10–80% = 25.8 min vs 80–100% = 30.0 min","tone":"normal"},{"text":"80–100% segment is 4.1× slower per mile","tone":"copper"}]}
-  exampleDisclaimer="Illustrative example only — replace starter numbers with your own quotes, datasheets, utility bills, or local code values."
-  limitations={["Results reflect only the assumptions and unit prices entered; local utility rates, market pricing, and material waste vary by region.","Starter values are illustrative examples only and do not represent universal U.S. prices or guaranteed financial returns."]}
+  exampleDisclaimer={"Values shown are starter EV assumptions — substitute your utility tariff, vehicle EPA/winter efficiency, and electrician quote."}
+  howToSteps={["Enter your actual vehicle battery capacity, daily energy or mileage target, and local utility rate into DC Fast Charging 10–80% vs. 80–100% Time.","Review the top-of-card summary metrics for charging feasibility, energy draw, or lifecycle savings.","Compare scenarios by adjusting efficiency, breaker rating, or TOU window assumptions before scheduling installation."]}
+  faqs={[{"q":"Why do EV fast-charging road-trip guides stop at 80%?","a":"The final 20% from 80% to 100% often takes nearly as long as charging from 10% to 80%, drastically slowing highway travel speed."},{"q":"Does charging past 80% cost more on per-minute stations?","a":"Yes—on per-minute DCFC pricing, tapered charging power drives up effective cost per kWh sharply compared with per-kWh billing."}]}
+  limitations={["Preliminary EV planning estimate only; final circuit protection, load-management listing, and permit drawings require a licensed electrician.","Cold-weather efficiency, charging curves, and EMS compatibility vary by vehicle make, charger firmware, and ambient conditions."]}
   sources={[{"label":"NFPA 70 (NEC)","detail":"Article 625 (EVSE continuous loads & EMS 625.42), Table 310.16, and Article 220."}]}
   related={[{"href":"/calculators/electrical-panel-load/","title":"Electrical Panel Load Check","description":"Check dwelling 240V service capacity under NEC 220.82/220.83."},{"href":"/calculators/ev-continuous-load-breaker-wire/","title":"EV Breaker & Wire Derating","description":"Verify 125% continuous load breaker and wire sizing."},{"href":"/calculators/tou-ev-charging-window/","title":"TOU EV Charging Window","description":"See if EV charging fits inside off-peak utility rates."}]}
 >

@@ -5,13 +5,13 @@ import { GeneratorsBackupIsland } from '../../components/calculators/domains/Gen
 
 <CalculatorPageShell
   calculatorId={"phase-converter-sizing"}
-  title={"Single-Phase to 3-Phase Rotary / VFD Phase Converter Sizing Calculator | Contractor Ledger"}
-  description={"Size rotary phase converters or VFDs and estimate single-phase breaker demand for 3-phase shop tools. Transparent formula, worked example, and instant top-of-card results."}
+  title={"Rotary & VFD Phase Converter Sizing Calculator"}
+  description={"Size single-phase to 3-phase rotary converters or VFD derated amps and estimate the required 240V single-phase input circuit."}
   h1={"Single-Phase to 3-Phase Rotary / VFD Phase Converter Sizing Calculator"}
   lead={"Size rotary phase converters or VFDs and estimate single-phase breaker demand for 3-phase shop tools."}
   instructions="Adjust your project inputs below. On mobile and tablet, live results stay right at the top for instant comparison."
   formulaHeading="Calculation Methodology & Formula"
-  formulaIntro="This tool runs transparent client-side math using the equation below without hiding unit conversions or margins."
+  formulaIntro={"Converting single-phase power into balanced three-phase output increases input line current by roughly 1.732× (√3) plus efficiency losses—requiring careful VFD oversizing."}
   formulas={[
     { text: "Converter HP = Largest Motor HP × Duty Multiplier + Concurrent Other HP", highlight: true },
   ]}
@@ -19,8 +19,10 @@ import { GeneratorsBackupIsland } from '../../components/calculators/domains/Gen
   exampleIntro={"Illustrative Phase Converter Sizing scenario using editable starter values:"}
   exampleInputs={["5 HP standard motor + 2 HP concurrent, rotary @ 240V"]}
   exampleOutputs={[{"text":"Recommended rating = 10 HP rotary converter","tone":"copper"}]}
-  exampleDisclaimer="Illustrative example only — replace starter numbers with your own quotes, datasheets, utility bills, or local code values."
-  limitations={["Preliminary planning and educational estimate only — not a stamped engineering design, permit approval, tax return, or code-compliance certificate.","Verify applicable local code editions, manufacturer datasheets, and site-specific conditions with a licensed professional before acting."]}
+  exampleDisclaimer={"Illustrative equipment load inputs — confirm running watts, starting LRA, fuel supply pressure, and transfer-switch bonding from nameplates."}
+  howToSteps={["Enter nameplate electrical ratings, runtimes, pipe/conduit runs, or fuel reserves into Rotary & VFD Phase Converter Sizing.","Check the highlighted pass/fail or sizing metric in the dark result panel.","Verify final transfer-switch configuration, grounding/neutral bond, and fuel clearance with a licensed pro."]}
+  faqs={[{"q":"Why do VFDs need oversizing on single-phase input?","a":"Feeding 3-phase power rectifiers from only two input legs increases ripple current and diode heating, commonly requiring 1.5×–2× HP derating unless UL-listed for 1-phase input."},{"q":"When is a rotary converter preferred over a VFD?","a":"Rotary phase converters easily power multiple shop machines simultaneously without adding a dedicated variable-frequency drive to each motor."}]}
+  limitations={["Educational backup-power screening only; portable generators must run outdoors at least 20 ft from openings (CPSC CO guidance) and connect via listed transfer gear to prevent backfeeding.","Gas piping, raceway fill, and surge protection selections must be verified against adopted NFPA 54/70 codes and local inspector requirements."]}
   sources={[{"label":"CPSC, NFPA 54 & NEC","detail":"CPSC 20-ft CO clearance & anti-backfeed rules, NFPA 54 gas piping, Chapter 9 Tables 1/4/5, and UL 1449."}]}
   related={[{"href":"/calculators/generator-surge-sizing/","title":"Generator Surge Sizing","description":"Compare running watts, VA, and motor starting inrush."},{"href":"/calculators/backup-battery-runtime/","title":"Backup Battery Runtime","description":"Estimate battery runtime for outage essentials and medical loads."},{"href":"/calculators/bonded-vs-floating-neutral-matcher/","title":"Neutral Bond Matcher","description":"Match bonded vs. floating generator neutral to your switch."}]}
 >

@@ -5,13 +5,13 @@ import { FramingSiteworkIsland } from '../../components/calculators/domains/Fram
 
 <CalculatorPageShell
   calculatorId={"retaining-wall-block-geogrid"}
-  title={"Segmental Retaining Wall Block, Geogrid Layer & Gravel Calculator | Contractor Ledger"}
-  description={"Estimate courses, block counts (+5% waste), cap blocks, backfill gravel cu yd, and geogrid sq ft. Transparent formula, worked example, and instant top-of-card results."}
+  title={"Retaining Wall Block, Geogrid & Gravel Calculator"}
+  description={"Estimate retaining wall block count, cap units, compacted leveling base, drainage gravel volume, and geogrid layers with waste factor."}
   h1={"Segmental Retaining Wall Block, Geogrid Layer & Gravel Calculator"}
   lead={"Estimate courses, block counts (+5% waste), cap blocks, backfill gravel cu yd, and geogrid sq ft."}
   instructions="Adjust your project inputs below. On mobile and tablet, live results stay right at the top for instant comparison."
   formulaHeading="Calculation Methodology & Formula"
-  formulaIntro="This tool runs transparent client-side math using the equation below without hiding unit conversions or margins."
+  formulaIntro={"Accounting for wall face area, buried embedment courses, and backfill zone depth converts linear runs into pallet blocks, tons of stone, and tieback geogrid rolls."}
   formulas={[
     { text: "Courses = ceil(Height in ÷ Block Height) + 1 embedded; Total = ceil(Courses × Per Course × 1.05)", highlight: true },
   ]}
@@ -19,8 +19,10 @@ import { FramingSiteworkIsland } from '../../components/calculators/domains/Fram
   exampleIntro={"Illustrative Retaining Wall Takeoff scenario using editable starter values:"}
   exampleInputs={["40 ft × 3.5 ft exposed wall, 16\"×6\" blocks, 2 geogrid layers"]}
   exampleOutputs={[{"text":"8 courses, 252 blocks, 5.93 cu yd gravel","tone":"copper"}]}
-  exampleDisclaimer="Illustrative example only — replace starter numbers with your own quotes, datasheets, utility bills, or local code values."
-  limitations={["Preliminary planning and educational estimate only — not a stamped engineering design, permit approval, tax return, or code-compliance certificate.","Verify applicable local code editions, manufacturer datasheets, and site-specific conditions with a licensed professional before acting."]}
+  exampleDisclaimer={"Editable takeoff dimensions — verify spans, lumber grades, soil bearing capacity, drainage slope, and local snow/wind loads before ordering."}
+  howToSteps={["Enter field-measured dimensions, spacing, depth, or slope parameters in Retaining Wall Block, Geogrid & Gravel.","Check the headline quantity, span status, or tonnage estimate inside the result panel.","Confirm cutting layout, soil/footing depth, and structural connections with local building code officials."]}
+  faqs={[{"q":"When does a segmental retaining wall require engineering?","a":"Many municipalities require stamped engineering plans for walls exceeding 3–4 ft in exposed height, supporting driveways/slopes, or tiered close together."},{"q":"Why is clean angular gravel critical behind retaining walls?","a":"Free-draining crushed stone relieves hydrostatic water pressure—the leading cause of leaning and failed segmental block walls."}]}
+  limitations={["Material quantity and preliminary IRC table screening only; not stamped structural engineering or site civil design.","Actual waste, fastener counts, frost depth, and compaction requirements depend on cutting layout, species grade, and county building amendments."]}
   sources={[{"label":"IRC (2021 / 2024)","detail":"IRC Table R507.6 deck joist spans, Section R311.7 stair geometry, Section R806.2 attic ventilation, and ASTM rebar weights."}]}
   related={[{"href":"/calculators/deck-material-cost/","title":"Deck Material & Cost","description":"Estimate deck boards, fasteners, and contractor bid price."},{"href":"/calculators/concrete-quantity-cost/","title":"Concrete Quantity & Cost","description":"Calculate cubic yards, bags, and ready-mix pricing."},{"href":"/calculators/roofing-estimate/","title":"Roofing Estimate","description":"Compute sloped roof area, squares, and installation bid."}]}
 >

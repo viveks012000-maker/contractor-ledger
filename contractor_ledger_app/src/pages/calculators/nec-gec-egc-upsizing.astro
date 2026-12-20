@@ -5,13 +5,13 @@ import { NecEngineeringIsland } from '../../components/calculators/domains/NecEn
 
 <CalculatorPageShell
   calculatorId={"nec-gec-egc-upsizing"}
-  title={"NEC Grounding Electrode (GEC) & Equipment Ground (EGC) Upsizing Calculator | Contractor Ledger"}
-  description={"Look up NEC 250.66 GEC and 250.122 EGC conductor sizes plus proportional 250.122(B) upsizing. Transparent formula, worked example, and instant top-of-card results."}
+  title={"NEC GEC (250.66) & EGC (250.122) Upsizing Calc"}
+  description={"Look up base NEC Table 250.66 GEC and Table 250.122 EGC sizes and check proportional EGC upsizing when ungrounded conductors increase."}
   h1={"NEC Grounding Electrode (GEC) & Equipment Ground (EGC) Upsizing Calculator"}
   lead={"Look up NEC 250.66 GEC and 250.122 EGC conductor sizes plus proportional 250.122(B) upsizing."}
   instructions="Adjust your project inputs below. On mobile and tablet, live results stay right at the top for instant comparison."
   formulaHeading="Calculation Methodology & Formula"
-  formulaIntro="This tool runs transparent client-side math using the equation below without hiding unit conversions or margins."
+  formulaIntro={"When branch or feeder wires are upsized for voltage drop, NEC 250.122(B) requires increasing the equipment grounding conductor in the same circular-mil proportion."}
   formulas={[
     { text: "Upsized EGC cmil = Base EGC cmil × (Actual Ungrounded cmil ÷ Min Ungrounded cmil)", highlight: true },
   ]}
@@ -19,8 +19,11 @@ import { NecEngineeringIsland } from '../../components/calculators/domains/NecEn
   exampleIntro={"Illustrative GEC & EGC Upsizing scenario using editable starter values:"}
   exampleInputs={["100A breaker, 2/0–3/0 Cu service, water pipe electrode"]}
   exampleOutputs={[{"text":"Base EGC = 8 AWG Cu / 6 AWG Al; GEC = 4 AWG Cu","tone":"copper"}]}
-  exampleDisclaimer="Illustrative example only — replace starter numbers with your own quotes, datasheets, utility bills, or local code values."
-  limitations={["Preliminary planning and educational estimate only — not a stamped engineering design, permit approval, tax return, or code-compliance certificate.","Verify applicable local code editions, manufacturer datasheets, and site-specific conditions with a licensed professional before acting."]}
+  exampleDisclaimer={"Reference screening inputs only — confirm adopted NEC edition, terminal temperature ratings, and local amendments with your AHJ."}
+  howToSteps={["Select your conductor gauge, insulation rating, equipment HP/kVA, or circuit count inside NEC GEC (250.66) & EGC (250.122) Upsizing.","Read the computed compliance margin, ampacity, or protective-device range in the result card.","Have a licensed electrician or PE verify local code edition, terminations, and listing limits prior to energizing."]}
+  referenceTable={{"heading":"NEC Table 250.122 Minimum Copper & Aluminum EGC Reference","caption":"Selected overcurrent device ratings and base equipment grounding conductor sizes before proportional conductor upsizing under NEC 250.122(B).","columns":["Max OCPD (Amps)","Copper EGC","Aluminum EGC"],"rows":[["15 A","14 AWG","12 AWG"],["20 A","12 AWG","10 AWG"],["60 A","10 AWG","8 AWG"],["100 A","8 AWG","6 AWG"],["200 A","6 AWG","4 AWG"],["300 A","4 AWG","2 AWG"],["400 A","3 AWG","1 AWG"]]}}
+  faqs={[{"q":"Is a ground-rod GEC capped even on a 400A service?","a":"Yes—NEC 250.66(A) caps the copper grounding electrode conductor running solely to driven rods, pipes, or plates at 6 AWG copper."},{"q":"When do I have to upsize the equipment grounding conductor?","a":"Whenever ungrounded circuit conductors are increased in size above the minimum required for ampacity (such as for long-run voltage drop)."}]}
+  limitations={["Preliminary NEC table lookup and engineering screening tool; not a stamped PE study, arc-flash label, or permit-ready electrical plan.","Field conditions including continuous loads, parallel conductors, harmonic currents, and local utility rules can alter minimum conductor or OCPD sizes."]}
   sources={[{"label":"NFPA 70 (NEC) & NFPA 70E","detail":"Tables 314.16(B), 250.66, 250.122, 310.16, 310.15(B)(1)/(C)(1), 430.248/250, 450.3(B), 705.12, and 70E PPE categories."}]}
   related={[{"href":"/calculators/electrical-panel-load/","title":"Electrical Panel Load Check","description":"Preliminary NEC Article 220 dwelling service demand check."},{"href":"/calculators/ac-voltage-drop-nec/","title":"AC Voltage Drop (NEC)","description":"Size conductors for 1-phase or 3-phase voltage drop limits."},{"href":"/calculators/conduit-fill-raceway-sizing/","title":"Conduit Fill Sizing","description":"Check THHN/THWN-2 wire fill inside EMT and PVC Sch 40."}]}
 >

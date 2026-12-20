@@ -5,13 +5,13 @@ import { RealEstateIncentivesIsland } from '../../components/calculators/domains
 
 <CalculatorPageShell
   calculatorId={"property-tax-appeal-savings"}
-  title={"Property Tax Assessment Overvaluation & Appeal Savings Calculator | Contractor Ledger"}
-  description={"Estimate annual and 5-year net property tax savings after filing and contingency fees. Transparent formula, worked example, and instant top-of-card results."}
+  title={"Property Tax Assessment Appeal Savings Calculator"}
+  description={"Estimate annual tax reduction, 5-year cumulative savings, and net return after appeal contingency fees when challenging an over-assessed home."}
   h1={"Property Tax Assessment Overvaluation & Appeal Savings Calculator"}
   lead={"Estimate annual and 5-year net property tax savings after filing and contingency fees."}
   instructions="Adjust your project inputs below. On mobile and tablet, live results stay right at the top for instant comparison."
   formulaHeading="Calculation Methodology & Formula"
-  formulaIntro="This tool runs transparent client-side math using the equation below without hiding unit conversions or margins."
+  formulaIntro={"Multiplying assessed-value overvaluation by your local effective millage rate quantifies exact dollar savings before weighing attorney or filing costs."}
   formulas={[
     { text: "Annual Savings = max(0, Current Assessed − Market Value × Ratio) × Tax Rate %", highlight: true },
   ]}
@@ -19,8 +19,10 @@ import { RealEstateIncentivesIsland } from '../../components/calculators/domains
   exampleIntro={"Illustrative Property Tax Appeal scenario using editable starter values:"}
   exampleInputs={["$520k assessed vs $445k comp value, 100% ratio, 1.4% rate"]}
   exampleOutputs={[{"text":"Annual gross reduction = $1,050 (net 5-yr = $4,737.50)","tone":"copper"}]}
-  exampleDisclaimer="Illustrative example only — replace starter numbers with your own quotes, datasheets, utility bills, or local code values."
-  limitations={["Preliminary planning and educational estimate only — not a stamped engineering design, permit approval, tax return, or code-compliance certificate.","Verify applicable local code editions, manufacturer datasheets, and site-specific conditions with a licensed professional before acting."]}
+  exampleDisclaimer={"Illustrative underwriting inputs — replace with actual lender quotes, tax bracket, CPA schedules, and active state rebate portal caps."}
+  howToSteps={["Plug in your deal purchase price, financing terms, utility spend, or subcontractor bids inside Property Tax Assessment Appeal Savings.","Compare net cash flow, DSCR, tax shield, or stacked rebate totals right in the summary card.","Verify lender covenants, tax filings, and state rebate reservations before closing or purchasing equipment."]}
+  faqs={[{"q":"What evidence wins a property tax assessment appeal?","a":"Recent closed sales of truly comparable nearby homes, documented deferred maintenance/repair estimates, and factual square-footage or bedroom-count errors."},{"q":"Does an appeal lower tax rate or assessed value?","a":"Appeals challenge the county’s assessed market value; your local tax rate (millage) remains set by taxing jurisdictions."}]}
+  limitations={["Financial screening estimate only; not tax, legal, appraisal, or investment advice.","Tax rules (including IRC § 168(k) bonus depreciation) and state-administered HOMES/HEAR incentives depend on acquisition dates, income tiers, and active program funding."]}
   sources={[{"label":"IRS OBBBA / DOE (2026)","detail":"IRC § 168(k) 100% bonus depreciation (post-Jan 19, 2025; Notice 2026-11) and DOE state-administered HOMES/HEAR caps."}]}
   related={[{"href":"/calculators/project-estimate/","title":"Project Estimate Ledger","description":"Build itemized rehab and contractor project bids."},{"href":"/calculators/construction-cash-flow/","title":"Construction Cash Flow","description":"Project inflows, draw delays, and working capital gaps."},{"href":"/calculators/profit-margin/","title":"Profit Margin Calculator","description":"Verify gross margin vs. markup on project pricing."}]}
 >

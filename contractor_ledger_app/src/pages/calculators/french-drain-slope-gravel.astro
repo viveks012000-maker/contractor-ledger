@@ -5,13 +5,13 @@ import { FramingSiteworkIsland } from '../../components/calculators/domains/Fram
 
 <CalculatorPageShell
   calculatorId={"french-drain-slope-gravel"}
-  title={"French Drain Trench Slope, Pipe & Aggregate Calculator | Contractor Ledger"}
-  description={"Estimate elevation drop, washed gravel cu yd/tons minus pipe volume, and geotextile fabric wrap. Transparent formula, worked example, and instant top-of-card results."}
+  title={"French Drain Trench Slope, Pipe & Gravel Calc"}
+  description={"Calculate total elevation drop across your drain run, trench excavation cubic yards, perforated pipe feet, washed stone tons, and filter fabric."}
   h1={"French Drain Trench Slope, Pipe & Aggregate Calculator"}
   lead={"Estimate elevation drop, washed gravel cu yd/tons minus pipe volume, and geotextile fabric wrap."}
   instructions="Adjust your project inputs below. On mobile and tablet, live results stay right at the top for instant comparison."
   formulaHeading="Calculation Methodology & Formula"
-  formulaIntro="This tool runs transparent client-side math using the equation below without hiding unit conversions or margins."
+  formulaIntro={"Maintaining a steady positive gravity pitch (commonly 1% or ~1/8\" per foot) guarantees runoff flows to daylight rather than pooling inside the trench."}
   formulas={[
     { text: "Gravel yd³ = ((Trench ft³ − Pipe ft³) ÷ 27) × 1.10 compaction/waste", highlight: true },
   ]}
@@ -19,8 +19,10 @@ import { FramingSiteworkIsland } from '../../components/calculators/domains/Fram
   exampleIntro={"Illustrative French Drain Gravel scenario using editable starter values:"}
   exampleInputs={["50 ft × 12\" wide × 18\" deep, 1.5% slope, 4\" pipe"]}
   exampleOutputs={[{"text":"Drop = 9.0\" (OK ≥1%), ~4.18 tons gravel","tone":"copper"}]}
-  exampleDisclaimer="Illustrative example only — replace starter numbers with your own quotes, datasheets, utility bills, or local code values."
-  limitations={["Results reflect only the assumptions and unit prices entered; local utility rates, market pricing, and material waste vary by region.","Starter values are illustrative examples only and do not represent universal U.S. prices or guaranteed financial returns."]}
+  exampleDisclaimer={"Editable takeoff dimensions — verify spans, lumber grades, soil bearing capacity, drainage slope, and local snow/wind loads before ordering."}
+  howToSteps={["Enter field-measured dimensions, spacing, depth, or slope parameters in French Drain Trench Slope, Pipe & Gravel.","Check the headline quantity, span status, or tonnage estimate inside the result panel.","Confirm cutting layout, soil/footing depth, and structural connections with local building code officials."]}
+  faqs={[{"q":"What is the minimum recommended slope for a French drain?","a":"A 1% slope (1/8 inch drop per linear foot, or 1 foot per 100 ft) is widely used so water flows reliably without moving gravel inside the pipe."},{"q":"Should filter fabric wrap the gravel trench or just the pipe?","a":"Wrapping the trench perimeter keeps fine surrounding soil from silting into the washed stone voids and choking drainage capacity over time."}]}
+  limitations={["Material quantity and preliminary IRC table screening only; not stamped structural engineering or site civil design.","Actual waste, fastener counts, frost depth, and compaction requirements depend on cutting layout, species grade, and county building amendments."]}
   sources={[{"label":"IRC (2021 / 2024)","detail":"IRC Table R507.6 deck joist spans, Section R311.7 stair geometry, Section R806.2 attic ventilation, and ASTM rebar weights."}]}
   related={[{"href":"/calculators/deck-material-cost/","title":"Deck Material & Cost","description":"Estimate deck boards, fasteners, and contractor bid price."},{"href":"/calculators/concrete-quantity-cost/","title":"Concrete Quantity & Cost","description":"Calculate cubic yards, bags, and ready-mix pricing."},{"href":"/calculators/roofing-estimate/","title":"Roofing Estimate","description":"Compute sloped roof area, squares, and installation bid."}]}
 >

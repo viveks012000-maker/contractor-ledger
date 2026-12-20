@@ -5,13 +5,13 @@ import { GeneratorsBackupIsland } from '../../components/calculators/domains/Gen
 
 <CalculatorPageShell
   calculatorId={"rv-ac-inverter-generator-sizing"}
-  title={"RV Air Conditioner Inverter & Generator Sizing Calculator | Contractor Ledger"}
-  description={"Size continuous inverter watts, peak generator surge, and 12V/24V/48V battery amps with soft-start options. Transparent formula, worked example, and instant top-of-card results."}
+  title={"RV Air Conditioner Inverter & Generator Sizing Calc"}
+  description={"Size continuous inverter watts, peak generator surge headroom, and 12V/24V/48V DC battery amps for running RV rooftop AC units with soft-starts."}
   h1={"RV Air Conditioner Inverter & Generator Sizing Calculator"}
   lead={"Size continuous inverter watts, peak generator surge, and 12V/24V/48V battery amps with soft-start options."}
   instructions="Adjust your project inputs below. On mobile and tablet, live results stay right at the top for instant comparison."
   formulaHeading="Calculation Methodology & Formula"
-  formulaIntro="This tool runs transparent client-side math using the equation below without hiding unit conversions or margins."
+  formulaIntro={"Higher DC bank voltages (24V/48V) cut inverter cable current proportionally while OEM-documented soft-starts trim locked-rotor surge draw during compressor startup."}
   formulas={[
     { text: "Effective Start W = Run W + (Surge W − Run W) × (1 − Soft-Start Reduction %)", highlight: true },
   ]}
@@ -19,8 +19,10 @@ import { GeneratorsBackupIsland } from '../../components/calculators/domains/Gen
   exampleIntro={"Illustrative RV AC Sizing scenario using editable starter values:"}
   exampleInputs={["1,500W run / 3,400W surge AC + 350W other loads","60% soft-start excess reduction, 12V bank"]}
   exampleOutputs={[{"text":"Peak startup = 2,610 W (rec 3,500W gen)","tone":"normal"},{"text":"Continuous DC draw = 175.2 A @ 12V","tone":"copper"}]}
-  exampleDisclaimer="Illustrative example only — replace starter numbers with your own quotes, datasheets, utility bills, or local code values."
-  limitations={["Results reflect only the assumptions and unit prices entered; local utility rates, market pricing, and material waste vary by region.","Starter values are illustrative examples only and do not represent universal U.S. prices or guaranteed financial returns."]}
+  exampleDisclaimer={"Illustrative equipment load inputs — confirm running watts, starting LRA, fuel supply pressure, and transfer-switch bonding from nameplates."}
+  howToSteps={["Enter nameplate electrical ratings, runtimes, pipe/conduit runs, or fuel reserves into RV Air Conditioner Inverter & Generator Sizing.","Check the highlighted pass/fail or sizing metric in the dark result panel.","Verify final transfer-switch configuration, grounding/neutral bond, and fuel clearance with a licensed pro."]}
+  faqs={[{"q":"Can a 2,000W inverter generator run a 13,500 BTU RV AC?","a":"Many owners need a compatible soft-start kit to lower peak compressor startup demand inside a small generator’s surge envelope—verify OEM specs first."},{"q":"How many 12V amps does a 1,500W RV AC pull on an inverter?","a":"Factoring ~90% inverter efficiency, 1,500W ÷ 0.90 ÷ 12.8V draws roughly 130A continuously from a 12V lithium bank."}]}
+  limitations={["Educational backup-power screening only; portable generators must run outdoors at least 20 ft from openings (CPSC CO guidance) and connect via listed transfer gear to prevent backfeeding.","Gas piping, raceway fill, and surge protection selections must be verified against adopted NFPA 54/70 codes and local inspector requirements."]}
   sources={[{"label":"CPSC, NFPA 54 & NEC","detail":"CPSC 20-ft CO clearance & anti-backfeed rules, NFPA 54 gas piping, Chapter 9 Tables 1/4/5, and UL 1449."}]}
   related={[{"href":"/calculators/generator-surge-sizing/","title":"Generator Surge Sizing","description":"Compare running watts, VA, and motor starting inrush."},{"href":"/calculators/backup-battery-runtime/","title":"Backup Battery Runtime","description":"Estimate battery runtime for outage essentials and medical loads."},{"href":"/calculators/bonded-vs-floating-neutral-matcher/","title":"Neutral Bond Matcher","description":"Match bonded vs. floating generator neutral to your switch."}]}
 >

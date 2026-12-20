@@ -5,13 +5,13 @@ import { RealEstateIncentivesIsland } from '../../components/calculators/domains
 
 <CalculatorPageShell
   calculatorId={"cost-segregation-bonus-depreciation"}
-  title={"Cost Segregation & Bonus Depreciation First-Year Tax Shield Calculator | Contractor Ledger"}
-  description={"Estimate Year-1 incremental deduction and tax shield using OBBBA 100% bonus depreciation (editable). Transparent formula, worked example, and instant top-of-card results."}
+  title={"Cost Segregation & 100% Bonus Depreciation Calc"}
+  description={"Estimate accelerated first-year deductions and tax-shield savings under permanent 100% bonus depreciation (IRC § 168(k), post-Jan 19, 2025)."}
   h1={"Cost Segregation & Bonus Depreciation First-Year Tax Shield Calculator"}
   lead={"Estimate Year-1 incremental deduction and tax shield using OBBBA 100% bonus depreciation (editable)."}
   instructions="Adjust your project inputs below. On mobile and tablet, live results stay right at the top for instant comparison."
   formulaHeading="Calculation Methodology & Formula"
-  formulaIntro="This tool runs transparent client-side math using the equation below without hiding unit conversions or margins."
+  formulaIntro={"Reclassifying qualifying 5-, 7-, and 15-year building components away from 27.5/39-year schedules accelerates depreciation deductions into year one."}
   formulas={[
     { text: "Yr-1 Tax Shield = (Cost Seg Yr-1 Deduction − Straight-Line Yr-1) × Marginal Tax Rate", highlight: true },
   ]}
@@ -19,8 +19,10 @@ import { RealEstateIncentivesIsland } from '../../components/calculators/domains
   exampleIntro={"Illustrative Cost Seg Tax Shield scenario using editable starter values:"}
   exampleInputs={["$1M building basis (27.5 yr), 22% short-life, 100% bonus, 35% tax"]}
   exampleOutputs={[{"text":"Yr-1 deduction = $248,364; tax shield ≈ $74,200","tone":"copper"}]}
-  exampleDisclaimer="Illustrative example only — replace starter numbers with your own quotes, datasheets, utility bills, or local code values."
-  limitations={["Preliminary planning and educational estimate only — not a stamped engineering design, permit approval, tax return, or code-compliance certificate.","Verify applicable local code editions, manufacturer datasheets, and site-specific conditions with a licensed professional before acting."]}
+  exampleDisclaimer={"Illustrative underwriting inputs — replace with actual lender quotes, tax bracket, CPA schedules, and active state rebate portal caps."}
+  howToSteps={["Plug in your deal purchase price, financing terms, utility spend, or subcontractor bids inside Cost Segregation & 100% Bonus Depreciation.","Compare net cash flow, DSCR, tax shield, or stacked rebate totals right in the summary card.","Verify lender covenants, tax filings, and state rebate reservations before closing or purchasing equipment."]}
+  faqs={[{"q":"What changed for bonus depreciation in July 2025?","a":"Federal law enacted July 4, 2025 (OBBBA) restored permanent 100% bonus depreciation for qualifying property acquired and placed in service after January 19, 2025 (IRS Notice 2026-11)."},{"q":"Is land value eligible for cost segregation depreciation?","a":"No—land is never depreciable and must be subtracted from total purchase price before estimating accelerated component percentages."}]}
+  limitations={["Financial screening estimate only; not tax, legal, appraisal, or investment advice.","Tax rules (including IRC § 168(k) bonus depreciation) and state-administered HOMES/HEAR incentives depend on acquisition dates, income tiers, and active program funding."]}
   sources={[{"label":"IRS OBBBA / DOE (2026)","detail":"IRC § 168(k) 100% bonus depreciation (post-Jan 19, 2025; Notice 2026-11) and DOE state-administered HOMES/HEAR caps."}]}
   related={[{"href":"/calculators/project-estimate/","title":"Project Estimate Ledger","description":"Build itemized rehab and contractor project bids."},{"href":"/calculators/construction-cash-flow/","title":"Construction Cash Flow","description":"Project inflows, draw delays, and working capital gaps."},{"href":"/calculators/profit-margin/","title":"Profit Margin Calculator","description":"Verify gross margin vs. markup on project pricing."}]}
 >

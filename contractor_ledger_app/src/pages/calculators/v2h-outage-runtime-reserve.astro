@@ -5,13 +5,13 @@ import { EvChargingIsland } from '../../components/calculators/domains/EvChargin
 
 <CalculatorPageShell
   calculatorId={"v2h-outage-runtime-reserve"}
-  title={"V2H Bidirectional Outage Runtime & Reserve Calculator | Contractor Ledger"}
-  description={"Estimate home outage runtime days from an EV battery while preserving a driving reserve SOC. Transparent formula, worked example, and instant top-of-card results."}
+  title={"V2H Bidirectional EV Outage Runtime & Reserve Calc"}
+  description={"Estimate how many hours or days an EV battery can back up home essentials via V2H while protecting your emergency driving reserve SOC."}
   h1={"V2H Bidirectional Outage Runtime & Reserve Calculator"}
   lead={"Estimate home outage runtime days from an EV battery while preserving a driving reserve SOC."}
   instructions="Adjust your project inputs below. On mobile and tablet, live results stay right at the top for instant comparison."
   formulaHeading="Calculation Methodology & Formula"
-  formulaIntro="This tool runs transparent client-side math using the equation below without hiding unit conversions or margins."
+  formulaIntro={"Multiplying usable pack kWh above your minimum driving reserve by bidirectional inverter efficiency converts EV energy directly into realistic household outage hours."}
   formulas={[
     { text: "Deliverable AC kWh = Pack kWh × (Start SOC − Reserve SOC) × Inverter Eff.", highlight: true },
   ]}
@@ -19,8 +19,10 @@ import { EvChargingIsland } from '../../components/calculators/domains/EvChargin
   exampleIntro={"Illustrative V2H Outage Runtime scenario using editable starter values:"}
   exampleInputs={["98 kWh EV, 85% start SOC, 20% driving reserve","90% inverter eff., 1.2 kW avg load, 8 kWh/day solar"]}
   exampleOutputs={[{"text":"Deliverable energy = 57.3 kWh","tone":"normal"},{"text":"Runtime without solar = 2.0 days (47.8 hrs)","tone":"copper"}]}
-  exampleDisclaimer="Illustrative example only — replace starter numbers with your own quotes, datasheets, utility bills, or local code values."
-  limitations={["Preliminary planning and educational estimate only — not a stamped engineering design, permit approval, tax return, or code-compliance certificate.","Verify applicable local code editions, manufacturer datasheets, and site-specific conditions with a licensed professional before acting."]}
+  exampleDisclaimer={"Values shown are starter EV assumptions — substitute your utility tariff, vehicle EPA/winter efficiency, and electrician quote."}
+  howToSteps={["Enter your actual vehicle battery capacity, daily energy or mileage target, and local utility rate into V2H Bidirectional EV Outage Runtime & Reserve.","Review the top-of-card summary metrics for charging feasibility, energy draw, or lifecycle savings.","Compare scenarios by adjusting efficiency, breaker rating, or TOU window assumptions before scheduling installation."]}
+  faqs={[{"q":"How much of an EV battery should I reserve for driving?","a":"Most households keep 15%–30% state of charge reserved so they can reach open grocery stores, medical facilities, or public chargers during an extended outage."},{"q":"Does V2H require a special transfer switch?","a":"Yes—bidirectional backup requires a compatible vehicle, V2H charger, and listed automatic transfer switch that isolates your home from the utility grid."}]}
+  limitations={["Preliminary EV planning estimate only; final circuit protection, load-management listing, and permit drawings require a licensed electrician.","Cold-weather efficiency, charging curves, and EMS compatibility vary by vehicle make, charger firmware, and ambient conditions."]}
   sources={[{"label":"NFPA 70 (NEC)","detail":"Article 625 (EVSE continuous loads & EMS 625.42), Table 310.16, and Article 220."}]}
   related={[{"href":"/calculators/electrical-panel-load/","title":"Electrical Panel Load Check","description":"Check dwelling 240V service capacity under NEC 220.82/220.83."},{"href":"/calculators/ev-continuous-load-breaker-wire/","title":"EV Breaker & Wire Derating","description":"Verify 125% continuous load breaker and wire sizing."},{"href":"/calculators/tou-ev-charging-window/","title":"TOU EV Charging Window","description":"See if EV charging fits inside off-peak utility rates."}]}
 >

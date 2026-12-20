@@ -5,13 +5,13 @@ import { NecEngineeringIsland } from '../../components/calculators/domains/NecEn
 
 <CalculatorPageShell
   calculatorId={"motor-flc-nec-430-sizing"}
-  title={"Motor FLC, Branch Circuit Breaker & Overload Sizing (NEC 430) Calculator | Contractor Ledger"}
-  description={"Look up Tables 430.248/430.250 FLC for breakers & conductors and size thermal overloads from nameplate FLA. Transparent formula, worked example, and instant top-of-card results."}
+  title={"Motor FLC, Breaker & Overload Calc (NEC 430)"}
+  description={"Look up NEC Table 430.248 / 430.250 FLC for conductor and breaker sizing while calculating thermal overloads from actual nameplate FLA."}
   h1={"Motor FLC, Branch Circuit Breaker & Overload Sizing (NEC 430) Calculator"}
   lead={"Look up Tables 430.248/430.250 FLC for breakers & conductors and size thermal overloads from nameplate FLA."}
   instructions="Adjust your project inputs below. On mobile and tablet, live results stay right at the top for instant comparison."
   formulaHeading="Calculation Methodology & Formula"
-  formulaIntro="This tool runs transparent client-side math using the equation below without hiding unit conversions or margins."
+  formulaIntro={"NEC Article 430 separates two currents: published table FLC sizes wires and short-circuit breakers, while actual motor nameplate FLA governs overload heaters."}
   formulas={[
     { text: "Min Conductor = Table FLC × 1.25; Max Breaker = Table FLC × 2.50; Overload = Nameplate × 1.15/1.25", highlight: true },
   ]}
@@ -19,8 +19,10 @@ import { NecEngineeringIsland } from '../../components/calculators/domains/NecEn
   exampleIntro={"Illustrative Motor Sizing (NEC 430) scenario using editable starter values:"}
   exampleInputs={["10 HP 3-phase 460V motor, 13.5A nameplate, SF 1.15"]}
   exampleOutputs={[{"text":"Table FLC = 14 A → Min wire 17.5 A; Max breaker 35 A","tone":"copper"}]}
-  exampleDisclaimer="Illustrative example only — replace starter numbers with your own quotes, datasheets, utility bills, or local code values."
-  limitations={["Preliminary planning and educational estimate only — not a stamped engineering design, permit approval, tax return, or code-compliance certificate.","Verify applicable local code editions, manufacturer datasheets, and site-specific conditions with a licensed professional before acting."]}
+  exampleDisclaimer={"Reference screening inputs only — confirm adopted NEC edition, terminal temperature ratings, and local amendments with your AHJ."}
+  howToSteps={["Select your conductor gauge, insulation rating, equipment HP/kVA, or circuit count inside Motor FLC, Breaker & Overload Calc (NEC 430).","Read the computed compliance margin, ampacity, or protective-device range in the result card.","Have a licensed electrician or PE verify local code edition, terminations, and listing limits prior to energizing."]}
+  faqs={[{"q":"Why shouldn’t I use motor nameplate amps to size branch wires?","a":"NEC 430.6 requires using Table 430.248/430.250 FLC so conductor and breaker sizes remain adequate even if a motor is swapped with a less-efficient model."},{"q":"What is the typical overload multiplier for a motor?","a":"NEC 430.32 limits overload relays to 125% of nameplate FLA for motors marked with a service factor ≥1.15 or 40°C temperature rise, and 115% otherwise."}]}
+  limitations={["Preliminary NEC table lookup and engineering screening tool; not a stamped PE study, arc-flash label, or permit-ready electrical plan.","Field conditions including continuous loads, parallel conductors, harmonic currents, and local utility rules can alter minimum conductor or OCPD sizes."]}
   sources={[{"label":"NFPA 70 (NEC) & NFPA 70E","detail":"Tables 314.16(B), 250.66, 250.122, 310.16, 310.15(B)(1)/(C)(1), 430.248/250, 450.3(B), 705.12, and 70E PPE categories."}]}
   related={[{"href":"/calculators/electrical-panel-load/","title":"Electrical Panel Load Check","description":"Preliminary NEC Article 220 dwelling service demand check."},{"href":"/calculators/ac-voltage-drop-nec/","title":"AC Voltage Drop (NEC)","description":"Size conductors for 1-phase or 3-phase voltage drop limits."},{"href":"/calculators/conduit-fill-raceway-sizing/","title":"Conduit Fill Sizing","description":"Check THHN/THWN-2 wire fill inside EMT and PVC Sch 40."}]}
 >

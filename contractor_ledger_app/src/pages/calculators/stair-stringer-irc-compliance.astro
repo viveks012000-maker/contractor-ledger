@@ -5,13 +5,13 @@ import { FramingSiteworkIsland } from '../../components/calculators/domains/Fram
 
 <CalculatorPageShell
   calculatorId={"stair-stringer-irc-compliance"}
-  title={"Stair Stringer Rise, Run & IRC Building Code Compliance Calculator | Contractor Ledger"}
-  description={"Verify riser height (≤7.75\"), tread depth (≥10\"), total run, and headroom (≥80\") per IRC R311.7. Transparent formula, worked example, and instant top-of-card results."}
+  title={"Stair Stringer Rise, Run & IRC R311.7 Calculator"}
+  description={"Compute exact riser count, riser height, tread count, total stair run, stringer length, and IRC R311.7 pass/fail compliance checks."}
   h1={"Stair Stringer Rise, Run & IRC Building Code Compliance Calculator"}
   lead={"Verify riser height (≤7.75\"), tread depth (≥10\"), total run, and headroom (≥80\") per IRC R311.7."}
   instructions="Adjust your project inputs below. On mobile and tablet, live results stay right at the top for instant comparison."
   formulaHeading="Calculation Methodology & Formula"
-  formulaIntro="This tool runs transparent client-side math using the equation below without hiding unit conversions or margins."
+  formulaIntro={"Dividing total finished-floor-to-floor rise by 7.75\" and rounding up guarantees equal IRC-compliant risers while checking 10\" tread and 80\" headroom minimums."}
   formulas={[
     { text: "Risers = ceil(Total Rise ÷ 7.75\"); Total Run = (Risers − 1) × Tread Depth", highlight: true },
   ]}
@@ -19,8 +19,11 @@ import { FramingSiteworkIsland } from '../../components/calculators/domains/Fram
   exampleIntro={"Illustrative Stair Stringer (IRC) scenario using editable starter values:"}
   exampleInputs={["108\" total rise, 10.5\" tread depth, 82\" headroom"]}
   exampleOutputs={[{"text":"14 risers @ 7.714\", 13 treads → COMPLIANT","tone":"copper"}]}
-  exampleDisclaimer="Illustrative example only — replace starter numbers with your own quotes, datasheets, utility bills, or local code values."
-  limitations={["Preliminary planning and educational estimate only — not a stamped engineering design, permit approval, tax return, or code-compliance certificate.","Verify applicable local code editions, manufacturer datasheets, and site-specific conditions with a licensed professional before acting."]}
+  exampleDisclaimer={"Editable takeoff dimensions — verify spans, lumber grades, soil bearing capacity, drainage slope, and local snow/wind loads before ordering."}
+  howToSteps={["Enter field-measured dimensions, spacing, depth, or slope parameters in Stair Stringer Rise, Run & IRC R311.7.","Check the headline quantity, span status, or tonnage estimate inside the result panel.","Confirm cutting layout, soil/footing depth, and structural connections with local building code officials."]}
+  referenceTable={{"heading":"IRC Section R311.7 Residential Stair Limits","caption":"Baseline one- and two-family dwelling stair dimensional rules (always confirm local state/city amendments).","columns":["Requirement","IRC Limit","Reference"],"rows":[["Maximum Riser Height","7-3/4 in. (7.75\")","IRC R311.7.5.1"],["Minimum Tread Depth","10 in. (nosing rules apply)","IRC R311.7.5.2"],["Minimum Headroom","80 in. (6 ft 8 in.)","IRC R311.7.2"],["Max Riser Variance","3/8 in. within flight","IRC R311.7.5.1"]]}}
+  faqs={[{"q":"What is the maximum stair riser height under IRC code?","a":"IRC Section R311.7.5.1 caps residential stair riser height at 7-3/4 inches (7.75\") and limits riser variance within a flight to 3/8 inch."},{"q":"Why is tread count always one less than riser count?","a":"The top landing serves as the final step surface, so a stair flight with 14 risers uses 13 lower treads."}]}
+  limitations={["Material quantity and preliminary IRC table screening only; not stamped structural engineering or site civil design.","Actual waste, fastener counts, frost depth, and compaction requirements depend on cutting layout, species grade, and county building amendments."]}
   sources={[{"label":"IRC (2021 / 2024)","detail":"IRC Table R507.6 deck joist spans, Section R311.7 stair geometry, Section R806.2 attic ventilation, and ASTM rebar weights."}]}
   related={[{"href":"/calculators/deck-material-cost/","title":"Deck Material & Cost","description":"Estimate deck boards, fasteners, and contractor bid price."},{"href":"/calculators/concrete-quantity-cost/","title":"Concrete Quantity & Cost","description":"Calculate cubic yards, bags, and ready-mix pricing."},{"href":"/calculators/roofing-estimate/","title":"Roofing Estimate","description":"Compute sloped roof area, squares, and installation bid."}]}
 >

@@ -5,13 +5,13 @@ import { FramingSiteworkIsland } from '../../components/calculators/domains/Fram
 
 <CalculatorPageShell
   calculatorId={"asphalt-gravel-driveway-tonnage"}
-  title={"Asphalt & Gravel Driveway Tonnage, Base Depth & Cost Calculator | Contractor Ledger"}
-  description={"Calculate asphalt or gravel surface tonnage plus compacted crushed base aggregate and material cost. Transparent formula, worked example, and instant top-of-card results."}
+  title={"Asphalt & Gravel Driveway Tonnage & Cost Calc"}
+  description={"Estimate compacted crushed-stone base tons, hot-mix asphalt tonnage, excavation volume, and installed driveway cost from length, width, and depth."}
   h1={"Asphalt & Gravel Driveway Tonnage, Base Depth & Cost Calculator"}
   lead={"Calculate asphalt or gravel surface tonnage plus compacted crushed base aggregate and material cost."}
   instructions="Adjust your project inputs below. On mobile and tablet, live results stay right at the top for instant comparison."
   formulaHeading="Calculation Methodology & Formula"
-  formulaIntro="This tool runs transparent client-side math using the equation below without hiding unit conversions or margins."
+  formulaIntro={"Multiplying cubic yards by compacted material density (tons/cu yd) turns field measurements directly into dump-truck load estimates plus compaction allowances."}
   formulas={[
     { text: "Tons = (Area × Thickness ft ÷ 27) × Density (2.025 t/yd³ asphalt, 1.45 t/yd³ gravel)", highlight: true },
   ]}
@@ -19,8 +19,10 @@ import { FramingSiteworkIsland } from '../../components/calculators/domains/Fram
   exampleIntro={"Illustrative Driveway Tonnage scenario using editable starter values:"}
   exampleInputs={["60 ft × 16 ft (960 sq ft), 3\" asphalt + 6\" base"]}
   exampleOutputs={[{"text":"18.00 t asphalt + 24.89 t base = 42.89 tons","tone":"copper"}]}
-  exampleDisclaimer="Illustrative example only — replace starter numbers with your own quotes, datasheets, utility bills, or local code values."
-  limitations={["Results reflect only the assumptions and unit prices entered; local utility rates, market pricing, and material waste vary by region.","Starter values are illustrative examples only and do not represent universal U.S. prices or guaranteed financial returns."]}
+  exampleDisclaimer={"Editable takeoff dimensions — verify spans, lumber grades, soil bearing capacity, drainage slope, and local snow/wind loads before ordering."}
+  howToSteps={["Enter field-measured dimensions, spacing, depth, or slope parameters in Asphalt & Gravel Driveway Tonnage & Cost.","Check the headline quantity, span status, or tonnage estimate inside the result panel.","Confirm cutting layout, soil/footing depth, and structural connections with local building code officials."]}
+  faqs={[{"q":"How thick should a residential gravel base be under asphalt?","a":"Many residential driveways use 4\"–8\" of compacted crushed aggregate base beneath 2\"–3\" of compacted asphalt, adjusted for local soils and heavy vehicles."},{"q":"How much does crushed gravel typically weigh per cubic yard?","a":"Compacted crushed stone typically averages roughly 1.35 to 1.5 tons per cubic yard depending on stone type, gradation, and moisture."}]}
+  limitations={["Material quantity and preliminary IRC table screening only; not stamped structural engineering or site civil design.","Actual waste, fastener counts, frost depth, and compaction requirements depend on cutting layout, species grade, and county building amendments."]}
   sources={[{"label":"IRC (2021 / 2024)","detail":"IRC Table R507.6 deck joist spans, Section R311.7 stair geometry, Section R806.2 attic ventilation, and ASTM rebar weights."}]}
   related={[{"href":"/calculators/deck-material-cost/","title":"Deck Material & Cost","description":"Estimate deck boards, fasteners, and contractor bid price."},{"href":"/calculators/concrete-quantity-cost/","title":"Concrete Quantity & Cost","description":"Calculate cubic yards, bags, and ready-mix pricing."},{"href":"/calculators/roofing-estimate/","title":"Roofing Estimate","description":"Compute sloped roof area, squares, and installation bid."}]}
 >

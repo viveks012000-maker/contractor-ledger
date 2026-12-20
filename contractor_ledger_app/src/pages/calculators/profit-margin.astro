@@ -7,6 +7,20 @@ import { formatCurrency, formatPercent } from '../../lib/financial/formatters';
 
 const title = 'Contractor Profit Margin Calculator';
 const description = 'Compare profit margin with markup on cost, or calculate the bid price needed to reach a contractor’s target gross margin.';
+const faqs = [
+  {
+    q: 'What is the difference between profit margin and markup?',
+    a: 'Profit margin measures profit as a percentage of the final selling price: (Price − Cost) ÷ Price. Markup measures profit as a percentage added on top of cost: (Price − Cost) ÷ Cost. A 25% markup on $1,000 yields a $1,250 price (20% margin), while a 25% margin requires a $1,333.33 price (33.33% markup).',
+  },
+  {
+    q: 'How do I calculate selling price from a target gross margin?',
+    a: 'Divide your total job cost by (1 − Target Margin % ÷ 100). For example, if total job cost is $1,000 and you want a 30% gross margin, divide $1,000 by 0.70 to get a $1,428.57 bid price.',
+  },
+  {
+    q: 'Why does confusing markup with margin cost contractors money?',
+    a: 'Because overhead and target profit come out of collected revenue, not raw cost. Pricing a job with a 20% markup instead of a 20% margin leaves you 3.3 percentage points short on every dollar billed—quickly eroding annual net profit across dozens of jobs.',
+  },
+];
 const conversionCost = 1000;
 const conversionRows = [10, 15, 20, 25, 30, 40].map((targetMarginPct) => {
   const result = calculateRequiredPrice({ totalCost: conversionCost, targetMarginPct });
@@ -15,7 +29,7 @@ const conversionRows = [10, 15, 20, 25, 30, 40].map((targetMarginPct) => {
 });
 ---
 
-<BaseLayout title={title} description={description} canonicalPath="/calculators/profit-margin/" breadcrumbLabel="Profit Margin">
+<BaseLayout title={title} description={description} canonicalPath="/calculators/profit-margin/" breadcrumbLabel="Profit Margin" faqs={faqs}>
   <div class="max-w-container mx-auto px-4 sm:px-6 py-10 lg:py-14 space-y-10">
     <!-- Breadcrumbs -->
     <nav class="flex items-center gap-2 text-xs text-text-muted" aria-label="Breadcrumbs">
@@ -79,6 +93,37 @@ const conversionRows = [10, 15, 20, 25, 30, 40].map((targetMarginPct) => {
     <p class="text-sm text-text-secondary leading-relaxed">
       Calculated profit reflects only the cost and selling price entered. It excludes expenses, taxes, or fees not included in those amounts; currency results are rounded to cents.
     </p>
+
+    <!-- Formulas & FAQs -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <section class="bg-surface rounded-xl border border-border-default p-6 shadow-subtle space-y-3">
+        <h2 class="text-lg font-bold font-headline text-text-primary">Margin vs. Markup Formulas</h2>
+        <div class="p-3 rounded bg-canvas border border-border-default font-mono text-xs text-text-primary space-y-1.5">
+          <div>Profit = Selling Price − Total Cost</div>
+          <div class="font-bold text-brand-copper">Gross Margin % = (Profit ÷ Selling Price) × 100</div>
+          <div>Markup % = (Profit ÷ Total Cost) × 100</div>
+          <div class="font-bold text-brand-copper">Required Price = Total Cost ÷ (1 − Margin % ÷ 100)</div>
+        </div>
+        <p class="text-xs text-text-secondary leading-relaxed">
+          Always verify whether a contract clause, distributor sheet, or estimating app quotes margin on selling price or markup on direct cost before finalizing your bid.
+        </p>
+      </section>
+
+      <section class="bg-surface rounded-xl border border-border-default p-6 shadow-subtle space-y-3">
+        <h2 class="text-lg font-bold font-headline text-text-primary">Frequently Asked Questions</h2>
+        <div class="divide-y divide-border-default">
+          {faqs.map((item) => (
+            <details class="py-2.5 first:pt-0 last:pb-0 group">
+              <summary class="cursor-pointer list-none flex items-center justify-between gap-3 text-sm font-semibold text-text-primary hover:text-brand-copper transition-colors">
+                <span>{item.q}</span>
+                <span class="text-text-muted group-open:rotate-45 transition-transform shrink-0 text-lg leading-none" aria-hidden="true">+</span>
+              </summary>
+              <p class="pt-2 text-xs text-text-secondary leading-relaxed">{item.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+    </div>
 
     <!-- Related Calculators Directory -->
     <div class="pt-8 border-t border-border-default">

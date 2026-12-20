@@ -5,13 +5,13 @@ import { RealEstateIncentivesIsland } from '../../components/calculators/domains
 
 <CalculatorPageShell
   calculatorId={"str-seasonality-net-yield"}
-  title={"Short-Term Rental (Airbnb / VRBO) Seasonality & Net Yield Calculator | Contractor Ledger"}
-  description={"Model peak vs. off-peak ADR, turnover cleaning costs, platform fees, and net unlevered yield. Transparent formula, worked example, and instant top-of-card results."}
+  title={"STR (Airbnb / VRBO) Seasonality & Net Yield Calc"}
+  description={"Model peak, shoulder, and off-season ADR, occupancy, turnover cleaning fees, platform fees, and net cash flow yield for short-term rentals."}
   h1={"Short-Term Rental (Airbnb / VRBO) Seasonality & Net Yield Calculator"}
   lead={"Model peak vs. off-peak ADR, turnover cleaning costs, platform fees, and net unlevered yield."}
   instructions="Adjust your project inputs below. On mobile and tablet, live results stay right at the top for instant comparison."
   formulaHeading="Calculation Methodology & Formula"
-  formulaIntro="This tool runs transparent client-side math using the equation below without hiding unit conversions or margins."
+  formulaIntro={"Weighting nightly rate and occupancy across three distinct seasons avoids the classic mistake of extrapolating summer peak revenue across a full year."}
   formulas={[
     { text: "NOI = (Room Revenue + Guest Cleaning Fees) − Platform Fees − Turn Cleaning − Fixed OpEx", highlight: true },
   ]}
@@ -19,8 +19,10 @@ import { RealEstateIncentivesIsland } from '../../components/calculators/domains
   exampleIntro={"Illustrative STR Net Yield scenario using editable starter values:"}
   exampleInputs={["$450k basis, 130 peak @ $310 + 90 off-peak @ $185, 3-night avg"]}
   exampleOutputs={[{"text":"60.3% occupancy, ~$68k gross, net cap rate calculated live","tone":"copper"}]}
-  exampleDisclaimer="Illustrative example only — replace starter numbers with your own quotes, datasheets, utility bills, or local code values."
-  limitations={["Results reflect only the assumptions and unit prices entered; local utility rates, market pricing, and material waste vary by region.","Starter values are illustrative examples only and do not represent universal U.S. prices or guaranteed financial returns."]}
+  exampleDisclaimer={"Illustrative underwriting inputs — replace with actual lender quotes, tax bracket, CPA schedules, and active state rebate portal caps."}
+  howToSteps={["Plug in your deal purchase price, financing terms, utility spend, or subcontractor bids inside STR (Airbnb / VRBO) Seasonality & Net Yield.","Compare net cash flow, DSCR, tax shield, or stacked rebate totals right in the summary card.","Verify lender covenants, tax filings, and state rebate reservations before closing or purchasing equipment."]}
+  faqs={[{"q":"Should cleaning fees be counted as pure profit on an STR?","a":"No—treat guest cleaning fees as pass-through offsets against actual cleaner invoices so turnover costs never inflate projected net operating income."},{"q":"What hidden STR costs reduce net yield?","a":"Host platform fees (typically 3%–15%), local occupancy taxes, furnishings replacement, dynamic pricing software, and higher utility/STR insurance bills."}]}
+  limitations={["Financial screening estimate only; not tax, legal, appraisal, or investment advice.","Tax rules (including IRC § 168(k) bonus depreciation) and state-administered HOMES/HEAR incentives depend on acquisition dates, income tiers, and active program funding."]}
   sources={[{"label":"IRS OBBBA / DOE (2026)","detail":"IRC § 168(k) 100% bonus depreciation (post-Jan 19, 2025; Notice 2026-11) and DOE state-administered HOMES/HEAR caps."}]}
   related={[{"href":"/calculators/project-estimate/","title":"Project Estimate Ledger","description":"Build itemized rehab and contractor project bids."},{"href":"/calculators/construction-cash-flow/","title":"Construction Cash Flow","description":"Project inflows, draw delays, and working capital gaps."},{"href":"/calculators/profit-margin/","title":"Profit Margin Calculator","description":"Verify gross margin vs. markup on project pricing."}]}
 >

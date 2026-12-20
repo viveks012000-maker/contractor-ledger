@@ -5,13 +5,13 @@ import { GeneratorsBackupIsland } from '../../components/calculators/domains/Gen
 
 <CalculatorPageShell
   calculatorId={"server-rack-ups-runtime"}
-  title={"Home Lab / Server Rack UPS Runtime & VA-to-Watts Calculator | Contractor Ledger"}
-  description={"Convert VA ratings to real Watts using power factor and estimate rack backup runtime in minutes. Transparent formula, worked example, and instant top-of-card results."}
+  title={"Server Rack UPS Runtime & VA-to-Watts Calculator"}
+  description={"Convert rack power draw between VA and true Watts using power factor, verify UPS continuous load margin, and estimate battery runtime minutes."}
   h1={"Home Lab / Server Rack UPS Runtime & VA-to-Watts Calculator"}
   lead={"Convert VA ratings to real Watts using power factor and estimate rack backup runtime in minutes."}
   instructions="Adjust your project inputs below. On mobile and tablet, live results stay right at the top for instant comparison."
   formulaHeading="Calculation Methodology & Formula"
-  formulaIntro="This tool runs transparent client-side math using the equation below without hiding unit conversions or margins."
+  formulaIntro={"Matching both real Watts and apparent VA prevents overloading a UPS while realistic power-factor math shows true runtime across network gear and servers."}
   formulas={[
     { text: "UPS Max Watts = VA × UPS PF; Load VA = Watts ÷ Load PF; Runtime min = (Wh × Eff ÷ W) × 60", highlight: true },
   ]}
@@ -19,8 +19,10 @@ import { GeneratorsBackupIsland } from '../../components/calculators/domains/Gen
   exampleIntro={"Illustrative UPS Runtime & VA/W scenario using editable starter values:"}
   exampleInputs={["1,500 VA UPS (0.67 PF = 1,005 W max), 216 Wh","320 W server load @ 0.92 PF, 75% eff."]}
   exampleOutputs={[{"text":"Load = 348 VA (31.8% W / 23.2% VA)","tone":"normal"},{"text":"Estimated runtime = 30.4 min","tone":"copper"}]}
-  exampleDisclaimer="Illustrative example only — replace starter numbers with your own quotes, datasheets, utility bills, or local code values."
-  limitations={["Results reflect only the assumptions and unit prices entered; local utility rates, market pricing, and material waste vary by region.","Starter values are illustrative examples only and do not represent universal U.S. prices or guaranteed financial returns."]}
+  exampleDisclaimer={"Illustrative equipment load inputs — confirm running watts, starting LRA, fuel supply pressure, and transfer-switch bonding from nameplates."}
+  howToSteps={["Enter nameplate electrical ratings, runtimes, pipe/conduit runs, or fuel reserves into Server Rack UPS Runtime & VA-to-Watts.","Check the highlighted pass/fail or sizing metric in the dark result panel.","Verify final transfer-switch configuration, grounding/neutral bond, and fuel clearance with a licensed pro."]}
+  faqs={[{"q":"Why is a 1,500 VA UPS not equal to 1,500 Watts?","a":"Power factor (typically 0.6–0.9 on consumer/SMB UPS units) sets real Watt capacity—a 1,500 VA UPS at 0.6 PF safely delivers only 900 Watts."},{"q":"What load percentage should a rack UPS target?","a":"Running at 50%–75% of rated capacity preserves headroom for startup spikes and gives meaningful graceful-shutdown runtime."}]}
+  limitations={["Educational backup-power screening only; portable generators must run outdoors at least 20 ft from openings (CPSC CO guidance) and connect via listed transfer gear to prevent backfeeding.","Gas piping, raceway fill, and surge protection selections must be verified against adopted NFPA 54/70 codes and local inspector requirements."]}
   sources={[{"label":"CPSC, NFPA 54 & NEC","detail":"CPSC 20-ft CO clearance & anti-backfeed rules, NFPA 54 gas piping, Chapter 9 Tables 1/4/5, and UL 1449."}]}
   related={[{"href":"/calculators/generator-surge-sizing/","title":"Generator Surge Sizing","description":"Compare running watts, VA, and motor starting inrush."},{"href":"/calculators/backup-battery-runtime/","title":"Backup Battery Runtime","description":"Estimate battery runtime for outage essentials and medical loads."},{"href":"/calculators/bonded-vs-floating-neutral-matcher/","title":"Neutral Bond Matcher","description":"Match bonded vs. floating generator neutral to your switch."}]}
 >

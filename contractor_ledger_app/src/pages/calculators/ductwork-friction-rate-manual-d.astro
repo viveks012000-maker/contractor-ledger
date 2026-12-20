@@ -5,13 +5,13 @@ import { HvacEnvelopeIsland } from '../../components/calculators/domains/HvacEnv
 
 <CalculatorPageShell
   calculatorId={"ductwork-friction-rate-manual-d"}
-  title={"Ductwork Friction Rate & Static Pressure (Manual D) Calculator | Contractor Ledger"}
-  description={"Compute Available Static Pressure (ASP) and Friction Rate per 100 ft TEL for residential ducts. Transparent formula, worked example, and instant top-of-card results."}
+  title={"Ductwork Friction Rate Calculator (ACCA Manual D)"}
+  description={"Compute Available Static Pressure (ASP) and friction rate per 100 ft of equivalent length for preliminary residential duct sizing."}
   h1={"Ductwork Friction Rate & Static Pressure (Manual D) Calculator"}
   lead={"Compute Available Static Pressure (ASP) and Friction Rate per 100 ft TEL for residential ducts."}
   instructions="Adjust your project inputs below. On mobile and tablet, live results stay right at the top for instant comparison."
   formulaHeading="Calculation Methodology & Formula"
-  formulaIntro="This tool runs transparent client-side math using the equation below without hiding unit conversions or margins."
+  formulaIntro={"Subtracting coil, filter, register, and damper pressure drops from blower external static pressure yields ASP, which divided by Total Effective Length gives friction rate."}
   formulas={[
     { text: "ASP = Blower External Static − Component Losses; FR = (ASP × 100) ÷ TEL", highlight: true },
   ]}
@@ -19,8 +19,10 @@ import { HvacEnvelopeIsland } from '../../components/calculators/domains/HvacEnv
   exampleIntro={"Illustrative Manual D Friction Rate scenario using editable starter values:"}
   exampleInputs={["0.50\" external static, 0.34\" losses, 220 ft TEL"]}
   exampleOutputs={[{"text":"ASP = 0.16 in. WC → FR = 0.073 in. WC/100 ft (OK)","tone":"copper"}]}
-  exampleDisclaimer="Illustrative example only — replace starter numbers with your own quotes, datasheets, utility bills, or local code values."
-  limitations={["Preliminary planning and educational estimate only — not a stamped engineering design, permit approval, tax return, or code-compliance certificate.","Verify applicable local code editions, manufacturer datasheets, and site-specific conditions with a licensed professional before acting."]}
+  exampleDisclaimer={"Example climate and home specs only — substitute your Manual J load report, fuel bills, equipment AHRI ratings, and blower-door data."}
+  howToSteps={["Provide your home area, utility prices, equipment ratings (SEER2/HSPF2/COP), or envelope R-values in Ductwork Friction Rate Calculator (ACCA Manual D).","Review the calculated load, balance point, or annual operating cost delta at the top of the card.","Validate sizing and refrigerant charge requirements against OEM submittals before installation."]}
+  faqs={[{"q":"Why does high static pressure hurt modern HVAC efficiency?","a":"Excess friction forces blowers to work harder, lowers airflow (CFM/ton), reduces coil efficiency, increases noise, and can shorten motor life."},{"q":"What is a typical Manual D friction rate range?","a":"Many residential designs fall roughly between 0.06 and 0.12 in. WC per 100 ft, though actual TEL and ASP must be calculated for each job."}]}
+  limitations={["Preliminary HVAC and building-envelope estimate; equipment tonnage, duct static pressure, and refrigerant charge must follow ACCA Manual J/D/S and OEM instructions.","Energy savings fluctuate with local heating/cooling degree days, thermostat schedules, utility rate escalations, and air infiltration."]}
   sources={[{"label":"ACCA, ASHRAE & DOE","detail":"ACCA Manual J/D concepts, ASHRAE 62.2 ventilation rate, and DOE/EIA thermal conversions (1 therm = 100,000 BTU)."}]}
   related={[{"href":"/calculators/heat-pump-induction-payback/","title":"Heat Pump Payback","description":"Compare gas vs. heat pump & induction annual energy costs."},{"href":"/calculators/hvac-manual-j-block-load/","title":"Manual J Block Load","description":"Run a preliminary tonnage check before full Manual J."},{"href":"/calculators/hvac-flat-rate-pricing/","title":"HVAC Flat Rate Pricing","description":"Price HVAC repairs and service quotes with target margin."}]}
 >
