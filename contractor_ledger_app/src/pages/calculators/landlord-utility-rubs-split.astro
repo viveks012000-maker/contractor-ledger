@@ -1,0 +1,28 @@
+---
+import CalculatorPageShell from '../../components/layout/CalculatorPageShell.astro';
+import { RealEstateIncentivesIsland } from '../../components/calculators/domains/RealEstateIncentivesIsland';
+---
+
+<CalculatorPageShell
+  calculatorId={"landlord-utility-rubs-split"}
+  title={"Landlord Utility Sub-Metering & RUBS Split Calculator | Contractor Ledger"}
+  description={"Allocate master-metered multifamily utility bills by weighted square footage and occupancy. Transparent formula, worked example, and instant top-of-card results."}
+  h1={"Landlord Utility Sub-Metering & RUBS Split Calculator"}
+  lead={"Allocate master-metered multifamily utility bills by weighted square footage and occupancy."}
+  instructions="Adjust your project inputs below. On mobile and tablet, live results stay right at the top for instant comparison."
+  formulaHeading="Calculation Methodology & Formula"
+  formulaIntro="This tool runs transparent client-side math using the equation below without hiding unit conversions or margins."
+  formulas={[
+    { text: "Unit Share = w_sqft × (Unit SqFt ÷ Total SqFt) + (1 − w_sqft) × (Unit Occ ÷ Total Occ)", highlight: true },
+  ]}
+  formulaNote="All intermediate math uses full floating-point precision and rounds only at presentation or purchasing steps."
+  exampleIntro={"Illustrative RUBS Utility Split scenario using editable starter values:"}
+  exampleInputs={["$1,850 bill, 10% common deduction, 50/50 weight, 1,050/8,400 sq ft"]}
+  exampleOutputs={[{"text":"Billable pool = $1,665 → Unit share 11.81% ($196.56/mo)","tone":"copper"}]}
+  exampleDisclaimer="Illustrative example only — replace starter numbers with your own quotes, datasheets, utility bills, or local code values."
+  limitations={["Results reflect only the assumptions and unit prices entered; local utility rates, market pricing, and material waste vary by region.","Starter values are illustrative examples only and do not represent universal U.S. prices or guaranteed financial returns."]}
+  sources={[{"label":"IRS OBBBA / DOE (2026)","detail":"IRC § 168(k) 100% bonus depreciation (post-Jan 19, 2025; Notice 2026-11) and DOE state-administered HOMES/HEAR caps."}]}
+  related={[{"href":"/calculators/project-estimate/","title":"Project Estimate Ledger","description":"Build itemized rehab and contractor project bids."},{"href":"/calculators/construction-cash-flow/","title":"Construction Cash Flow","description":"Project inflows, draw delays, and working capital gaps."},{"href":"/calculators/profit-margin/","title":"Profit Margin Calculator","description":"Verify gross margin vs. markup on project pricing."}]}
+>
+  <RealEstateIncentivesIsland calculatorId={"landlord-utility-rubs-split"} client:load />
+</CalculatorPageShell>

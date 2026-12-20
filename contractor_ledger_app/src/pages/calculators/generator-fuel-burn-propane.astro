@@ -1,0 +1,28 @@
+---
+import CalculatorPageShell from '../../components/layout/CalculatorPageShell.astro';
+import { GeneratorsBackupIsland } from '../../components/calculators/domains/GeneratorsBackupIsland';
+---
+
+<CalculatorPageShell
+  calculatorId={"generator-fuel-burn-propane"}
+  title={"Generator Fuel Burn, Propane Runtime & Cold Vaporization Calculator | Contractor Ledger"}
+  description={"Estimate backup fuel runtime days and check cold-weather LP tank vaporization limits. Transparent formula, worked example, and instant top-of-card results."}
+  h1={"Generator Fuel Burn, Propane Runtime & Cold Vaporization Calculator"}
+  lead={"Estimate backup fuel runtime days and check cold-weather LP tank vaporization limits."}
+  instructions="Adjust your project inputs below. On mobile and tablet, live results stay right at the top for instant comparison."
+  formulaHeading="Calculation Methodology & Formula"
+  formulaIntro="This tool runs transparent client-side math using the equation below without hiding unit conversions or margins."
+  formulas={[
+    { text: "Runtime (hrs) = Usable Gallons ÷ Burn Rate (gal/hr); LP Heat ≈ 91,500 BTU/gal", highlight: true },
+  ]}
+  formulaNote="All intermediate math uses full floating-point precision and rounds only at presentation or purchasing steps."
+  exampleIntro={"Illustrative Generator Fuel & Propane scenario using editable starter values:"}
+  exampleInputs={["100 gal usable LP in 250-gal tank @ 25°F","1.6 gal/hr burn rate, $3.10/gal"]}
+  exampleOutputs={[{"text":"Runtime = 62.5 hrs (2.6 days)","tone":"normal"},{"text":"Cold LP vaporization check: 171k vs 146k BTU/hr","tone":"copper"}]}
+  exampleDisclaimer="Illustrative example only — replace starter numbers with your own quotes, datasheets, utility bills, or local code values."
+  limitations={["Preliminary planning and educational estimate only — not a stamped engineering design, permit approval, tax return, or code-compliance certificate.","Verify applicable local code editions, manufacturer datasheets, and site-specific conditions with a licensed professional before acting."]}
+  sources={[{"label":"CPSC, NFPA 54 & NEC","detail":"CPSC 20-ft CO clearance & anti-backfeed rules, NFPA 54 gas piping, Chapter 9 Tables 1/4/5, and UL 1449."}]}
+  related={[{"href":"/calculators/generator-surge-sizing/","title":"Generator Surge Sizing","description":"Compare running watts, VA, and motor starting inrush."},{"href":"/calculators/backup-battery-runtime/","title":"Backup Battery Runtime","description":"Estimate battery runtime for outage essentials and medical loads."},{"href":"/calculators/bonded-vs-floating-neutral-matcher/","title":"Neutral Bond Matcher","description":"Match bonded vs. floating generator neutral to your switch."}]}
+>
+  <GeneratorsBackupIsland calculatorId={"generator-fuel-burn-propane"} client:load />
+</CalculatorPageShell>

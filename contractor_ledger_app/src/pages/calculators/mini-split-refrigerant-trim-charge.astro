@@ -1,0 +1,28 @@
+---
+import CalculatorPageShell from '../../components/layout/CalculatorPageShell.astro';
+import { HvacEnvelopeIsland } from '../../components/calculators/domains/HvacEnvelopeIsland';
+---
+
+<CalculatorPageShell
+  calculatorId={"mini-split-refrigerant-trim-charge"}
+  title={"Mini-Split Multi-Zone Line-Set Length & Refrigerant Trim Charge Calculator | Contractor Ledger"}
+  description={"Total multi-zone line-set feet beyond factory pre-charge and compute extra refrigerant ounces. Transparent formula, worked example, and instant top-of-card results."}
+  h1={"Mini-Split Multi-Zone Line-Set Length & Refrigerant Trim Charge Calculator"}
+  lead={"Total multi-zone line-set feet beyond factory pre-charge and compute extra refrigerant ounces."}
+  instructions="Adjust your project inputs below. On mobile and tablet, live results stay right at the top for instant comparison."
+  formulaHeading="Calculation Methodology & Formula"
+  formulaIntro="This tool runs transparent client-side math using the equation below without hiding unit conversions or margins."
+  formulas={[
+    { text: "Additional oz = max(0, Total Run ft − Pre-Charge ft) × oz/extra ft", highlight: true },
+  ]}
+  formulaNote="All intermediate math uses full floating-point precision and rounds only at presentation or purchasing steps."
+  exampleIntro={"Illustrative Mini-Split Trim Charge scenario using editable starter values:"}
+  exampleInputs={["Zones: 35 + 40 + 45 = 120 ft; 98 ft pre-charged","0.22 oz per extra ft, $32/lb"]}
+  exampleOutputs={[{"text":"Excess = 22 ft → Trim charge = 4.8 oz (0.3 lb)","tone":"copper"}]}
+  exampleDisclaimer="Illustrative example only — replace starter numbers with your own quotes, datasheets, utility bills, or local code values."
+  limitations={["Preliminary planning and educational estimate only — not a stamped engineering design, permit approval, tax return, or code-compliance certificate.","Verify applicable local code editions, manufacturer datasheets, and site-specific conditions with a licensed professional before acting."]}
+  sources={[{"label":"ACCA, ASHRAE & DOE","detail":"ACCA Manual J/D concepts, ASHRAE 62.2 ventilation rate, and DOE/EIA thermal conversions (1 therm = 100,000 BTU)."}]}
+  related={[{"href":"/calculators/heat-pump-induction-payback/","title":"Heat Pump Payback","description":"Compare gas vs. heat pump & induction annual energy costs."},{"href":"/calculators/hvac-manual-j-block-load/","title":"Manual J Block Load","description":"Run a preliminary tonnage check before full Manual J."},{"href":"/calculators/hvac-flat-rate-pricing/","title":"HVAC Flat Rate Pricing","description":"Price HVAC repairs and service quotes with target margin."}]}
+>
+  <HvacEnvelopeIsland calculatorId={"mini-split-refrigerant-trim-charge"} client:load />
+</CalculatorPageShell>

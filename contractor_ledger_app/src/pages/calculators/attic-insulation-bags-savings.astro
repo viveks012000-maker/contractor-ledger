@@ -1,0 +1,28 @@
+---
+import CalculatorPageShell from '../../components/layout/CalculatorPageShell.astro';
+import { HvacEnvelopeIsland } from '../../components/calculators/domains/HvacEnvelopeIsland';
+---
+
+<CalculatorPageShell
+  calculatorId={"attic-insulation-bags-savings"}
+  title={"Attic Insulation Upgrade Bags, R-Value & Energy Savings Calculator | Contractor Ledger"}
+  description={"Count blown-in insulation bags, material cost, annual MMBtu saved, and payback. Transparent formula, worked example, and instant top-of-card results."}
+  h1={"Attic Insulation Upgrade Bags, R-Value & Energy Savings Calculator"}
+  lead={"Count blown-in insulation bags, material cost, annual MMBtu saved, and payback."}
+  instructions="Adjust your project inputs below. On mobile and tablet, live results stay right at the top for instant comparison."
+  formulaHeading="Calculation Methodology & Formula"
+  formulaIntro="This tool runs transparent client-side math using the equation below without hiding unit conversions or margins."
+  formulas={[
+    { text: "Bags = ceil(Area ÷ SqFt per Bag); ΔMMBtu = (1/R_old − 1/R_new) × Area × HDD × 24 ÷ 1,000,000", highlight: true },
+  ]}
+  formulaNote="All intermediate math uses full floating-point precision and rounds only at presentation or purchasing steps."
+  exampleIntro={"Illustrative Attic Insulation Bags scenario using editable starter values:"}
+  exampleInputs={["1,600 sq ft, R-11 → R-49, 22 sq ft/bag @ $18.50","4,800 HDD, $22/MMBtu heat cost"]}
+  exampleOutputs={[{"text":"Buy 73 bags ($1,350.50)","tone":"normal"},{"text":"Est. savings ≈ $286.65/yr (4.7 yr payback)","tone":"copper"}]}
+  exampleDisclaimer="Illustrative example only — replace starter numbers with your own quotes, datasheets, utility bills, or local code values."
+  limitations={["Results reflect only the assumptions and unit prices entered; local utility rates, market pricing, and material waste vary by region.","Starter values are illustrative examples only and do not represent universal U.S. prices or guaranteed financial returns."]}
+  sources={[{"label":"ACCA, ASHRAE & DOE","detail":"ACCA Manual J/D concepts, ASHRAE 62.2 ventilation rate, and DOE/EIA thermal conversions (1 therm = 100,000 BTU)."}]}
+  related={[{"href":"/calculators/heat-pump-induction-payback/","title":"Heat Pump Payback","description":"Compare gas vs. heat pump & induction annual energy costs."},{"href":"/calculators/hvac-manual-j-block-load/","title":"Manual J Block Load","description":"Run a preliminary tonnage check before full Manual J."},{"href":"/calculators/hvac-flat-rate-pricing/","title":"HVAC Flat Rate Pricing","description":"Price HVAC repairs and service quotes with target margin."}]}
+>
+  <HvacEnvelopeIsland calculatorId={"attic-insulation-bags-savings"} client:load />
+</CalculatorPageShell>

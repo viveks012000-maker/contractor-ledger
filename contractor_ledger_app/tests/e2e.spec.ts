@@ -317,7 +317,8 @@ test.describe('Contractor Ledger End-to-End Suite', () => {
     await expect(trigger).toHaveAttribute('aria-expanded', 'true');
     await expect(navigation).toBeVisible();
     await expect(navigation.getByRole('link', { name: 'Home' })).toBeVisible();
-    await expect(navigation.locator('a[href^="/calculators/"]')).toHaveCount(CALCULATORS.length);
+    await expect(navigation.locator('a[href^="/calculators/"]')).toHaveCount(6);
+    await expect(navigation.locator('a[href^="/#cat-"]')).toHaveCount(12);
     await expect(navigation.getByRole('link', { name: 'Project Estimate' })).toHaveAttribute('aria-current', 'page');
     const lastLink = navigation.getByRole('link', { name: 'Contact' });
     if ((page.viewportSize()?.height ?? 0) < 600) {
@@ -603,17 +604,21 @@ test.describe('Contractor Ledger End-to-End Suite', () => {
     }
   });
 
-  test('Homepage displays exactly 31 unique calculators across 5 categories and supports filtering and search', async ({ page }) => {
+  test('Homepage displays exactly 100 unique calculators across 12 categories and supports filtering and search', async ({ page }) => {
     await gotoInteractiveRoute(page, '/');
-    await expect(page.locator('#core-calculators a[data-calc-card="true"]')).toHaveCount(31);
+    await expect(page.locator('#core-calculators a[data-calc-card="true"]')).toHaveCount(100);
 
     // Filter by Electrical & Energy
     await page.getByRole('button', { name: 'Electrical & Energy (5)' }).click();
     await expect(page.locator('#core-calculators a[data-calc-card="true"]:visible')).toHaveCount(5);
 
+    // Filter by EV Charging
+    await page.getByRole('button', { name: 'EV Charging (10)' }).click();
+    await expect(page.locator('#core-calculators a[data-calc-card="true"]:visible')).toHaveCount(10);
+
     // Filter by keyword search
-    await page.getByRole('button', { name: 'All (31)' }).click();
-    await expect(page.locator('#core-calculators a[data-calc-card="true"]:visible')).toHaveCount(31);
+    await page.getByRole('button', { name: 'All (100)' }).click();
+    await expect(page.locator('#core-calculators a[data-calc-card="true"]:visible')).toHaveCount(100);
     const search = page.locator('#calculator-directory-search');
     await search.fill('retainage');
     await expect(page.locator('#core-calculators a[data-calc-card="true"]:visible')).toHaveCount(2);
@@ -627,7 +632,7 @@ test.describe('Contractor Ledger End-to-End Suite', () => {
     await search.fill('no-such-tool-xyz');
     await expect(page.locator('#calculator-empty-state')).toBeVisible();
     await page.locator('#calculator-clear-filter').click();
-    await expect(page.locator('#core-calculators a[data-calc-card="true"]:visible')).toHaveCount(31);
+    await expect(page.locator('#core-calculators a[data-calc-card="true"]:visible')).toHaveCount(100);
   });
 
   test('New construction, trade, financial, and electrical calculators hydrate, compute, reset, and transfer cleanly', async ({ page }) => {

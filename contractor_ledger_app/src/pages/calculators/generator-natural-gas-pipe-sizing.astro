@@ -1,0 +1,28 @@
+---
+import CalculatorPageShell from '../../components/layout/CalculatorPageShell.astro';
+import { GeneratorsBackupIsland } from '../../components/calculators/domains/GeneratorsBackupIsland';
+---
+
+<CalculatorPageShell
+  calculatorId={"generator-natural-gas-pipe-sizing"}
+  title={"Standby Generator Natural Gas Pipe Sizing & Pressure Drop Calculator | Contractor Ledger"}
+  description={"Screen Schedule 40 natural gas pipe diameter against 0.5 in. WC pressure drop across generator and home loads. Transparent formula, worked example, and instant top-of-card results."}
+  h1={"Standby Generator Natural Gas Pipe Sizing & Pressure Drop Calculator"}
+  lead={"Screen Schedule 40 natural gas pipe diameter against 0.5 in. WC pressure drop across generator and home loads."}
+  instructions="Adjust your project inputs below. On mobile and tablet, live results stay right at the top for instant comparison."
+  formulaHeading="Calculation Methodology & Formula"
+  formulaIntro="This tool runs transparent client-side math using the equation below without hiding unit conversions or margins."
+  formulas={[
+    { text: "CFH = Total BTU/hr ÷ 1,000; Spitzglass ΔP check against 0.5 in. WC limit", highlight: true },
+  ]}
+  formulaNote="All intermediate math uses full floating-point precision and rounds only at presentation or purchasing steps."
+  exampleIntro={"Illustrative Gas Pipe Sizing scenario using editable starter values:"}
+  exampleInputs={["250k BTU generator + 100k other appliances","60 ft equivalent length, 1-1/4\" Sch 40"]}
+  exampleOutputs={[{"text":"Total = 350 CFH → ΔP check reported","tone":"normal"},{"text":"Minimum pipe meeting ≤0.5 in. WC displayed","tone":"copper"}]}
+  exampleDisclaimer="Illustrative example only — replace starter numbers with your own quotes, datasheets, utility bills, or local code values."
+  limitations={["Preliminary planning and educational estimate only — not a stamped engineering design, permit approval, tax return, or code-compliance certificate.","Verify applicable local code editions, manufacturer datasheets, and site-specific conditions with a licensed professional before acting."]}
+  sources={[{"label":"CPSC, NFPA 54 & NEC","detail":"CPSC 20-ft CO clearance & anti-backfeed rules, NFPA 54 gas piping, Chapter 9 Tables 1/4/5, and UL 1449."}]}
+  related={[{"href":"/calculators/generator-surge-sizing/","title":"Generator Surge Sizing","description":"Compare running watts, VA, and motor starting inrush."},{"href":"/calculators/backup-battery-runtime/","title":"Backup Battery Runtime","description":"Estimate battery runtime for outage essentials and medical loads."},{"href":"/calculators/bonded-vs-floating-neutral-matcher/","title":"Neutral Bond Matcher","description":"Match bonded vs. floating generator neutral to your switch."}]}
+>
+  <GeneratorsBackupIsland calculatorId={"generator-natural-gas-pipe-sizing"} client:load />
+</CalculatorPageShell>

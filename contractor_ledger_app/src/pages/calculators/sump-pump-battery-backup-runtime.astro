@@ -1,0 +1,28 @@
+---
+import CalculatorPageShell from '../../components/layout/CalculatorPageShell.astro';
+import { GeneratorsBackupIsland } from '../../components/calculators/domains/GeneratorsBackupIsland';
+---
+
+<CalculatorPageShell
+  calculatorId={"sump-pump-battery-backup-runtime"}
+  title={"Sump Pump Battery Backup Runtime Calculator | Contractor Ledger"}
+  description={"Estimate pump cycles and storm-outage runtime hours from deep-cycle Ah and duty frequency. Transparent formula, worked example, and instant top-of-card results."}
+  h1={"Sump Pump Battery Backup Runtime Calculator"}
+  lead={"Estimate pump cycles and storm-outage runtime hours from deep-cycle Ah and duty frequency."}
+  instructions="Adjust your project inputs below. On mobile and tablet, live results stay right at the top for instant comparison."
+  formulaHeading="Calculation Methodology & Formula"
+  formulaIntro="This tool runs transparent client-side math using the equation below without hiding unit conversions or margins."
+  formulas={[
+    { text: "Wh/Cycle = Watts × (Seconds ÷ 3,600); Total Cycles = floor(Effective Wh ÷ Wh/Cycle)", highlight: true },
+  ]}
+  formulaNote="All intermediate math uses full floating-point precision and rounds only at presentation or purchasing steps."
+  exampleIntro={"Illustrative Sump Pump Backup scenario using editable starter values:"}
+  exampleInputs={["100Ah @ 12V AGM (50% DoD), 85% inverter eff.","400W pump, 20 sec/cycle, 12 cycles/hr"]}
+  exampleOutputs={[{"text":"Effective energy = 510 Wh (2.22 Wh/cycle)","tone":"normal"},{"text":"Runtime ≈ 19.1 hrs (229 cycles)","tone":"copper"}]}
+  exampleDisclaimer="Illustrative example only — replace starter numbers with your own quotes, datasheets, utility bills, or local code values."
+  limitations={["Results reflect only the assumptions and unit prices entered; local utility rates, market pricing, and material waste vary by region.","Starter values are illustrative examples only and do not represent universal U.S. prices or guaranteed financial returns."]}
+  sources={[{"label":"CPSC, NFPA 54 & NEC","detail":"CPSC 20-ft CO clearance & anti-backfeed rules, NFPA 54 gas piping, Chapter 9 Tables 1/4/5, and UL 1449."}]}
+  related={[{"href":"/calculators/generator-surge-sizing/","title":"Generator Surge Sizing","description":"Compare running watts, VA, and motor starting inrush."},{"href":"/calculators/backup-battery-runtime/","title":"Backup Battery Runtime","description":"Estimate battery runtime for outage essentials and medical loads."},{"href":"/calculators/bonded-vs-floating-neutral-matcher/","title":"Neutral Bond Matcher","description":"Match bonded vs. floating generator neutral to your switch."}]}
+>
+  <GeneratorsBackupIsland calculatorId={"sump-pump-battery-backup-runtime"} client:load />
+</CalculatorPageShell>

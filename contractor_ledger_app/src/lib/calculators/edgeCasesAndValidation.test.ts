@@ -28,15 +28,16 @@ import { calculateGeneratorSurgeSizing } from './generatorSurgeSizing';
 import { calculateOffGridWireBattery, NEC_TABLE_8_RESISTANCE_OHMS_PER_1000FT } from './offGridWireBattery';
 import { saveEstimateTransfer, loadEstimateTransfer, clearEstimateTransfer } from '../financial/transfer';
 
-describe('Registry & Route Integrity (Exact 31 Calculators)', () => {
-  it('contains exactly 31 unique calculators distributed across 5 categories without duplicates', () => {
-    expect(TOTAL_CALCULATORS).toBe(31);
-    expect(CALCULATORS).toHaveLength(31);
+describe('Registry & Route Integrity (Exact 100 Calculators)', () => {
+  it('contains exactly 100 unique calculators distributed across 12 categories without duplicates', () => {
+    expect(TOTAL_CALCULATORS).toBe(100);
+    expect(CALCULATORS).toHaveLength(100);
+    expect(CALCULATOR_CATEGORIES).toHaveLength(12);
 
     const ids = new Set(CALCULATORS.map(c => c.id));
     const hrefs = new Set(CALCULATORS.map(c => c.href));
-    expect(ids.size).toBe(31);
-    expect(hrefs.size).toBe(31);
+    expect(ids.size).toBe(100);
+    expect(hrefs.size).toBe(100);
 
     for (const calc of CALCULATORS) {
       expect(calc.href.startsWith('/calculators/')).toBe(true);
@@ -48,7 +49,7 @@ describe('Registry & Route Integrity (Exact 31 Calculators)', () => {
       (sum, cat) => sum + CALCULATORS.filter(c => c.categoryId === cat.id).length,
       0
     );
-    expect(totalCategorized).toBe(31);
+    expect(totalCategorized).toBe(100);
   });
 });
 

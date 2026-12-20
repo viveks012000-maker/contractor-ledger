@@ -1,0 +1,28 @@
+---
+import CalculatorPageShell from '../../components/layout/CalculatorPageShell.astro';
+import { HvacEnvelopeIsland } from '../../components/calculators/domains/HvacEnvelopeIsland';
+---
+
+<CalculatorPageShell
+  calculatorId={"electric-tankless-water-heater-sizing"}
+  title={"Electric Tankless Water Heater GPM, Temp Rise & Breaker Load Calculator | Contractor Ledger"}
+  description={"Calculate required kW, total amps, and 40A double-pole breaker count from GPM and temperature rise. Transparent formula, worked example, and instant top-of-card results."}
+  h1={"Electric Tankless Water Heater GPM, Temp Rise & Breaker Load Calculator"}
+  lead={"Calculate required kW, total amps, and 40A double-pole breaker count from GPM and temperature rise."}
+  instructions="Adjust your project inputs below. On mobile and tablet, live results stay right at the top for instant comparison."
+  formulaHeading="Calculation Methodology & Formula"
+  formulaIntro="This tool runs transparent client-side math using the equation below without hiding unit conversions or margins."
+  formulas={[
+    { text: "kW = (500 × GPM × ΔT) ÷ (3,412.14 × Efficiency); Amps = (kW × 1,000) ÷ Volts", highlight: true },
+  ]}
+  formulaNote="All intermediate math uses full floating-point precision and rounds only at presentation or purchasing steps."
+  exampleIntro={"Illustrative Electric Tankless Sizing scenario using editable starter values:"}
+  exampleInputs={["3.5 GPM, 50°F inlet → 115°F outlet (65°F ΔT)","240V, 99% element efficiency"]}
+  exampleOutputs={[{"text":"Power = 33.7 kW (140.3 A → four 40A circuits)","tone":"copper"}]}
+  exampleDisclaimer="Illustrative example only — replace starter numbers with your own quotes, datasheets, utility bills, or local code values."
+  limitations={["Preliminary planning and educational estimate only — not a stamped engineering design, permit approval, tax return, or code-compliance certificate.","Verify applicable local code editions, manufacturer datasheets, and site-specific conditions with a licensed professional before acting."]}
+  sources={[{"label":"ACCA, ASHRAE & DOE","detail":"ACCA Manual J/D concepts, ASHRAE 62.2 ventilation rate, and DOE/EIA thermal conversions (1 therm = 100,000 BTU)."}]}
+  related={[{"href":"/calculators/heat-pump-induction-payback/","title":"Heat Pump Payback","description":"Compare gas vs. heat pump & induction annual energy costs."},{"href":"/calculators/hvac-manual-j-block-load/","title":"Manual J Block Load","description":"Run a preliminary tonnage check before full Manual J."},{"href":"/calculators/hvac-flat-rate-pricing/","title":"HVAC Flat Rate Pricing","description":"Price HVAC repairs and service quotes with target margin."}]}
+>
+  <HvacEnvelopeIsland calculatorId={"electric-tankless-water-heater-sizing"} client:load />
+</CalculatorPageShell>

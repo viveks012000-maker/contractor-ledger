@@ -1,0 +1,28 @@
+---
+import CalculatorPageShell from '../../components/layout/CalculatorPageShell.astro';
+import { RealEstateIncentivesIsland } from '../../components/calculators/domains/RealEstateIncentivesIsland';
+---
+
+<CalculatorPageShell
+  calculatorId={"property-tax-appeal-savings"}
+  title={"Property Tax Assessment Overvaluation & Appeal Savings Calculator | Contractor Ledger"}
+  description={"Estimate annual and 5-year net property tax savings after filing and contingency fees. Transparent formula, worked example, and instant top-of-card results."}
+  h1={"Property Tax Assessment Overvaluation & Appeal Savings Calculator"}
+  lead={"Estimate annual and 5-year net property tax savings after filing and contingency fees."}
+  instructions="Adjust your project inputs below. On mobile and tablet, live results stay right at the top for instant comparison."
+  formulaHeading="Calculation Methodology & Formula"
+  formulaIntro="This tool runs transparent client-side math using the equation below without hiding unit conversions or margins."
+  formulas={[
+    { text: "Annual Savings = max(0, Current Assessed − Market Value × Ratio) × Tax Rate %", highlight: true },
+  ]}
+  formulaNote="All intermediate math uses full floating-point precision and rounds only at presentation or purchasing steps."
+  exampleIntro={"Illustrative Property Tax Appeal scenario using editable starter values:"}
+  exampleInputs={["$520k assessed vs $445k comp value, 100% ratio, 1.4% rate"]}
+  exampleOutputs={[{"text":"Annual gross reduction = $1,050 (net 5-yr = $4,737.50)","tone":"copper"}]}
+  exampleDisclaimer="Illustrative example only — replace starter numbers with your own quotes, datasheets, utility bills, or local code values."
+  limitations={["Preliminary planning and educational estimate only — not a stamped engineering design, permit approval, tax return, or code-compliance certificate.","Verify applicable local code editions, manufacturer datasheets, and site-specific conditions with a licensed professional before acting."]}
+  sources={[{"label":"IRS OBBBA / DOE (2026)","detail":"IRC § 168(k) 100% bonus depreciation (post-Jan 19, 2025; Notice 2026-11) and DOE state-administered HOMES/HEAR caps."}]}
+  related={[{"href":"/calculators/project-estimate/","title":"Project Estimate Ledger","description":"Build itemized rehab and contractor project bids."},{"href":"/calculators/construction-cash-flow/","title":"Construction Cash Flow","description":"Project inflows, draw delays, and working capital gaps."},{"href":"/calculators/profit-margin/","title":"Profit Margin Calculator","description":"Verify gross margin vs. markup on project pricing."}]}
+>
+  <RealEstateIncentivesIsland calculatorId={"property-tax-appeal-savings"} client:load />
+</CalculatorPageShell>

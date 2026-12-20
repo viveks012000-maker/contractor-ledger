@@ -1,0 +1,28 @@
+---
+import CalculatorPageShell from '../../components/layout/CalculatorPageShell.astro';
+import { FramingSiteworkIsland } from '../../components/calculators/domains/FramingSiteworkIsland';
+---
+
+<CalculatorPageShell
+  calculatorId={"rebar-weight-lap-splice"}
+  title={"Rebar Weight, Lap Splice & Stirrup Spacing Calculator | Contractor Ledger"}
+  description={"Estimate stock bar counts including lap splice overlap, total tonnage, cost, and beam stirrups. Transparent formula, worked example, and instant top-of-card results."}
+  h1={"Rebar Weight, Lap Splice & Stirrup Spacing Calculator"}
+  lead={"Estimate stock bar counts including lap splice overlap, total tonnage, cost, and beam stirrups."}
+  instructions="Adjust your project inputs below. On mobile and tablet, live results stay right at the top for instant comparison."
+  formulaHeading="Calculation Methodology & Formula"
+  formulaIntro="This tool runs transparent client-side math using the equation below without hiding unit conversions or margins."
+  formulas={[
+    { text: "Effective Bar Gain = Stock ft − (Dia. × Multiplier ÷ 12); Bars = ceil(Run ft ÷ Gain)", highlight: true },
+  ]}
+  formulaNote="All intermediate math uses full floating-point precision and rounds only at presentation or purchasing steps."
+  exampleIntro={"Illustrative Rebar & Lap Splice scenario using editable starter values:"}
+  exampleInputs={["#4 rebar, 240 LF net, 20 ft stock, 40d lap (20\")"]}
+  exampleOutputs={[{"text":"14 bars needed, 187 lbs (0.094 tons)","tone":"copper"}]}
+  exampleDisclaimer="Illustrative example only — replace starter numbers with your own quotes, datasheets, utility bills, or local code values."
+  limitations={["Preliminary planning and educational estimate only — not a stamped engineering design, permit approval, tax return, or code-compliance certificate.","Verify applicable local code editions, manufacturer datasheets, and site-specific conditions with a licensed professional before acting."]}
+  sources={[{"label":"IRC (2021 / 2024)","detail":"IRC Table R507.6 deck joist spans, Section R311.7 stair geometry, Section R806.2 attic ventilation, and ASTM rebar weights."}]}
+  related={[{"href":"/calculators/deck-material-cost/","title":"Deck Material & Cost","description":"Estimate deck boards, fasteners, and contractor bid price."},{"href":"/calculators/concrete-quantity-cost/","title":"Concrete Quantity & Cost","description":"Calculate cubic yards, bags, and ready-mix pricing."},{"href":"/calculators/roofing-estimate/","title":"Roofing Estimate","description":"Compute sloped roof area, squares, and installation bid."}]}
+>
+  <FramingSiteworkIsland calculatorId={"rebar-weight-lap-splice"} client:load />
+</CalculatorPageShell>

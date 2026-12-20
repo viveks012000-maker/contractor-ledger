@@ -1,0 +1,28 @@
+---
+import CalculatorPageShell from '../../components/layout/CalculatorPageShell.astro';
+import { GeneratorsBackupIsland } from '../../components/calculators/domains/GeneratorsBackupIsland';
+---
+
+<CalculatorPageShell
+  calculatorId={"whole-house-surge-protector-sizer"}
+  title={"Whole-House Surge Protector (Type 1 vs. Type 2) & kA Sizer Calculator | Contractor Ledger"}
+  description={"Match UL 1449 SPD type, kA/phase rating, and VPR targets to install location and lightning risk. Transparent formula, worked example, and instant top-of-card results."}
+  h1={"Whole-House Surge Protector (Type 1 vs. Type 2) & kA Sizer Calculator"}
+  lead={"Match UL 1449 SPD type, kA/phase rating, and VPR targets to install location and lightning risk."}
+  instructions="Adjust your project inputs below. On mobile and tablet, live results stay right at the top for instant comparison."
+  formulaHeading="Calculation Methodology & Formula"
+  formulaIntro="This tool runs transparent client-side math using the equation below without hiding unit conversions or margins."
+  formulas={[
+    { text: "Line side of main → Type 1 SPD; Load side/breaker/subpanel → Type 2 SPD", highlight: true },
+  ]}
+  formulaNote="All intermediate math uses full floating-point precision and rounds only at presentation or purchasing steps."
+  exampleIntro={"Illustrative Whole-House SPD Sizer scenario using editable starter values:"}
+  exampleInputs={["Main panel load side, moderate exposure, sensitive electronics"]}
+  exampleOutputs={[{"text":"Type 2 SPD, 80 kA/phase minimum, 600–700V L-N VPR","tone":"copper"}]}
+  exampleDisclaimer="Illustrative example only — replace starter numbers with your own quotes, datasheets, utility bills, or local code values."
+  limitations={["Preliminary planning and educational estimate only — not a stamped engineering design, permit approval, tax return, or code-compliance certificate.","Verify applicable local code editions, manufacturer datasheets, and site-specific conditions with a licensed professional before acting."]}
+  sources={[{"label":"CPSC, NFPA 54 & NEC","detail":"CPSC 20-ft CO clearance & anti-backfeed rules, NFPA 54 gas piping, Chapter 9 Tables 1/4/5, and UL 1449."}]}
+  related={[{"href":"/calculators/generator-surge-sizing/","title":"Generator Surge Sizing","description":"Compare running watts, VA, and motor starting inrush."},{"href":"/calculators/backup-battery-runtime/","title":"Backup Battery Runtime","description":"Estimate battery runtime for outage essentials and medical loads."},{"href":"/calculators/bonded-vs-floating-neutral-matcher/","title":"Neutral Bond Matcher","description":"Match bonded vs. floating generator neutral to your switch."}]}
+>
+  <GeneratorsBackupIsland calculatorId={"whole-house-surge-protector-sizer"} client:load />
+</CalculatorPageShell>

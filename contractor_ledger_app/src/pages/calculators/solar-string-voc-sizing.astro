@@ -1,0 +1,28 @@
+---
+import CalculatorPageShell from '../../components/layout/CalculatorPageShell.astro';
+import { SolarBatteryIsland } from '../../components/calculators/domains/SolarBatteryIsland';
+---
+
+<CalculatorPageShell
+  calculatorId={"solar-string-voc-sizing"}
+  title={"Solar String Sizing & Cold-Weather Voc Voltage Limit Calculator | Contractor Ledger"}
+  description={"Check maximum series solar modules before exceeding inverter max DC input on cold mornings (NEC 690.7). Transparent formula, worked example, and instant top-of-card results."}
+  h1={"Solar String Sizing & Cold-Weather Voc Voltage Limit Calculator"}
+  lead={"Check maximum series solar modules before exceeding inverter max DC input on cold mornings (NEC 690.7)."}
+  instructions="Adjust your project inputs below. On mobile and tablet, live results stay right at the top for instant comparison."
+  formulaHeading="Calculation Methodology & Formula"
+  formulaIntro="This tool runs transparent client-side math using the equation below without hiding unit conversions or margins."
+  formulas={[
+    { text: "Cold Voc = STC Voc × [1 + (Temp Coeff %/°C ÷ 100) × (Record Low °C − 25)]", highlight: true },
+  ]}
+  formulaNote="All intermediate math uses full floating-point precision and rounds only at presentation or purchasing steps."
+  exampleIntro={"Illustrative Solar String Voc scenario using editable starter values:"}
+  exampleInputs={["37.2V Voc, -0.28%/°C coeff., -10°C record low","600V max inverter DC input"]}
+  exampleOutputs={[{"text":"Cold Voc/panel = 40.85 V","tone":"normal"},{"text":"Max panels in series = 14 panels (571.9 V)","tone":"copper"}]}
+  exampleDisclaimer="Illustrative example only — replace starter numbers with your own quotes, datasheets, utility bills, or local code values."
+  limitations={["Preliminary planning and educational estimate only — not a stamped engineering design, permit approval, tax return, or code-compliance certificate.","Verify applicable local code editions, manufacturer datasheets, and site-specific conditions with a licensed professional before acting."]}
+  sources={[{"label":"NFPA 70 (NEC) & DOE/NREL","detail":"NEC 690.7 cold-weather Voc limits, Chapter 9 Tables 8/9, and utility tariff structures."}]}
+  related={[{"href":"/calculators/nem-3-solar-battery-payback/","title":"NEM 3.0 Solar + Battery","description":"Compare solar-only vs. battery self-consumption payback."},{"href":"/calculators/off-grid-wire-battery/","title":"Off-Grid Wire & Battery","description":"Plan DC battery capacity and NEC Table 8 voltage drop."},{"href":"/calculators/job-pricing/","title":"Job Pricing Calculator","description":"Price contractor bids using cost-divided gross margin math."}]}
+>
+  <SolarBatteryIsland calculatorId={"solar-string-voc-sizing"} client:load />
+</CalculatorPageShell>

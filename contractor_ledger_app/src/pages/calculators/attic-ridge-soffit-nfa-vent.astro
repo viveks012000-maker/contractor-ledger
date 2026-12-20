@@ -1,0 +1,28 @@
+---
+import CalculatorPageShell from '../../components/layout/CalculatorPageShell.astro';
+import { FramingSiteworkIsland } from '../../components/calculators/domains/FramingSiteworkIsland';
+---
+
+<CalculatorPageShell
+  calculatorId={"attic-ridge-soffit-nfa-vent"}
+  title={"Attic Ridge-Vent & Soffit Net Free Area (NFA) Calculator | Contractor Ledger"}
+  description={"Size balanced intake and exhaust ventilation per IRC R806.2 (1:300 or 1:150 ratio). Transparent formula, worked example, and instant top-of-card results."}
+  h1={"Attic Ridge-Vent & Soffit Net Free Area (NFA) Calculator"}
+  lead={"Size balanced intake and exhaust ventilation per IRC R806.2 (1:300 or 1:150 ratio)."}
+  instructions="Adjust your project inputs below. On mobile and tablet, live results stay right at the top for instant comparison."
+  formulaHeading="Calculation Methodology & Formula"
+  formulaIntro="This tool runs transparent client-side math using the equation below without hiding unit conversions or margins."
+  formulas={[
+    { text: "Total NFA sq in = (Attic Area ÷ Ratio) × 144  (split 50/50 intake & exhaust)", highlight: true },
+  ]}
+  formulaNote="All intermediate math uses full floating-point precision and rounds only at presentation or purchasing steps."
+  exampleIntro={"Illustrative Attic Vent NFA scenario using editable starter values:"}
+  exampleInputs={["1,800 sq ft attic, 1:300 balanced, 18 in²/LF ridge, 10 in²/LF soffit"]}
+  exampleOutputs={[{"text":"864 sq in total → 24 LF ridge / 44 LF soffit","tone":"copper"}]}
+  exampleDisclaimer="Illustrative example only — replace starter numbers with your own quotes, datasheets, utility bills, or local code values."
+  limitations={["Results reflect only the assumptions and unit prices entered; local utility rates, market pricing, and material waste vary by region.","Starter values are illustrative examples only and do not represent universal U.S. prices or guaranteed financial returns."]}
+  sources={[{"label":"IRC (2021 / 2024)","detail":"IRC Table R507.6 deck joist spans, Section R311.7 stair geometry, Section R806.2 attic ventilation, and ASTM rebar weights."}]}
+  related={[{"href":"/calculators/deck-material-cost/","title":"Deck Material & Cost","description":"Estimate deck boards, fasteners, and contractor bid price."},{"href":"/calculators/concrete-quantity-cost/","title":"Concrete Quantity & Cost","description":"Calculate cubic yards, bags, and ready-mix pricing."},{"href":"/calculators/roofing-estimate/","title":"Roofing Estimate","description":"Compute sloped roof area, squares, and installation bid."}]}
+>
+  <FramingSiteworkIsland calculatorId={"attic-ridge-soffit-nfa-vent"} client:load />
+</CalculatorPageShell>

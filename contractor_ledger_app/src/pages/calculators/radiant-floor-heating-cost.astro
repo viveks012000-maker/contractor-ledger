@@ -1,0 +1,28 @@
+---
+import CalculatorPageShell from '../../components/layout/CalculatorPageShell.astro';
+import { HvacEnvelopeIsland } from '../../components/calculators/domains/HvacEnvelopeIsland';
+---
+
+<CalculatorPageShell
+  calculatorId={"radiant-floor-heating-cost"}
+  title={"Radiant Floor Heating (Hydronic PEX vs. Electric Mat) Loop & Cost Calculator | Contractor Ledger"}
+  description={"Estimate PEX tubing length, max 300-ft loops, electric mat kW, and operating cost comparison. Transparent formula, worked example, and instant top-of-card results."}
+  h1={"Radiant Floor Heating (Hydronic PEX vs. Electric Mat) Loop & Cost Calculator"}
+  lead={"Estimate PEX tubing length, max 300-ft loops, electric mat kW, and operating cost comparison."}
+  instructions="Adjust your project inputs below. On mobile and tablet, live results stay right at the top for instant comparison."
+  formulaHeading="Calculation Methodology & Formula"
+  formulaIntro="This tool runs transparent client-side math using the equation below without hiding unit conversions or margins."
+  formulas={[
+    { text: "PEX LF = ceil(Area × LF/sq ft × 1.10 waste); Loops = ceil(PEX LF ÷ 300)", highlight: true },
+  ]}
+  formulaNote="All intermediate math uses full floating-point precision and rounds only at presentation or purchasing steps."
+  exampleIntro={"Illustrative Radiant Floor Heating scenario using editable starter values:"}
+  exampleInputs={["600 sq ft @ 9\" O.C., 12 W/sq ft electric","6 hrs/day × 150 days, $0.16/kWh vs $1.50/therm"]}
+  exampleOutputs={[{"text":"PEX = 878 LF (3 loops)","tone":"normal"},{"text":"Electric $1,036.80/yr vs Hydronic $220.11/yr","tone":"copper"}]}
+  exampleDisclaimer="Illustrative example only — replace starter numbers with your own quotes, datasheets, utility bills, or local code values."
+  limitations={["Results reflect only the assumptions and unit prices entered; local utility rates, market pricing, and material waste vary by region.","Starter values are illustrative examples only and do not represent universal U.S. prices or guaranteed financial returns."]}
+  sources={[{"label":"ACCA, ASHRAE & DOE","detail":"ACCA Manual J/D concepts, ASHRAE 62.2 ventilation rate, and DOE/EIA thermal conversions (1 therm = 100,000 BTU)."}]}
+  related={[{"href":"/calculators/heat-pump-induction-payback/","title":"Heat Pump Payback","description":"Compare gas vs. heat pump & induction annual energy costs."},{"href":"/calculators/hvac-manual-j-block-load/","title":"Manual J Block Load","description":"Run a preliminary tonnage check before full Manual J."},{"href":"/calculators/hvac-flat-rate-pricing/","title":"HVAC Flat Rate Pricing","description":"Price HVAC repairs and service quotes with target margin."}]}
+>
+  <HvacEnvelopeIsland calculatorId={"radiant-floor-heating-cost"} client:load />
+</CalculatorPageShell>

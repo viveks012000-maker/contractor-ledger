@@ -1,0 +1,28 @@
+---
+import CalculatorPageShell from '../../components/layout/CalculatorPageShell.astro';
+import { FramingSiteworkIsland } from '../../components/calculators/domains/FramingSiteworkIsland';
+---
+
+<CalculatorPageShell
+  calculatorId={"board-feet-lumber-kerf"}
+  title={"Board Feet, Nominal-to-Actual Lumber & Saw-Kerf Waste Calculator | Contractor Ledger"}
+  description={"Calculate true dressed lumber dimensions, board feet (BF), cumulative kerf waste, and lumber cost. Transparent formula, worked example, and instant top-of-card results."}
+  h1={"Board Feet, Nominal-to-Actual Lumber & Saw-Kerf Waste Calculator"}
+  lead={"Calculate true dressed lumber dimensions, board feet (BF), cumulative kerf waste, and lumber cost."}
+  instructions="Adjust your project inputs below. On mobile and tablet, live results stay right at the top for instant comparison."
+  formulaHeading="Calculation Methodology & Formula"
+  formulaIntro="This tool runs transparent client-side math using the equation below without hiding unit conversions or margins."
+  formulas={[
+    { text: "Board Feet = (Nominal Thickness in × Nominal Width in × Length ft) ÷ 12", highlight: true },
+  ]}
+  formulaNote="All intermediate math uses full floating-point precision and rounds only at presentation or purchasing steps."
+  exampleIntro={"Illustrative Board Feet & Kerf scenario using editable starter values:"}
+  exampleInputs={["20 pcs of 2×6 × 12 ft, 3 cuts/pc @ 0.125\" kerf"]}
+  exampleOutputs={[{"text":"Actual = 1.5\" × 5.5\", 240 BF total, 0.63 LF kerf","tone":"copper"}]}
+  exampleDisclaimer="Illustrative example only — replace starter numbers with your own quotes, datasheets, utility bills, or local code values."
+  limitations={["Results reflect only the assumptions and unit prices entered; local utility rates, market pricing, and material waste vary by region.","Starter values are illustrative examples only and do not represent universal U.S. prices or guaranteed financial returns."]}
+  sources={[{"label":"IRC (2021 / 2024)","detail":"IRC Table R507.6 deck joist spans, Section R311.7 stair geometry, Section R806.2 attic ventilation, and ASTM rebar weights."}]}
+  related={[{"href":"/calculators/deck-material-cost/","title":"Deck Material & Cost","description":"Estimate deck boards, fasteners, and contractor bid price."},{"href":"/calculators/concrete-quantity-cost/","title":"Concrete Quantity & Cost","description":"Calculate cubic yards, bags, and ready-mix pricing."},{"href":"/calculators/roofing-estimate/","title":"Roofing Estimate","description":"Compute sloped roof area, squares, and installation bid."}]}
+>
+  <FramingSiteworkIsland calculatorId={"board-feet-lumber-kerf"} client:load />
+</CalculatorPageShell>

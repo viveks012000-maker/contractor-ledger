@@ -1,0 +1,28 @@
+---
+import CalculatorPageShell from '../../components/layout/CalculatorPageShell.astro';
+import { FramingSiteworkIsland } from '../../components/calculators/domains/FramingSiteworkIsland';
+---
+
+<CalculatorPageShell
+  calculatorId={"stair-stringer-irc-compliance"}
+  title={"Stair Stringer Rise, Run & IRC Building Code Compliance Calculator | Contractor Ledger"}
+  description={"Verify riser height (≤7.75\"), tread depth (≥10\"), total run, and headroom (≥80\") per IRC R311.7. Transparent formula, worked example, and instant top-of-card results."}
+  h1={"Stair Stringer Rise, Run & IRC Building Code Compliance Calculator"}
+  lead={"Verify riser height (≤7.75\"), tread depth (≥10\"), total run, and headroom (≥80\") per IRC R311.7."}
+  instructions="Adjust your project inputs below. On mobile and tablet, live results stay right at the top for instant comparison."
+  formulaHeading="Calculation Methodology & Formula"
+  formulaIntro="This tool runs transparent client-side math using the equation below without hiding unit conversions or margins."
+  formulas={[
+    { text: "Risers = ceil(Total Rise ÷ 7.75\"); Total Run = (Risers − 1) × Tread Depth", highlight: true },
+  ]}
+  formulaNote="All intermediate math uses full floating-point precision and rounds only at presentation or purchasing steps."
+  exampleIntro={"Illustrative Stair Stringer (IRC) scenario using editable starter values:"}
+  exampleInputs={["108\" total rise, 10.5\" tread depth, 82\" headroom"]}
+  exampleOutputs={[{"text":"14 risers @ 7.714\", 13 treads → COMPLIANT","tone":"copper"}]}
+  exampleDisclaimer="Illustrative example only — replace starter numbers with your own quotes, datasheets, utility bills, or local code values."
+  limitations={["Preliminary planning and educational estimate only — not a stamped engineering design, permit approval, tax return, or code-compliance certificate.","Verify applicable local code editions, manufacturer datasheets, and site-specific conditions with a licensed professional before acting."]}
+  sources={[{"label":"IRC (2021 / 2024)","detail":"IRC Table R507.6 deck joist spans, Section R311.7 stair geometry, Section R806.2 attic ventilation, and ASTM rebar weights."}]}
+  related={[{"href":"/calculators/deck-material-cost/","title":"Deck Material & Cost","description":"Estimate deck boards, fasteners, and contractor bid price."},{"href":"/calculators/concrete-quantity-cost/","title":"Concrete Quantity & Cost","description":"Calculate cubic yards, bags, and ready-mix pricing."},{"href":"/calculators/roofing-estimate/","title":"Roofing Estimate","description":"Compute sloped roof area, squares, and installation bid."}]}
+>
+  <FramingSiteworkIsland calculatorId={"stair-stringer-irc-compliance"} client:load />
+</CalculatorPageShell>

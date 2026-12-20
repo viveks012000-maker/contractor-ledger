@@ -1,0 +1,28 @@
+---
+import CalculatorPageShell from '../../components/layout/CalculatorPageShell.astro';
+import { EvChargingIsland } from '../../components/calculators/domains/EvChargingIsland';
+---
+
+<CalculatorPageShell
+  calculatorId={"ev-continuous-load-breaker-wire"}
+  title={"EV Continuous Load (80% Rule) Breaker & Wire Derating Calculator | Contractor Ledger"}
+  description={"Apply NEC 625.41 125% continuous sizing plus ambient and conduit bundle derating to EVSE circuits. Transparent formula, worked example, and instant top-of-card results."}
+  h1={"EV Continuous Load (80% Rule) Breaker & Wire Derating Calculator"}
+  lead={"Apply NEC 625.41 125% continuous sizing plus ambient and conduit bundle derating to EVSE circuits."}
+  instructions="Adjust your project inputs below. On mobile and tablet, live results stay right at the top for instant comparison."
+  formulaHeading="Calculation Methodology & Formula"
+  formulaIntro="This tool runs transparent client-side math using the equation below without hiding unit conversions or margins."
+  formulas={[
+    { text: "Required Amps = EVSE Continuous Amps × 1.25; Base Table Amps = Required ÷ (Temp × Bundle)", highlight: true },
+  ]}
+  formulaNote="All intermediate math uses full floating-point precision and rounds only at presentation or purchasing steps."
+  exampleIntro={"Illustrative EV Breaker & Wire Derating scenario using editable starter values:"}
+  exampleInputs={["48A continuous EVSE @ 240V","THHN 75°C copper, 1.00 temp & bundle factors"]}
+  exampleOutputs={[{"text":"125% min = 60 A breaker","tone":"normal"},{"text":"Preliminary copper size: 6 AWG Cu","tone":"copper"}]}
+  exampleDisclaimer="Illustrative example only — replace starter numbers with your own quotes, datasheets, utility bills, or local code values."
+  limitations={["Preliminary planning and educational estimate only — not a stamped engineering design, permit approval, tax return, or code-compliance certificate.","Verify applicable local code editions, manufacturer datasheets, and site-specific conditions with a licensed professional before acting."]}
+  sources={[{"label":"NFPA 70 (NEC)","detail":"Article 625 (EVSE continuous loads & EMS 625.42), Table 310.16, and Article 220."}]}
+  related={[{"href":"/calculators/electrical-panel-load/","title":"Electrical Panel Load Check","description":"Check dwelling 240V service capacity under NEC 220.82/220.83."},{"href":"/calculators/tou-ev-charging-window/","title":"TOU EV Charging Window","description":"See if EV charging fits inside off-peak utility rates."},{"href":"/calculators/job-pricing/","title":"Job Pricing Calculator","description":"Price contractor bids using cost-divided gross margin math."}]}
+>
+  <EvChargingIsland calculatorId={"ev-continuous-load-breaker-wire"} client:load />
+</CalculatorPageShell>

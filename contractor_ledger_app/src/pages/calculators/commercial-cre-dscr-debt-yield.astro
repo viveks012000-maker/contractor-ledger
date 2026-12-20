@@ -1,0 +1,28 @@
+---
+import CalculatorPageShell from '../../components/layout/CalculatorPageShell.astro';
+import { RealEstateIncentivesIsland } from '../../components/calculators/domains/RealEstateIncentivesIsland';
+---
+
+<CalculatorPageShell
+  calculatorId={"commercial-cre-dscr-debt-yield"}
+  title={"Commercial Real Estate DSCR & Debt Yield Calculator | Contractor Ledger"}
+  description={"Evaluate commercial loan coverage (1.25× lender benchmark) and NOI debt yield percentage. Transparent formula, worked example, and instant top-of-card results."}
+  h1={"Commercial Real Estate DSCR & Debt Yield Calculator"}
+  lead={"Evaluate commercial loan coverage (1.25× lender benchmark) and NOI debt yield percentage."}
+  instructions="Adjust your project inputs below. On mobile and tablet, live results stay right at the top for instant comparison."
+  formulaHeading="Calculation Methodology & Formula"
+  formulaIntro="This tool runs transparent client-side math using the equation below without hiding unit conversions or margins."
+  formulas={[
+    { text: "DSCR = NOI ÷ Annual Debt Service; Debt Yield = (NOI ÷ Loan Amount) × 100", highlight: true },
+  ]}
+  formulaNote="All intermediate math uses full floating-point precision and rounds only at presentation or purchasing steps."
+  exampleIntro={"Illustrative CRE DSCR & Debt Yield scenario using editable starter values:"}
+  exampleInputs={["$260k GPI, 7% vac., $82k OpEx, $1.4M loan @ 6.85% / 25 yr"]}
+  exampleOutputs={[{"text":"NOI = $159,800 → DSCR = 1.36× (Debt Yield 11.41%)","tone":"copper"}]}
+  exampleDisclaimer="Illustrative example only — replace starter numbers with your own quotes, datasheets, utility bills, or local code values."
+  limitations={["Results reflect only the assumptions and unit prices entered; local utility rates, market pricing, and material waste vary by region.","Starter values are illustrative examples only and do not represent universal U.S. prices or guaranteed financial returns."]}
+  sources={[{"label":"IRS OBBBA / DOE (2026)","detail":"IRC § 168(k) 100% bonus depreciation (post-Jan 19, 2025; Notice 2026-11) and DOE state-administered HOMES/HEAR caps."}]}
+  related={[{"href":"/calculators/project-estimate/","title":"Project Estimate Ledger","description":"Build itemized rehab and contractor project bids."},{"href":"/calculators/construction-cash-flow/","title":"Construction Cash Flow","description":"Project inflows, draw delays, and working capital gaps."},{"href":"/calculators/profit-margin/","title":"Profit Margin Calculator","description":"Verify gross margin vs. markup on project pricing."}]}
+>
+  <RealEstateIncentivesIsland calculatorId={"commercial-cre-dscr-debt-yield"} client:load />
+</CalculatorPageShell>

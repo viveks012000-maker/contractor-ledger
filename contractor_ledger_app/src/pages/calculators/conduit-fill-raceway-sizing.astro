@@ -1,0 +1,28 @@
+---
+import CalculatorPageShell from '../../components/layout/CalculatorPageShell.astro';
+import { GeneratorsBackupIsland } from '../../components/calculators/domains/GeneratorsBackupIsland';
+---
+
+<CalculatorPageShell
+  calculatorId={"conduit-fill-raceway-sizing"}
+  title={"Conduit Fill & Raceway Sizing (NEC Chapter 9) Calculator | Contractor Ledger"}
+  description={"Calculate THHN/THWN-2 conductor fill % in EMT and PVC Schedule 40 including 24\" nipple rules. Transparent formula, worked example, and instant top-of-card results."}
+  h1={"Conduit Fill & Raceway Sizing (NEC Chapter 9) Calculator"}
+  lead={"Calculate THHN/THWN-2 conductor fill % in EMT and PVC Schedule 40 including 24\" nipple rules."}
+  instructions="Adjust your project inputs below. On mobile and tablet, live results stay right at the top for instant comparison."
+  formulaHeading="Calculation Methodology & Formula"
+  formulaIntro="This tool runs transparent client-side math using the equation below without hiding unit conversions or margins."
+  formulas={[
+    { text: "Min Conduit Area = Total Wire Area ÷ Max Fill % (53% / 31% / 40% / 60% nipple)", highlight: true },
+  ]}
+  formulaNote="All intermediate math uses full floating-point precision and rounds only at presentation or purchasing steps."
+  exampleIntro={"Illustrative Conduit Fill (NEC) scenario using editable starter values:"}
+  exampleInputs={["3 × 6 AWG + 1 × 10 AWG THHN in EMT","Standard run (> 24\" → 40% max fill)"]}
+  exampleOutputs={[{"text":"Total wire area = 0.1732 in²","tone":"normal"},{"text":"Minimum trade size: 3/4\" EMT (32.5% fill)","tone":"copper"}]}
+  exampleDisclaimer="Illustrative example only — replace starter numbers with your own quotes, datasheets, utility bills, or local code values."
+  limitations={["Preliminary planning and educational estimate only — not a stamped engineering design, permit approval, tax return, or code-compliance certificate.","Verify applicable local code editions, manufacturer datasheets, and site-specific conditions with a licensed professional before acting."]}
+  sources={[{"label":"CPSC, NFPA 54 & NEC","detail":"CPSC 20-ft CO clearance & anti-backfeed rules, NFPA 54 gas piping, Chapter 9 Tables 1/4/5, and UL 1449."}]}
+  related={[{"href":"/calculators/generator-surge-sizing/","title":"Generator Surge Sizing","description":"Compare running watts, VA, and motor starting inrush."},{"href":"/calculators/backup-battery-runtime/","title":"Backup Battery Runtime","description":"Estimate battery runtime for outage essentials and medical loads."},{"href":"/calculators/bonded-vs-floating-neutral-matcher/","title":"Neutral Bond Matcher","description":"Match bonded vs. floating generator neutral to your switch."}]}
+>
+  <GeneratorsBackupIsland calculatorId={"conduit-fill-raceway-sizing"} client:load />
+</CalculatorPageShell>

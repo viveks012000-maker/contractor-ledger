@@ -1,0 +1,28 @@
+---
+import CalculatorPageShell from '../../components/layout/CalculatorPageShell.astro';
+import { EvChargingIsland } from '../../components/calculators/domains/EvChargingIsland';
+---
+
+<CalculatorPageShell
+  calculatorId={"dcfc-time-penalty-calculator"}
+  title={"DC Fast Charging 10%–80% vs. 80%–100% Time Penalty Calculator | Contractor Ledger"}
+  description={"Quantify charging-curve slowdown above 80% SOC to optimize road-trip fast-charging stops. Transparent formula, worked example, and instant top-of-card results."}
+  h1={"DC Fast Charging 10%–80% vs. 80%–100% Time Penalty Calculator"}
+  lead={"Quantify charging-curve slowdown above 80% SOC to optimize road-trip fast-charging stops."}
+  instructions="Adjust your project inputs below. On mobile and tablet, live results stay right at the top for instant comparison."
+  formulaHeading="Calculation Methodology & Formula"
+  formulaIntro="This tool runs transparent client-side math using the equation below without hiding unit conversions or margins."
+  formulas={[
+    { text: "Segment Minutes = (Pack kWh × SOC Span ÷ Avg Segment kW) × 60", highlight: true },
+  ]}
+  formulaNote="All intermediate math uses full floating-point precision and rounds only at presentation or purchasing steps."
+  exampleIntro={"Illustrative DCFC 80–100% Penalty scenario using editable starter values:"}
+  exampleInputs={["80 kWh pack, 300 mi EPA, 85% hwy factor","130 kW avg (10–80%) vs 32 kW avg (80–100%)"]}
+  exampleOutputs={[{"text":"10–80% = 25.8 min vs 80–100% = 30.0 min","tone":"normal"},{"text":"80–100% segment is 4.1× slower per mile","tone":"copper"}]}
+  exampleDisclaimer="Illustrative example only — replace starter numbers with your own quotes, datasheets, utility bills, or local code values."
+  limitations={["Results reflect only the assumptions and unit prices entered; local utility rates, market pricing, and material waste vary by region.","Starter values are illustrative examples only and do not represent universal U.S. prices or guaranteed financial returns."]}
+  sources={[{"label":"NFPA 70 (NEC)","detail":"Article 625 (EVSE continuous loads & EMS 625.42), Table 310.16, and Article 220."}]}
+  related={[{"href":"/calculators/electrical-panel-load/","title":"Electrical Panel Load Check","description":"Check dwelling 240V service capacity under NEC 220.82/220.83."},{"href":"/calculators/ev-continuous-load-breaker-wire/","title":"EV Breaker & Wire Derating","description":"Verify 125% continuous load breaker and wire sizing."},{"href":"/calculators/tou-ev-charging-window/","title":"TOU EV Charging Window","description":"See if EV charging fits inside off-peak utility rates."}]}
+>
+  <EvChargingIsland calculatorId={"dcfc-time-penalty-calculator"} client:load />
+</CalculatorPageShell>

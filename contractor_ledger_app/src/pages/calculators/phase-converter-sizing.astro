@@ -1,0 +1,28 @@
+---
+import CalculatorPageShell from '../../components/layout/CalculatorPageShell.astro';
+import { GeneratorsBackupIsland } from '../../components/calculators/domains/GeneratorsBackupIsland';
+---
+
+<CalculatorPageShell
+  calculatorId={"phase-converter-sizing"}
+  title={"Single-Phase to 3-Phase Rotary / VFD Phase Converter Sizing Calculator | Contractor Ledger"}
+  description={"Size rotary phase converters or VFDs and estimate single-phase breaker demand for 3-phase shop tools. Transparent formula, worked example, and instant top-of-card results."}
+  h1={"Single-Phase to 3-Phase Rotary / VFD Phase Converter Sizing Calculator"}
+  lead={"Size rotary phase converters or VFDs and estimate single-phase breaker demand for 3-phase shop tools."}
+  instructions="Adjust your project inputs below. On mobile and tablet, live results stay right at the top for instant comparison."
+  formulaHeading="Calculation Methodology & Formula"
+  formulaIntro="This tool runs transparent client-side math using the equation below without hiding unit conversions or margins."
+  formulas={[
+    { text: "Converter HP = Largest Motor HP × Duty Multiplier + Concurrent Other HP", highlight: true },
+  ]}
+  formulaNote="All intermediate math uses full floating-point precision and rounds only at presentation or purchasing steps."
+  exampleIntro={"Illustrative Phase Converter Sizing scenario using editable starter values:"}
+  exampleInputs={["5 HP standard motor + 2 HP concurrent, rotary @ 240V"]}
+  exampleOutputs={[{"text":"Recommended rating = 10 HP rotary converter","tone":"copper"}]}
+  exampleDisclaimer="Illustrative example only — replace starter numbers with your own quotes, datasheets, utility bills, or local code values."
+  limitations={["Preliminary planning and educational estimate only — not a stamped engineering design, permit approval, tax return, or code-compliance certificate.","Verify applicable local code editions, manufacturer datasheets, and site-specific conditions with a licensed professional before acting."]}
+  sources={[{"label":"CPSC, NFPA 54 & NEC","detail":"CPSC 20-ft CO clearance & anti-backfeed rules, NFPA 54 gas piping, Chapter 9 Tables 1/4/5, and UL 1449."}]}
+  related={[{"href":"/calculators/generator-surge-sizing/","title":"Generator Surge Sizing","description":"Compare running watts, VA, and motor starting inrush."},{"href":"/calculators/backup-battery-runtime/","title":"Backup Battery Runtime","description":"Estimate battery runtime for outage essentials and medical loads."},{"href":"/calculators/bonded-vs-floating-neutral-matcher/","title":"Neutral Bond Matcher","description":"Match bonded vs. floating generator neutral to your switch."}]}
+>
+  <GeneratorsBackupIsland calculatorId={"phase-converter-sizing"} client:load />
+</CalculatorPageShell>

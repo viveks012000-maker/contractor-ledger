@@ -1,0 +1,28 @@
+---
+import CalculatorPageShell from '../../components/layout/CalculatorPageShell.astro';
+import { EvChargingIsland } from '../../components/calculators/domains/EvChargingIsland';
+---
+
+<CalculatorPageShell
+  calculatorId={"cold-weather-ev-charging-loss"}
+  title={"Cold-Weather EV Charging & Battery Preconditioning Loss Calculator | Contractor Ledger"}
+  description={"Estimate winter wall-to-battery energy loss, preconditioning kWh, cold range, and real cost per 100 miles. Transparent formula, worked example, and instant top-of-card results."}
+  h1={"Cold-Weather EV Charging & Battery Preconditioning Loss Calculator"}
+  lead={"Estimate winter wall-to-battery energy loss, preconditioning kWh, cold range, and real cost per 100 miles."}
+  instructions="Adjust your project inputs below. On mobile and tablet, live results stay right at the top for instant comparison."
+  formulaHeading="Calculation Methodology & Formula"
+  formulaIntro="This tool runs transparent client-side math using the equation below without hiding unit conversions or margins."
+  formulas={[
+    { text: "Total Wall kWh = (Pack kWh ÷ Effective Cold Eff.) + Precondition kWh ÷ Base Eff.", highlight: true },
+  ]}
+  formulaNote="All intermediate math uses full floating-point precision and rounds only at presentation or purchasing steps."
+  exampleIntro={"Illustrative Cold-Weather EV Loss scenario using editable starter values:"}
+  exampleInputs={["75 kWh pack, 20%→80% SOC (45 kWh added)","20°F ambient, 20 min @ 3.5 kW preconditioning","25% driving range loss @ $0.16/kWh"]}
+  exampleOutputs={[{"text":"Effective cold eff. = 82.5%","tone":"normal"},{"text":"Total wall draw ≈ 55.8 kWh ($8.93)","tone":"copper"}]}
+  exampleDisclaimer="Illustrative example only — replace starter numbers with your own quotes, datasheets, utility bills, or local code values."
+  limitations={["Results reflect only the assumptions and unit prices entered; local utility rates, market pricing, and material waste vary by region.","Starter values are illustrative examples only and do not represent universal U.S. prices or guaranteed financial returns."]}
+  sources={[{"label":"NFPA 70 (NEC)","detail":"Article 625 (EVSE continuous loads & EMS 625.42), Table 310.16, and Article 220."}]}
+  related={[{"href":"/calculators/electrical-panel-load/","title":"Electrical Panel Load Check","description":"Check dwelling 240V service capacity under NEC 220.82/220.83."},{"href":"/calculators/ev-continuous-load-breaker-wire/","title":"EV Breaker & Wire Derating","description":"Verify 125% continuous load breaker and wire sizing."},{"href":"/calculators/tou-ev-charging-window/","title":"TOU EV Charging Window","description":"See if EV charging fits inside off-peak utility rates."}]}
+>
+  <EvChargingIsland calculatorId={"cold-weather-ev-charging-loss"} client:load />
+</CalculatorPageShell>

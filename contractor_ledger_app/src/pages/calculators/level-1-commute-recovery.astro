@@ -1,0 +1,28 @@
+---
+import CalculatorPageShell from '../../components/layout/CalculatorPageShell.astro';
+import { EvChargingIsland } from '../../components/calculators/domains/EvChargingIsland';
+---
+
+<CalculatorPageShell
+  calculatorId={"level-1-commute-recovery"}
+  title={"Level 1 (120V) Daily Commute Recovery Calculator | Contractor Ledger"}
+  description={"Check if a 120V 15A or 20A household circuit recovers your daily commute mileage overnight. Transparent formula, worked example, and instant top-of-card results."}
+  h1={"Level 1 (120V) Daily Commute Recovery Calculator"}
+  lead={"Check if a 120V 15A or 20A household circuit recovers your daily commute mileage overnight."}
+  instructions="Adjust your project inputs below. On mobile and tablet, live results stay right at the top for instant comparison."
+  formulaHeading="Calculation Methodology & Formula"
+  formulaIntro="This tool runs transparent client-side math using the equation below without hiding unit conversions or margins."
+  formulas={[
+    { text: "Miles Recovered = (Volts × Amps ÷ 1,000) × Efficiency × mi/kWh × Plug Hours", highlight: true },
+  ]}
+  formulaNote="All intermediate math uses full floating-point precision and rounds only at presentation or purchasing steps."
+  exampleIntro={"Illustrative Level 1 Commute Recovery scenario using editable starter values:"}
+  exampleInputs={["40 mi/day commute, 3.4 mi/kWh","120V @ 12A (80% rule), 82% eff., 12 hrs"]}
+  exampleOutputs={[{"text":"Speed ≈ 4.0 mi/hr (48.2 mi overnight)","tone":"normal"},{"text":"Surplus = +8.2 mi/day","tone":"copper"}]}
+  exampleDisclaimer="Illustrative example only — replace starter numbers with your own quotes, datasheets, utility bills, or local code values."
+  limitations={["Results reflect only the assumptions and unit prices entered; local utility rates, market pricing, and material waste vary by region.","Starter values are illustrative examples only and do not represent universal U.S. prices or guaranteed financial returns."]}
+  sources={[{"label":"NFPA 70 (NEC)","detail":"Article 625 (EVSE continuous loads & EMS 625.42), Table 310.16, and Article 220."}]}
+  related={[{"href":"/calculators/electrical-panel-load/","title":"Electrical Panel Load Check","description":"Check dwelling 240V service capacity under NEC 220.82/220.83."},{"href":"/calculators/ev-continuous-load-breaker-wire/","title":"EV Breaker & Wire Derating","description":"Verify 125% continuous load breaker and wire sizing."},{"href":"/calculators/tou-ev-charging-window/","title":"TOU EV Charging Window","description":"See if EV charging fits inside off-peak utility rates."}]}
+>
+  <EvChargingIsland calculatorId={"level-1-commute-recovery"} client:load />
+</CalculatorPageShell>

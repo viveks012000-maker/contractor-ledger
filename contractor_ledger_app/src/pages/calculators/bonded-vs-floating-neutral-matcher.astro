@@ -1,0 +1,28 @@
+---
+import CalculatorPageShell from '../../components/layout/CalculatorPageShell.astro';
+import { GeneratorsBackupIsland } from '../../components/calculators/domains/GeneratorsBackupIsland';
+---
+
+<CalculatorPageShell
+  calculatorId={"bonded-vs-floating-neutral-matcher"}
+  title={"Bonded vs. Floating Neutral Generator & Transfer Switch Matcher Calculator | Contractor Ledger"}
+  description={"Avoid duplicate ground-neutral bonds and GFCI nuisance trips by matching generator neutral to switch type. Transparent formula, worked example, and instant top-of-card results."}
+  h1={"Bonded vs. Floating Neutral Generator & Transfer Switch Matcher Calculator"}
+  lead={"Avoid duplicate ground-neutral bonds and GFCI nuisance trips by matching generator neutral to switch type."}
+  instructions="Adjust your project inputs below. On mobile and tablet, live results stay right at the top for instant comparison."
+  formulaHeading="Calculation Methodology & Formula"
+  formulaIntro="This tool runs transparent client-side math using the equation below without hiding unit conversions or margins."
+  formulas={[
+    { text: "Non-switching 2-pole / interlock → Floating neutral; 3-pole SDS / standalone cords → Bonded neutral", highlight: true },
+  ]}
+  formulaNote="All intermediate math uses full floating-point precision and rounds only at presentation or purchasing steps."
+  exampleIntro={"Illustrative Neutral Bond Matcher scenario using editable starter values:"}
+  exampleInputs={["Floating neutral generator + Interlock kit"]}
+  exampleOutputs={[{"text":"Status: MATCH — keeps single bond at main panel","tone":"copper"}]}
+  exampleDisclaimer="Illustrative example only — replace starter numbers with your own quotes, datasheets, utility bills, or local code values."
+  limitations={["Preliminary planning and educational estimate only — not a stamped engineering design, permit approval, tax return, or code-compliance certificate.","Verify applicable local code editions, manufacturer datasheets, and site-specific conditions with a licensed professional before acting."]}
+  sources={[{"label":"CPSC, NFPA 54 & NEC","detail":"CPSC 20-ft CO clearance & anti-backfeed rules, NFPA 54 gas piping, Chapter 9 Tables 1/4/5, and UL 1449."}]}
+  related={[{"href":"/calculators/generator-surge-sizing/","title":"Generator Surge Sizing","description":"Compare running watts, VA, and motor starting inrush."},{"href":"/calculators/backup-battery-runtime/","title":"Backup Battery Runtime","description":"Estimate battery runtime for outage essentials and medical loads."},{"href":"/calculators/job-pricing/","title":"Job Pricing Calculator","description":"Price contractor bids using cost-divided gross margin math."}]}
+>
+  <GeneratorsBackupIsland calculatorId={"bonded-vs-floating-neutral-matcher"} client:load />
+</CalculatorPageShell>

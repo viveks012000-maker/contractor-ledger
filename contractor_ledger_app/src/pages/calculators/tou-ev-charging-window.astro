@@ -1,0 +1,28 @@
+---
+import CalculatorPageShell from '../../components/layout/CalculatorPageShell.astro';
+import { EvChargingIsland } from '../../components/calculators/domains/EvChargingIsland';
+---
+
+<CalculatorPageShell
+  calculatorId={"tou-ev-charging-window"}
+  title={"Time-of-Use (TOU) Super-Off-Peak EV Charging Window Calculator | Contractor Ledger"}
+  description={"See if overnight EV charging fits inside your off-peak utility window and measure peak spillover costs. Transparent formula, worked example, and instant top-of-card results."}
+  h1={"Time-of-Use (TOU) Super-Off-Peak EV Charging Window Calculator"}
+  lead={"See if overnight EV charging fits inside your off-peak utility window and measure peak spillover costs."}
+  instructions="Adjust your project inputs below. On mobile and tablet, live results stay right at the top for instant comparison."
+  formulaHeading="Calculation Methodology & Formula"
+  formulaIntro="This tool runs transparent client-side math using the equation below without hiding unit conversions or margins."
+  formulas={[
+    { text: "Annual Savings = (All-Peak Cost − [Off-Peak kWh × Off-Peak Rate + Spillover × Peak Rate]) × Days", highlight: true },
+  ]}
+  formulaNote="All intermediate math uses full floating-point precision and rounds only at presentation or purchasing steps."
+  exampleIntro={"Illustrative TOU EV Window scenario using editable starter values:"}
+  exampleInputs={["18 kWh/day battery, 7.7 kW EVSE, 90% eff.","6-hour window, $0.08 off-peak vs $0.34 peak"]}
+  exampleOutputs={[{"text":"Wall kWh = 20 kWh (fits 100% in 46.2 kWh window)","tone":"normal"},{"text":"Annual savings (260 days) = $1,352.00","tone":"copper"}]}
+  exampleDisclaimer="Illustrative example only — replace starter numbers with your own quotes, datasheets, utility bills, or local code values."
+  limitations={["Results reflect only the assumptions and unit prices entered; local utility rates, market pricing, and material waste vary by region.","Starter values are illustrative examples only and do not represent universal U.S. prices or guaranteed financial returns."]}
+  sources={[{"label":"NFPA 70 (NEC)","detail":"Article 625 (EVSE continuous loads & EMS 625.42), Table 310.16, and Article 220."}]}
+  related={[{"href":"/calculators/electrical-panel-load/","title":"Electrical Panel Load Check","description":"Check dwelling 240V service capacity under NEC 220.82/220.83."},{"href":"/calculators/ev-continuous-load-breaker-wire/","title":"EV Breaker & Wire Derating","description":"Verify 125% continuous load breaker and wire sizing."},{"href":"/calculators/job-pricing/","title":"Job Pricing Calculator","description":"Price contractor bids using cost-divided gross margin math."}]}
+>
+  <EvChargingIsland calculatorId={"tou-ev-charging-window"} client:load />
+</CalculatorPageShell>

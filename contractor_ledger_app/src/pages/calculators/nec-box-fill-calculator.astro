@@ -1,0 +1,28 @@
+---
+import CalculatorPageShell from '../../components/layout/CalculatorPageShell.astro';
+import { NecEngineeringIsland } from '../../components/calculators/domains/NecEngineeringIsland';
+---
+
+<CalculatorPageShell
+  calculatorId={"nec-box-fill-calculator"}
+  title={"NEC 314.16 Box Fill Volume & Gang-Box Sizing Calculator | Contractor Ledger"}
+  description={"Verify junction and device box cubic inches per NEC Table 314.16(B) allowances. Transparent formula, worked example, and instant top-of-card results."}
+  h1={"NEC 314.16 Box Fill Volume & Gang-Box Sizing Calculator"}
+  lead={"Verify junction and device box cubic inches per NEC Table 314.16(B) allowances."}
+  instructions="Adjust your project inputs below. On mobile and tablet, live results stay right at the top for instant comparison."
+  formulaHeading="Calculation Methodology & Formula"
+  formulaIntro="This tool runs transparent client-side math using the equation below without hiding unit conversions or margins."
+  formulas={[
+    { text: "Required cu in = (CCCs + 2 × Yokes + Clamps + EGC + Stud) × Volume per AWG", highlight: true },
+  ]}
+  formulaNote="All intermediate math uses full floating-point precision and rounds only at presentation or purchasing steps."
+  exampleIntro={"Illustrative NEC Box Fill (314.16) scenario using editable starter values:"}
+  exampleInputs={["12 AWG (2.25 cu in), 4 CCCs, 1 yoke, clamps, EGC","21 cu in listed 4\" square box"]}
+  exampleOutputs={[{"text":"Required = 18.00 cu in (PASS, +3.00 cu in spare)","tone":"copper"}]}
+  exampleDisclaimer="Illustrative example only — replace starter numbers with your own quotes, datasheets, utility bills, or local code values."
+  limitations={["Preliminary planning and educational estimate only — not a stamped engineering design, permit approval, tax return, or code-compliance certificate.","Verify applicable local code editions, manufacturer datasheets, and site-specific conditions with a licensed professional before acting."]}
+  sources={[{"label":"NFPA 70 (NEC) & NFPA 70E","detail":"Tables 314.16(B), 250.66, 250.122, 310.16, 310.15(B)(1)/(C)(1), 430.248/250, 450.3(B), 705.12, and 70E PPE categories."}]}
+  related={[{"href":"/calculators/electrical-panel-load/","title":"Electrical Panel Load Check","description":"Preliminary NEC Article 220 dwelling service demand check."},{"href":"/calculators/ac-voltage-drop-nec/","title":"AC Voltage Drop (NEC)","description":"Size conductors for 1-phase or 3-phase voltage drop limits."},{"href":"/calculators/conduit-fill-raceway-sizing/","title":"Conduit Fill Sizing","description":"Check THHN/THWN-2 wire fill inside EMT and PVC Sch 40."}]}
+>
+  <NecEngineeringIsland calculatorId={"nec-box-fill-calculator"} client:load />
+</CalculatorPageShell>

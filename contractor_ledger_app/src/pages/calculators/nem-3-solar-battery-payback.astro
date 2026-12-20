@@ -1,0 +1,28 @@
+---
+import CalculatorPageShell from '../../components/layout/CalculatorPageShell.astro';
+import { SolarBatteryIsland } from '../../components/calculators/domains/SolarBatteryIsland';
+---
+
+<CalculatorPageShell
+  calculatorId={"nem-3-solar-battery-payback"}
+  title={"NEM 3.0 / Low-Export Tariff Solar + Battery Payback Calculator | Contractor Ledger"}
+  description={"Compare solar-only payback vs. battery self-consumption under low-export net billing tariffs. Transparent formula, worked example, and instant top-of-card results."}
+  h1={"NEM 3.0 / Low-Export Tariff Solar + Battery Payback Calculator"}
+  lead={"Compare solar-only payback vs. battery self-consumption under low-export net billing tariffs."}
+  instructions="Adjust your project inputs below. On mobile and tablet, live results stay right at the top for instant comparison."
+  formulaHeading="Calculation Methodology & Formula"
+  formulaIntro="This tool runs transparent client-side math using the equation below without hiding unit conversions or margins."
+  formulas={[
+    { text: "Yr-1 Savings = Offset Import kWh × Retail Rate + Exported kWh × Export Credit", highlight: true },
+  ]}
+  formulaNote="All intermediate math uses full floating-point precision and rounds only at presentation or purchasing steps."
+  exampleIntro={"Illustrative NEM 3.0 Payback scenario using editable starter values:"}
+  exampleInputs={["$22k solar + $11k battery, 11,000 kWh/yr","$0.36/kWh import vs $0.06/kWh export, 35%→78% self-use"]}
+  exampleOutputs={[{"text":"Solar-only saves $1,815/yr (12.1 yrs)","tone":"normal"},{"text":"With battery saves $3,234/yr (10.2 yrs)","tone":"copper"}]}
+  exampleDisclaimer="Illustrative example only — replace starter numbers with your own quotes, datasheets, utility bills, or local code values."
+  limitations={["Results reflect only the assumptions and unit prices entered; local utility rates, market pricing, and material waste vary by region.","Starter values are illustrative examples only and do not represent universal U.S. prices or guaranteed financial returns."]}
+  sources={[{"label":"NFPA 70 (NEC) & DOE/NREL","detail":"NEC 690.7 cold-weather Voc limits, Chapter 9 Tables 8/9, and utility tariff structures."}]}
+  related={[{"href":"/calculators/solar-string-voc-sizing/","title":"Cold-Weather String Voc","description":"Check maximum series modules against inverter DC limits."},{"href":"/calculators/off-grid-wire-battery/","title":"Off-Grid Wire & Battery","description":"Plan DC battery capacity and NEC Table 8 voltage drop."},{"href":"/calculators/job-pricing/","title":"Job Pricing Calculator","description":"Price contractor bids using cost-divided gross margin math."}]}
+>
+  <SolarBatteryIsland calculatorId={"nem-3-solar-battery-payback"} client:load />
+</CalculatorPageShell>

@@ -1,0 +1,28 @@
+---
+import CalculatorPageShell from '../../components/layout/CalculatorPageShell.astro';
+import { FramingSiteworkIsland } from '../../components/calculators/domains/FramingSiteworkIsland';
+---
+
+<CalculatorPageShell
+  calculatorId={"roof-pitch-rafter-length"}
+  title={"Roof Pitch, Rafter Length, Birdsmouth & Framing-Square Angle Calculator | Contractor Ledger"}
+  description={"Compute common rafter length, tail overhang, slope angle, and plumb-cut framing bevel. Transparent formula, worked example, and instant top-of-card results."}
+  h1={"Roof Pitch, Rafter Length, Birdsmouth & Framing-Square Angle Calculator"}
+  lead={"Compute common rafter length, tail overhang, slope angle, and plumb-cut framing bevel."}
+  instructions="Adjust your project inputs below. On mobile and tablet, live results stay right at the top for instant comparison."
+  formulaHeading="Calculation Methodology & Formula"
+  formulaIntro="This tool runs transparent client-side math using the equation below without hiding unit conversions or margins."
+  formulas={[
+    { text: "Run = (Span ÷ 2) − (Ridge ÷ 2); Rafter = Run × √(1 + (Rise ÷ 12)²)", highlight: true },
+  ]}
+  formulaNote="All intermediate math uses full floating-point precision and rounds only at presentation or purchasing steps."
+  exampleIntro={"Illustrative Rafter Length & Pitch scenario using editable starter values:"}
+  exampleInputs={["24 ft span, 1.5\" ridge, 18\" overhang, 6/12 pitch"]}
+  exampleOutputs={[{"text":"Total rafter = 15.02 ft, angle = 26.6° (plumb 63.4°)","tone":"copper"}]}
+  exampleDisclaimer="Illustrative example only — replace starter numbers with your own quotes, datasheets, utility bills, or local code values."
+  limitations={["Preliminary planning and educational estimate only — not a stamped engineering design, permit approval, tax return, or code-compliance certificate.","Verify applicable local code editions, manufacturer datasheets, and site-specific conditions with a licensed professional before acting."]}
+  sources={[{"label":"IRC (2021 / 2024)","detail":"IRC Table R507.6 deck joist spans, Section R311.7 stair geometry, Section R806.2 attic ventilation, and ASTM rebar weights."}]}
+  related={[{"href":"/calculators/deck-material-cost/","title":"Deck Material & Cost","description":"Estimate deck boards, fasteners, and contractor bid price."},{"href":"/calculators/concrete-quantity-cost/","title":"Concrete Quantity & Cost","description":"Calculate cubic yards, bags, and ready-mix pricing."},{"href":"/calculators/roofing-estimate/","title":"Roofing Estimate","description":"Compute sloped roof area, squares, and installation bid."}]}
+>
+  <FramingSiteworkIsland calculatorId={"roof-pitch-rafter-length"} client:load />
+</CalculatorPageShell>

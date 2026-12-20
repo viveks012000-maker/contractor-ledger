@@ -1,0 +1,28 @@
+---
+import CalculatorPageShell from '../../components/layout/CalculatorPageShell.astro';
+import { RealEstateIncentivesIsland } from '../../components/calculators/domains/RealEstateIncentivesIsland';
+---
+
+<CalculatorPageShell
+  calculatorId={"brrrr-rehab-refinance-ltv"}
+  title={"BRRRR Rehab, Hard-Money Holding Cost & Refinance LTV Calculator | Contractor Ledger"}
+  description={"Analyze total cash in, refinance proceeds, cash left in deal, monthly cash flow, and CoC return. Transparent formula, worked example, and instant top-of-card results."}
+  h1={"BRRRR Rehab, Hard-Money Holding Cost & Refinance LTV Calculator"}
+  lead={"Analyze total cash in, refinance proceeds, cash left in deal, monthly cash flow, and CoC return."}
+  instructions="Adjust your project inputs below. On mobile and tablet, live results stay right at the top for instant comparison."
+  formulaHeading="Calculation Methodology & Formula"
+  formulaIntro="This tool runs transparent client-side math using the equation below without hiding unit conversions or margins."
+  formulas={[
+    { text: "Cash Left = (Purchase + Rehab + Closing + Holding) − (ARV × Refi LTV %)", highlight: true },
+  ]}
+  formulaNote="All intermediate math uses full floating-point precision and rounds only at presentation or purchasing steps."
+  exampleIntro={"Illustrative BRRRR Rehab & LTV scenario using editable starter values:"}
+  exampleInputs={["$185k buy + $55k rehab, 6 mo @ 11.5% HM, $335k ARV @ 75% LTV"]}
+  exampleOutputs={[{"text":"Refi loan = $251,250; cash left ≈ $15,050","tone":"copper"}]}
+  exampleDisclaimer="Illustrative example only — replace starter numbers with your own quotes, datasheets, utility bills, or local code values."
+  limitations={["Results reflect only the assumptions and unit prices entered; local utility rates, market pricing, and material waste vary by region.","Starter values are illustrative examples only and do not represent universal U.S. prices or guaranteed financial returns."]}
+  sources={[{"label":"IRS OBBBA / DOE (2026)","detail":"IRC § 168(k) 100% bonus depreciation (post-Jan 19, 2025; Notice 2026-11) and DOE state-administered HOMES/HEAR caps."}]}
+  related={[{"href":"/calculators/project-estimate/","title":"Project Estimate Ledger","description":"Build itemized rehab and contractor project bids."},{"href":"/calculators/construction-cash-flow/","title":"Construction Cash Flow","description":"Project inflows, draw delays, and working capital gaps."},{"href":"/calculators/profit-margin/","title":"Profit Margin Calculator","description":"Verify gross margin vs. markup on project pricing."}]}
+>
+  <RealEstateIncentivesIsland calculatorId={"brrrr-rehab-refinance-ltv"} client:load />
+</CalculatorPageShell>

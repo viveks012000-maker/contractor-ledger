@@ -1,0 +1,28 @@
+---
+import CalculatorPageShell from '../../components/layout/CalculatorPageShell.astro';
+import { HvacEnvelopeIsland } from '../../components/calculators/domains/HvacEnvelopeIsland';
+---
+
+<CalculatorPageShell
+  calculatorId={"hvac-manual-j-block-load"}
+  title={"HVAC Manual J Block Load & Tonnage Estimator Calculator | Contractor Ledger"}
+  description={"Preliminary cooling/heating tonnage estimate prior to a formal room-by-room Manual J calculation. Transparent formula, worked example, and instant top-of-card results."}
+  h1={"HVAC Manual J Block Load & Tonnage Estimator Calculator"}
+  lead={"Preliminary cooling/heating tonnage estimate prior to a formal room-by-room Manual J calculation."}
+  instructions="Adjust your project inputs below. On mobile and tablet, live results stay right at the top for instant comparison."
+  formulaHeading="Calculation Methodology & Formula"
+  formulaIntro="This tool runs transparent client-side math using the equation below without hiding unit conversions or margins."
+  formulas={[
+    { text: "Cooling BTU ≈ SqFt × Climate Factor × Tightness × Window Factor + Occupants × 400", highlight: true },
+  ]}
+  formulaNote="All intermediate math uses full floating-point precision and rounds only at presentation or purchasing steps."
+  exampleIntro={"Illustrative Manual J Block Load scenario using editable starter values:"}
+  exampleInputs={["2,200 sq ft, mixed climate, average tightness, 4 occupants"]}
+  exampleOutputs={[{"text":"Est. ~47,580 BTU/hr → 4.0 nominal tons","tone":"copper"}]}
+  exampleDisclaimer="Illustrative example only — replace starter numbers with your own quotes, datasheets, utility bills, or local code values."
+  limitations={["Preliminary planning and educational estimate only — not a stamped engineering design, permit approval, tax return, or code-compliance certificate.","Verify applicable local code editions, manufacturer datasheets, and site-specific conditions with a licensed professional before acting."]}
+  sources={[{"label":"ACCA, ASHRAE & DOE","detail":"ACCA Manual J/D concepts, ASHRAE 62.2 ventilation rate, and DOE/EIA thermal conversions (1 therm = 100,000 BTU)."}]}
+  related={[{"href":"/calculators/heat-pump-induction-payback/","title":"Heat Pump Payback","description":"Compare gas vs. heat pump & induction annual energy costs."},{"href":"/calculators/hvac-flat-rate-pricing/","title":"HVAC Flat Rate Pricing","description":"Price HVAC repairs and service quotes with target margin."},{"href":"/calculators/job-pricing/","title":"Job Pricing Calculator","description":"Price contractor bids using cost-divided gross margin math."}]}
+>
+  <HvacEnvelopeIsland calculatorId={"hvac-manual-j-block-load"} client:load />
+</CalculatorPageShell>

@@ -97,28 +97,34 @@ const navLinks = [
           Home
         </a>
       </li>
-      {CALCULATOR_CATEGORIES.map(category => {
-        const items = CALCULATORS.filter(c => c.categoryId === category.id);
+      <li class="px-3 pt-3 pb-1 text-xs font-bold uppercase tracking-wider text-text-inverse-muted">Core Financial Calculators</li>
+      {CALCULATORS.filter(c => c.isExistingCore).map(item => {
+        const isActive = currentPath === item.href;
         return (
-          <>
-            <li class="px-3 pt-3 pb-1 text-xs font-bold uppercase tracking-wider text-text-inverse-muted">
-              {category.title}
-            </li>
-            {items.map(item => {
-              const isActive = currentPath === item.href;
-              return (
-                <li>
-                  <a
-                    href={item.href}
-                    aria-current={isActive ? 'page' : undefined}
-                    class={`block min-h-11 rounded px-3 py-2.5 text-sm font-medium ${isActive ? 'bg-graphite-raised text-white font-semibold' : 'text-text-inverse-muted hover:bg-graphite-raised hover:text-white'}`}
-                  >
-                    {item.shortTitle}
-                  </a>
-                </li>
-              );
-            })}
-          </>
+          <li>
+            <a
+              href={item.href}
+              aria-current={isActive ? 'page' : undefined}
+              class={`block min-h-11 rounded px-3 py-2.5 text-sm font-medium ${isActive ? 'bg-graphite-raised text-white font-semibold' : 'text-text-inverse-muted hover:bg-graphite-raised hover:text-white'}`}
+            >
+              {item.shortTitle}
+            </a>
+          </li>
+        );
+      })}
+      <li class="px-3 pt-3 pb-1 text-xs font-bold uppercase tracking-wider text-text-inverse-muted">Browse by Category ({TOTAL_CALCULATORS})</li>
+      {CALCULATOR_CATEGORIES.map(category => {
+        const count = CALCULATORS.filter(c => c.categoryId === category.id).length;
+        return (
+          <li>
+            <a
+              href={`/#cat-${category.id}`}
+              class="flex items-center justify-between min-h-11 rounded px-3 py-2.5 text-sm font-medium text-text-inverse-muted hover:bg-graphite-raised hover:text-white"
+            >
+              <span>{category.shortTitle}</span>
+              <span class="text-xs opacity-75">{count}</span>
+            </a>
+          </li>
         );
       })}
       <li class="px-3 pt-3 pb-1 text-xs font-bold uppercase tracking-wider text-text-inverse-muted">More</li>

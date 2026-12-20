@@ -1,0 +1,28 @@
+---
+import CalculatorPageShell from '../../components/layout/CalculatorPageShell.astro';
+import { SolarBatteryIsland } from '../../components/calculators/domains/SolarBatteryIsland';
+---
+
+<CalculatorPageShell
+  calculatorId={"ac-voltage-drop-nec"}
+  title={"AC Voltage Drop & Wire Gauge Sizing (NEC Chapter 9) Calculator | Contractor Ledger"}
+  description={"Size copper or aluminum single-phase and three-phase AC runs for voltage-drop targets. Transparent formula, worked example, and instant top-of-card results."}
+  h1={"AC Voltage Drop & Wire Gauge Sizing (NEC Chapter 9) Calculator"}
+  lead={"Size copper or aluminum single-phase and three-phase AC runs for voltage-drop targets."}
+  instructions="Adjust your project inputs below. On mobile and tablet, live results stay right at the top for instant comparison."
+  formulaHeading="Calculation Methodology & Formula"
+  formulaIntro="This tool runs transparent client-side math using the equation below without hiding unit conversions or margins."
+  formulas={[
+    { text: "VD = (K × I × L × R) ÷ 1,000  (K = 2 for 1-phase, √3 for 3-phase)", highlight: true },
+  ]}
+  formulaNote="All intermediate math uses full floating-point precision and rounds only at presentation or purchasing steps."
+  exampleIntro={"Illustrative AC Voltage Drop scenario using editable starter values:"}
+  exampleInputs={["1-phase 240V, 40A, 120 ft one-way","6 AWG copper, 3% max target"]}
+  exampleOutputs={[{"text":"VD = 4.71 V (1.96% — meets 3% target)","tone":"normal"},{"text":"Load end voltage = 235.3 V","tone":"copper"}]}
+  exampleDisclaimer="Illustrative example only — replace starter numbers with your own quotes, datasheets, utility bills, or local code values."
+  limitations={["Preliminary planning and educational estimate only — not a stamped engineering design, permit approval, tax return, or code-compliance certificate.","Verify applicable local code editions, manufacturer datasheets, and site-specific conditions with a licensed professional before acting."]}
+  sources={[{"label":"NFPA 70 (NEC) & DOE/NREL","detail":"NEC 690.7 cold-weather Voc limits, Chapter 9 Tables 8/9, and utility tariff structures."}]}
+  related={[{"href":"/calculators/nem-3-solar-battery-payback/","title":"NEM 3.0 Solar + Battery","description":"Compare solar-only vs. battery self-consumption payback."},{"href":"/calculators/solar-string-voc-sizing/","title":"Cold-Weather String Voc","description":"Check maximum series modules against inverter DC limits."},{"href":"/calculators/off-grid-wire-battery/","title":"Off-Grid Wire & Battery","description":"Plan DC battery capacity and NEC Table 8 voltage drop."}]}
+>
+  <SolarBatteryIsland calculatorId={"ac-voltage-drop-nec"} client:load />
+</CalculatorPageShell>

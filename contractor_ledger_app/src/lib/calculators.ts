@@ -1,9 +1,18 @@
+import { EXPANDED_CALCULATORS } from './calculatorsExpanded';
+
 export type CalculatorCategoryId =
   | 'pricing-profitability'
   | 'construction-materials'
   | 'trade-service-pricing'
   | 'project-financial'
-  | 'electrical-energy';
+  | 'electrical-energy'
+  | 'ev-charging'
+  | 'solar-battery'
+  | 'generators-backup'
+  | 'hvac-envelope'
+  | 'nec-engineering'
+  | 'framing-sitework'
+  | 'real-estate-incentives';
 
 export interface CalculatorCategoryMeta {
   id: CalculatorCategoryId;
@@ -57,6 +66,48 @@ export const CALCULATOR_CATEGORIES: CalculatorCategoryMeta[] = [
     title: 'Electrical, Energy & Backup Power',
     shortTitle: 'Electrical & Energy',
     description: 'Preliminary planning estimators for residential panel capacity, outage battery runtime, heat-pump payback, generator surge loads, and low-voltage DC wiring.',
+  },
+  {
+    id: 'ev-charging',
+    title: 'EV Charging & Electrification',
+    shortTitle: 'EV Charging',
+    description: 'Model EV load-shedding ROI, winter charging losses, L1/L2 recovery, TOU windows, dual-EV circuit splitters, V2H outage runtime, and excess-solar charging.',
+  },
+  {
+    id: 'solar-battery',
+    title: 'Solar, Battery & Storage',
+    shortTitle: 'Solar & Battery',
+    description: 'Evaluate NEM 3.0 payback, inverter clipping, cold-weather string Voc, shading losses, battery cycle cost, winter oversizing, AC voltage drop, and SRECs.',
+  },
+  {
+    id: 'generators-backup',
+    title: 'Backup Power, Generators & UPS',
+    shortTitle: 'Generators & Backup',
+    description: 'Size conduit fill, generator fuel/LP vaporization, natural gas piping, neutral-bond matching, sump pumps, RV AC soft-starts, SPDs, phase converters, and UPS.',
+  },
+  {
+    id: 'hvac-envelope',
+    title: 'HVAC, Envelope & Water Heating',
+    shortTitle: 'HVAC & Envelope',
+    description: 'Estimate dual-fuel balance points, Manual D friction rates, mini-split trim charges, SEER2/HSPF2 savings, U-factor/R-value loss, ERV/HRV CFM, and radiant heat.',
+  },
+  {
+    id: 'nec-engineering',
+    title: 'NEC Code & Electrical Engineering',
+    shortTitle: 'NEC & Code',
+    description: 'Preliminary NEC tables for 314.16 box fill, 250.66/122 grounding, 310.15 derating, garage feeders, transformers, motors, 120% busbar rule, arc-flash, and NEMA.',
+  },
+  {
+    id: 'framing-sitework',
+    title: 'Structural Framing, Concrete & Sitework',
+    shortTitle: 'Framing & Sitework',
+    description: 'Plan rafters, IRC stairs, R507 deck joists, rebar lap splices, board feet, attic NFA vents, retaining walls, driveways, French drains, and vinyl siding.',
+  },
+  {
+    id: 'real-estate-incentives',
+    title: 'Real Estate Investing, Bidding & Rebates',
+    shortTitle: 'Real Estate & Bids',
+    description: 'Model BRRRR deals, OBBBA cost segregation, STR yield, sub bid leveling, DSCR/debt yield, RUBS splits, ADU payback, tax appeals, solar leases, and HOMES/HEAR.',
   },
 ];
 
@@ -453,6 +504,7 @@ export const CALCULATORS: CalculatorMeta[] = [
     iconName: 'cable',
     isSafetySensitive: true,
   },
+  ...EXPANDED_CALCULATORS,
 ];
 
 export const TOTAL_CALCULATORS = CALCULATORS.length;

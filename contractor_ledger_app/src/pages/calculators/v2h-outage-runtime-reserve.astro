@@ -1,0 +1,28 @@
+---
+import CalculatorPageShell from '../../components/layout/CalculatorPageShell.astro';
+import { EvChargingIsland } from '../../components/calculators/domains/EvChargingIsland';
+---
+
+<CalculatorPageShell
+  calculatorId={"v2h-outage-runtime-reserve"}
+  title={"V2H Bidirectional Outage Runtime & Reserve Calculator | Contractor Ledger"}
+  description={"Estimate home outage runtime days from an EV battery while preserving a driving reserve SOC. Transparent formula, worked example, and instant top-of-card results."}
+  h1={"V2H Bidirectional Outage Runtime & Reserve Calculator"}
+  lead={"Estimate home outage runtime days from an EV battery while preserving a driving reserve SOC."}
+  instructions="Adjust your project inputs below. On mobile and tablet, live results stay right at the top for instant comparison."
+  formulaHeading="Calculation Methodology & Formula"
+  formulaIntro="This tool runs transparent client-side math using the equation below without hiding unit conversions or margins."
+  formulas={[
+    { text: "Deliverable AC kWh = Pack kWh × (Start SOC − Reserve SOC) × Inverter Eff.", highlight: true },
+  ]}
+  formulaNote="All intermediate math uses full floating-point precision and rounds only at presentation or purchasing steps."
+  exampleIntro={"Illustrative V2H Outage Runtime scenario using editable starter values:"}
+  exampleInputs={["98 kWh EV, 85% start SOC, 20% driving reserve","90% inverter eff., 1.2 kW avg load, 8 kWh/day solar"]}
+  exampleOutputs={[{"text":"Deliverable energy = 57.3 kWh","tone":"normal"},{"text":"Runtime without solar = 2.0 days (47.8 hrs)","tone":"copper"}]}
+  exampleDisclaimer="Illustrative example only — replace starter numbers with your own quotes, datasheets, utility bills, or local code values."
+  limitations={["Preliminary planning and educational estimate only — not a stamped engineering design, permit approval, tax return, or code-compliance certificate.","Verify applicable local code editions, manufacturer datasheets, and site-specific conditions with a licensed professional before acting."]}
+  sources={[{"label":"NFPA 70 (NEC)","detail":"Article 625 (EVSE continuous loads & EMS 625.42), Table 310.16, and Article 220."}]}
+  related={[{"href":"/calculators/electrical-panel-load/","title":"Electrical Panel Load Check","description":"Check dwelling 240V service capacity under NEC 220.82/220.83."},{"href":"/calculators/ev-continuous-load-breaker-wire/","title":"EV Breaker & Wire Derating","description":"Verify 125% continuous load breaker and wire sizing."},{"href":"/calculators/tou-ev-charging-window/","title":"TOU EV Charging Window","description":"See if EV charging fits inside off-peak utility rates."}]}
+>
+  <EvChargingIsland calculatorId={"v2h-outage-runtime-reserve"} client:load />
+</CalculatorPageShell>

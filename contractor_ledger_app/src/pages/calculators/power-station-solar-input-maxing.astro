@@ -1,0 +1,28 @@
+---
+import CalculatorPageShell from '../../components/layout/CalculatorPageShell.astro';
+import { SolarBatteryIsland } from '../../components/calculators/domains/SolarBatteryIsland';
+---
+
+<CalculatorPageShell
+  calculatorId={"power-station-solar-input-maxing"}
+  title={"Portable Power Station Solar Input Maxing Calculator | Contractor Ledger"}
+  description={"Test S/P solar panel strings against power station max Voc, amps, and MPPT wattage. Transparent formula, worked example, and instant top-of-card results."}
+  h1={"Portable Power Station Solar Input Maxing Calculator"}
+  lead={"Test S/P solar panel strings against power station max Voc, amps, and MPPT wattage."}
+  instructions="Adjust your project inputs below. On mobile and tablet, live results stay right at the top for instant comparison."
+  formulaHeading="Calculation Methodology & Formula"
+  formulaIntro="This tool runs transparent client-side math using the equation below without hiding unit conversions or margins."
+  formulas={[
+    { text: "Cold String Voc = Panel Voc × Series × (1 + Cold Margin %); Accepted W = min(Vmp × min(Imp, Imax), Wmax)", highlight: true },
+  ]}
+  formulaNote="All intermediate math uses full floating-point precision and rounds only at presentation or purchasing steps."
+  exampleIntro={"Illustrative Power Station Solar Max scenario using editable starter values:"}
+  exampleInputs={["60V / 15A / 500W station input","2S2P of 22.4V Voc / 18.6V Vmp / 10.7A Imp panels"]}
+  exampleOutputs={[{"text":"Cold Voc (15% margin) = 51.5 V (OK under 60V)","tone":"normal"},{"text":"Accepted = 500 W (clipped from 796 W)","tone":"copper"}]}
+  exampleDisclaimer="Illustrative example only — replace starter numbers with your own quotes, datasheets, utility bills, or local code values."
+  limitations={["Preliminary planning and educational estimate only — not a stamped engineering design, permit approval, tax return, or code-compliance certificate.","Verify applicable local code editions, manufacturer datasheets, and site-specific conditions with a licensed professional before acting."]}
+  sources={[{"label":"NFPA 70 (NEC) & DOE/NREL","detail":"NEC 690.7 cold-weather Voc limits, Chapter 9 Tables 8/9, and utility tariff structures."}]}
+  related={[{"href":"/calculators/nem-3-solar-battery-payback/","title":"NEM 3.0 Solar + Battery","description":"Compare solar-only vs. battery self-consumption payback."},{"href":"/calculators/solar-string-voc-sizing/","title":"Cold-Weather String Voc","description":"Check maximum series modules against inverter DC limits."},{"href":"/calculators/off-grid-wire-battery/","title":"Off-Grid Wire & Battery","description":"Plan DC battery capacity and NEC Table 8 voltage drop."}]}
+>
+  <SolarBatteryIsland calculatorId={"power-station-solar-input-maxing"} client:load />
+</CalculatorPageShell>

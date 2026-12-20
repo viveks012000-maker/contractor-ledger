@@ -1,0 +1,28 @@
+---
+import CalculatorPageShell from '../../components/layout/CalculatorPageShell.astro';
+import { GeneratorsBackupIsland } from '../../components/calculators/domains/GeneratorsBackupIsland';
+---
+
+<CalculatorPageShell
+  calculatorId={"rv-ac-inverter-generator-sizing"}
+  title={"RV Air Conditioner Inverter & Generator Sizing Calculator | Contractor Ledger"}
+  description={"Size continuous inverter watts, peak generator surge, and 12V/24V/48V battery amps with soft-start options. Transparent formula, worked example, and instant top-of-card results."}
+  h1={"RV Air Conditioner Inverter & Generator Sizing Calculator"}
+  lead={"Size continuous inverter watts, peak generator surge, and 12V/24V/48V battery amps with soft-start options."}
+  instructions="Adjust your project inputs below. On mobile and tablet, live results stay right at the top for instant comparison."
+  formulaHeading="Calculation Methodology & Formula"
+  formulaIntro="This tool runs transparent client-side math using the equation below without hiding unit conversions or margins."
+  formulas={[
+    { text: "Effective Start W = Run W + (Surge W − Run W) × (1 − Soft-Start Reduction %)", highlight: true },
+  ]}
+  formulaNote="All intermediate math uses full floating-point precision and rounds only at presentation or purchasing steps."
+  exampleIntro={"Illustrative RV AC Sizing scenario using editable starter values:"}
+  exampleInputs={["1,500W run / 3,400W surge AC + 350W other loads","60% soft-start excess reduction, 12V bank"]}
+  exampleOutputs={[{"text":"Peak startup = 2,610 W (rec 3,500W gen)","tone":"normal"},{"text":"Continuous DC draw = 175.2 A @ 12V","tone":"copper"}]}
+  exampleDisclaimer="Illustrative example only — replace starter numbers with your own quotes, datasheets, utility bills, or local code values."
+  limitations={["Results reflect only the assumptions and unit prices entered; local utility rates, market pricing, and material waste vary by region.","Starter values are illustrative examples only and do not represent universal U.S. prices or guaranteed financial returns."]}
+  sources={[{"label":"CPSC, NFPA 54 & NEC","detail":"CPSC 20-ft CO clearance & anti-backfeed rules, NFPA 54 gas piping, Chapter 9 Tables 1/4/5, and UL 1449."}]}
+  related={[{"href":"/calculators/generator-surge-sizing/","title":"Generator Surge Sizing","description":"Compare running watts, VA, and motor starting inrush."},{"href":"/calculators/backup-battery-runtime/","title":"Backup Battery Runtime","description":"Estimate battery runtime for outage essentials and medical loads."},{"href":"/calculators/bonded-vs-floating-neutral-matcher/","title":"Neutral Bond Matcher","description":"Match bonded vs. floating generator neutral to your switch."}]}
+>
+  <GeneratorsBackupIsland calculatorId={"rv-ac-inverter-generator-sizing"} client:load />
+</CalculatorPageShell>

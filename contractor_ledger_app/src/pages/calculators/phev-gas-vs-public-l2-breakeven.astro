@@ -1,0 +1,28 @@
+---
+import CalculatorPageShell from '../../components/layout/CalculatorPageShell.astro';
+import { EvChargingIsland } from '../../components/calculators/domains/EvChargingIsland';
+---
+
+<CalculatorPageShell
+  calculatorId={"phev-gas-vs-public-l2-breakeven"}
+  title={"PHEV Gas vs. Public Level 2 Charging Breakeven Calculator | Contractor Ledger"}
+  description={"Find the exact $/kWh and $/hr breakeven rate where public Level 2 charging beats gasoline for a PHEV. Transparent formula, worked example, and instant top-of-card results."}
+  h1={"PHEV Gas vs. Public Level 2 Charging Breakeven Calculator"}
+  lead={"Find the exact $/kWh and $/hr breakeven rate where public Level 2 charging beats gasoline for a PHEV."}
+  instructions="Adjust your project inputs below. On mobile and tablet, live results stay right at the top for instant comparison."
+  formulaHeading="Calculation Methodology & Formula"
+  formulaIntro="This tool runs transparent client-side math using the equation below without hiding unit conversions or margins."
+  formulas={[
+    { text: "Breakeven $/kWh = (Gas $/gal ÷ MPG) × EV mi/kWh × Charge Efficiency", highlight: true },
+  ]}
+  formulaNote="All intermediate math uses full floating-point precision and rounds only at presentation or purchasing steps."
+  exampleIntro={"Illustrative PHEV Gas vs Public L2 scenario using editable starter values:"}
+  exampleInputs={["$3.60/gal gas, 42 MPG hybrid, 3.3 mi/kWh EV","Public L2 @ $0.35/kWh, 88% charge eff."]}
+  exampleOutputs={[{"text":"Gas = $0.086/mi vs Public L2 = $0.120/mi","tone":"normal"},{"text":"Breakeven rate = $0.25/kWh ($0.92/hr @ 3.7 kW)","tone":"copper"}]}
+  exampleDisclaimer="Illustrative example only — replace starter numbers with your own quotes, datasheets, utility bills, or local code values."
+  limitations={["Results reflect only the assumptions and unit prices entered; local utility rates, market pricing, and material waste vary by region.","Starter values are illustrative examples only and do not represent universal U.S. prices or guaranteed financial returns."]}
+  sources={[{"label":"NFPA 70 (NEC)","detail":"Article 625 (EVSE continuous loads & EMS 625.42), Table 310.16, and Article 220."}]}
+  related={[{"href":"/calculators/electrical-panel-load/","title":"Electrical Panel Load Check","description":"Check dwelling 240V service capacity under NEC 220.82/220.83."},{"href":"/calculators/ev-continuous-load-breaker-wire/","title":"EV Breaker & Wire Derating","description":"Verify 125% continuous load breaker and wire sizing."},{"href":"/calculators/tou-ev-charging-window/","title":"TOU EV Charging Window","description":"See if EV charging fits inside off-peak utility rates."}]}
+>
+  <EvChargingIsland calculatorId={"phev-gas-vs-public-l2-breakeven"} client:load />
+</CalculatorPageShell>

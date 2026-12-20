@@ -1,0 +1,28 @@
+---
+import CalculatorPageShell from '../../components/layout/CalculatorPageShell.astro';
+import { RealEstateIncentivesIsland } from '../../components/calculators/domains/RealEstateIncentivesIsland';
+---
+
+<CalculatorPageShell
+  calculatorId={"homes-hear-rebate-stacker"}
+  title={"HOMES / HEAR Home Electrification Rebate & Utility Stacker Calculator | Contractor Ledger"}
+  description={"Estimate statutory HEAR appliance caps ($14k max) stacked with HOMES performance tier and utility rebates. Transparent formula, worked example, and instant top-of-card results."}
+  h1={"HOMES / HEAR Home Electrification Rebate & Utility Stacker Calculator"}
+  lead={"Estimate statutory HEAR appliance caps ($14k max) stacked with HOMES performance tier and utility rebates."}
+  instructions="Adjust your project inputs below. On mobile and tablet, live results stay right at the top for instant comparison."
+  formulaHeading="Calculation Methodology & Formula"
+  formulaIntro="This tool runs transparent client-side math using the equation below without hiding unit conversions or margins."
+  formulas={[
+    { text: "Net Out-of-Pocket = Gross Cost − min(Gross Cost, HEAR Cap + HOMES + Utility Rebate)", highlight: true },
+  ]}
+  formulaNote="All intermediate math uses full floating-point precision and rounds only at presentation or purchasing steps."
+  exampleIntro={"Illustrative HOMES / HEAR Rebates scenario using editable starter values:"}
+  exampleInputs={["$26k project, 80–150% AMI (50% share), $1.5k utility rebate"]}
+  exampleOutputs={[{"text":"Check live State Energy Office launch status & income rules","tone":"copper"}]}
+  exampleDisclaimer="Illustrative example only — replace starter numbers with your own quotes, datasheets, utility bills, or local code values."
+  limitations={["Preliminary planning and educational estimate only — not a stamped engineering design, permit approval, tax return, or code-compliance certificate.","Verify applicable local code editions, manufacturer datasheets, and site-specific conditions with a licensed professional before acting."]}
+  sources={[{"label":"IRS OBBBA / DOE (2026)","detail":"IRC § 168(k) 100% bonus depreciation (post-Jan 19, 2025; Notice 2026-11) and DOE state-administered HOMES/HEAR caps."}]}
+  related={[{"href":"/calculators/project-estimate/","title":"Project Estimate Ledger","description":"Build itemized rehab and contractor project bids."},{"href":"/calculators/construction-cash-flow/","title":"Construction Cash Flow","description":"Project inflows, draw delays, and working capital gaps."},{"href":"/calculators/profit-margin/","title":"Profit Margin Calculator","description":"Verify gross margin vs. markup on project pricing."}]}
+>
+  <RealEstateIncentivesIsland calculatorId={"homes-hear-rebate-stacker"} client:load />
+</CalculatorPageShell>

@@ -11,7 +11,7 @@ async function waitForInteractiveIsland(page: import('@playwright/test').Page, s
 }
 
 test.describe('iOS-style WebKit coverage', () => {
-  test('all 31 calculator landing pages render and fit in portrait and landscape', async ({ page }) => {
+  test('all 100 calculator landing pages render and fit in portrait and landscape', async ({ page }) => {
     const pageErrors: string[] = [];
     page.on('pageerror', error => pageErrors.push(error.message));
 

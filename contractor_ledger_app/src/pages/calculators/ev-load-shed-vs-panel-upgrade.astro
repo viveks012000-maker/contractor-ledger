@@ -1,0 +1,28 @@
+---
+import CalculatorPageShell from '../../components/layout/CalculatorPageShell.astro';
+import { EvChargingIsland } from '../../components/calculators/domains/EvChargingIsland';
+---
+
+<CalculatorPageShell
+  calculatorId={"ev-load-shed-vs-panel-upgrade"}
+  title={"EV Load-Shedding Device vs. 200A Panel Upgrade ROI Calculator | Contractor Ledger"}
+  description={"Compare upfront cost, maintenance, and present-value savings of an EV EMS vs. a 200A panel upgrade. Transparent formula, worked example, and instant top-of-card results."}
+  h1={"EV Load-Shedding Device vs. 200A Panel Upgrade ROI Calculator"}
+  lead={"Compare upfront cost, maintenance, and present-value savings of an EV EMS vs. a 200A panel upgrade."}
+  instructions="Adjust your project inputs below. On mobile and tablet, live results stay right at the top for instant comparison."
+  formulaHeading="Calculation Methodology & Formula"
+  formulaIntro="This tool runs transparent client-side math using the equation below without hiding unit conversions or margins."
+  formulas={[
+    { text: "Net Benefit = (200A Upgrade − EMS Cost) − Maintenance × Years − Future Capacity Credit", highlight: true },
+  ]}
+  formulaNote="All intermediate math uses full floating-point precision and rounds only at presentation or purchasing steps."
+  exampleIntro={"Illustrative EV Load-Shed vs 200A scenario using editable starter values:"}
+  exampleInputs={["EMS device + install: $1,700","200A panel + utility trench: $5,000","10-year horizon, 5% discount rate"]}
+  exampleOutputs={[{"text":"Gross capex saved = $3,300","tone":"normal"},{"text":"Net benefit & PV savings = $3,300","tone":"copper"}]}
+  exampleDisclaimer="Illustrative example only — replace starter numbers with your own quotes, datasheets, utility bills, or local code values."
+  limitations={["Preliminary planning and educational estimate only — not a stamped engineering design, permit approval, tax return, or code-compliance certificate.","Verify applicable local code editions, manufacturer datasheets, and site-specific conditions with a licensed professional before acting."]}
+  sources={[{"label":"NFPA 70 (NEC)","detail":"Article 625 (EVSE continuous loads & EMS 625.42), Table 310.16, and Article 220."}]}
+  related={[{"href":"/calculators/electrical-panel-load/","title":"Electrical Panel Load Check","description":"Check dwelling 240V service capacity under NEC 220.82/220.83."},{"href":"/calculators/ev-continuous-load-breaker-wire/","title":"EV Breaker & Wire Derating","description":"Verify 125% continuous load breaker and wire sizing."},{"href":"/calculators/tou-ev-charging-window/","title":"TOU EV Charging Window","description":"See if EV charging fits inside off-peak utility rates."}]}
+>
+  <EvChargingIsland calculatorId={"ev-load-shed-vs-panel-upgrade"} client:load />
+</CalculatorPageShell>

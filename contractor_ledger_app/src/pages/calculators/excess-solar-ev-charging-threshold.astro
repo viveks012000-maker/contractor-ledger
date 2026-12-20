@@ -1,0 +1,28 @@
+---
+import CalculatorPageShell from '../../components/layout/CalculatorPageShell.astro';
+import { EvChargingIsland } from '../../components/calculators/domains/EvChargingIsland';
+---
+
+<CalculatorPageShell
+  calculatorId={"excess-solar-ev-charging-threshold"}
+  title={"Excess-Solar-Only EV Charging Threshold Calculator | Contractor Ledger"}
+  description={"Calculate minimum solar surplus kW needed to start J1772/NACS EV charging without grid import. Transparent formula, worked example, and instant top-of-card results."}
+  h1={"Excess-Solar-Only EV Charging Threshold Calculator"}
+  lead={"Calculate minimum solar surplus kW needed to start J1772/NACS EV charging without grid import."}
+  instructions="Adjust your project inputs below. On mobile and tablet, live results stay right at the top for instant comparison."
+  formulaHeading="Calculation Methodology & Formula"
+  formulaIntro="This tool runs transparent client-side math using the equation below without hiding unit conversions or margins."
+  formulas={[
+    { text: "Min Solar AC Needed = Home Base Load + (EV Voltage × Min Start Amps ÷ 1,000)", highlight: true },
+  ]}
+  formulaNote="All intermediate math uses full floating-point precision and rounds only at presentation or purchasing steps."
+  exampleIntro={"Illustrative Excess-Solar EV Threshold scenario using editable starter values:"}
+  exampleInputs={["8 kW DC array (80% AC = 6.4 kW), 1.5 kW base load","240V EVSE, 6A minimum start, 4 surplus sun hrs"]}
+  exampleOutputs={[{"text":"Min EV start = 1.44 kW (surplus = 4.96 kW)","tone":"normal"},{"text":"Free solar added ≈ 62.5 mi/day","tone":"copper"}]}
+  exampleDisclaimer="Illustrative example only — replace starter numbers with your own quotes, datasheets, utility bills, or local code values."
+  limitations={["Results reflect only the assumptions and unit prices entered; local utility rates, market pricing, and material waste vary by region.","Starter values are illustrative examples only and do not represent universal U.S. prices or guaranteed financial returns."]}
+  sources={[{"label":"NFPA 70 (NEC)","detail":"Article 625 (EVSE continuous loads & EMS 625.42), Table 310.16, and Article 220."}]}
+  related={[{"href":"/calculators/electrical-panel-load/","title":"Electrical Panel Load Check","description":"Check dwelling 240V service capacity under NEC 220.82/220.83."},{"href":"/calculators/ev-continuous-load-breaker-wire/","title":"EV Breaker & Wire Derating","description":"Verify 125% continuous load breaker and wire sizing."},{"href":"/calculators/tou-ev-charging-window/","title":"TOU EV Charging Window","description":"See if EV charging fits inside off-peak utility rates."}]}
+>
+  <EvChargingIsland calculatorId={"excess-solar-ev-charging-threshold"} client:load />
+</CalculatorPageShell>
